@@ -4,23 +4,23 @@ import { TrendingUp, PhoneOff, Clock, Calendar } from "lucide-react"
 const targetOutcomes = [
   {
     icon: PhoneOff,
-    title: "Missed calls handled",
-    description: "Every after-hours and overflow call answered. No voicemail, no lost patients.",
+    title: "Every lead captured",
+    description: "Every after-hours and overflow inquiry answered instantly. No voicemail, no lost deals.",
   },
   {
     icon: Calendar,
-    title: "More appointments booked",
-    description: "Patients book directly through conversation, even when your office is closed.",
+    title: "More showings booked",
+    description: "Prospects book viewings directly through conversation, even when your office is closed.",
   },
   {
     icon: Clock,
     title: "Hours returned to your team",
-    description: "Your front desk focuses on patients in the office, not tied to the phones.",
+    description: "Your agents focus on closing deals and building relationships, not chasing cold callbacks.",
   },
   {
     icon: TrendingUp,
-    title: "Reduced no-shows",
-    description: "Automatic reminders and easy rescheduling keep your schedule full.",
+    title: "Higher conversion rates",
+    description: "Instant response times and automated follow-ups turn more inquiries into signed contracts.",
   },
 ]
 
@@ -31,10 +31,10 @@ export function CaseStudies() {
         <div className="mb-14 max-w-2xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">What to expect</p>
           <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            We&apos;re building our first dental case studies.
+            We&apos;re building our first real estate case studies.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Here&apos;s what we typically see in similar implementations. On your discovery call, we&apos;ll estimate specific numbers for your practice based on your call volume and current setup.
+            Here&apos;s what we typically see in similar implementations. On your discovery call, we&apos;ll estimate specific numbers for your business based on your lead volume and current setup.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export function CaseStudies() {
 
         <div className="mt-12 rounded-xl border border-primary/20 bg-primary/[0.04] p-6 text-center">
           <p className="text-sm text-muted-foreground">
-            Want to be among our first dental case studies? <span className="text-foreground font-medium">We&apos;re offering priority implementation to our founding practices.</span>
+            Want to be among our first real estate case studies? <span className="text-foreground font-medium">We&apos;re offering priority implementation to our founding partners.</span>
           </p>
         </div>
       </div>

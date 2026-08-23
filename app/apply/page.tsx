@@ -7,24 +7,24 @@ import Image from "next/image"
 export const metadata: Metadata = {
   title: "Apply | ZoltFlow",
   description:
-    "Apply to deploy ZoltFlow's AI patient handoff for your dental practice. Stop losing patients to voicemail, book appointments 24/7.",
+    "Apply to deploy ZoltFlow's AI lead capture for your real estate business. Stop losing leads to missed calls, schedule showings 24/7.",
 }
 
 const trustItems = [
   {
     icon: PhoneOff,
-    title: "Zero missed calls",
-    body: "Every inbound call answered in seconds, day or night. No voicemail, no lost patients.",
+    title: "Zero missed leads",
+    body: "Every inbound inquiry answered in seconds, day or night. No voicemail, no lost deals.",
   },
   {
     icon: Clock,
     title: "24/7 scheduling",
-    body: "Patients book, reschedule, and confirm around the clock, synced to your software.",
+    body: "Prospects book showings, reschedule, and confirm around the clock, synced to your CRM.",
   },
   {
     icon: ShieldCheck,
-    title: "HIPAA-conscious",
-    body: "Built with privacy-first handling of patient information at every step.",
+    title: "Enterprise-grade security",
+    body: "Built with privacy-first handling of client information at every step.",
   },
 ]
 
@@ -57,12 +57,12 @@ export default function ApplyPage() {
             By application only
           </p>
           <h1 className="mt-5 text-balance font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-            Your AI front desk that never misses a patient.
+            Your AI assistant that never misses a lead.
           </h1>
           <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            ZoltFlow answers every call, books appointments, and follows up automatically, so
-            your team stops drowning in the phones and your chairs stay full. Tell us about your
-            practice and we&apos;ll map your recovered revenue on a call.
+            ZoltFlow answers every inquiry, qualifies leads, schedules showings, and follows up automatically — so
+            your team stops drowning in phone calls and your pipeline stays full. Tell us about your
+            business and we&apos;ll map your recovered revenue on a call.
           </p>
 
           <ul className="mt-10 flex flex-col gap-6">

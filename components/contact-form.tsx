@@ -17,13 +17,13 @@ import { ArrowRight, CheckCircle2, Clock, Phone, MessageSquare, Loader2, AlertCi
 import { supabase } from "@/lib/supabase"
 
 const SOFTWARE_OPTIONS = [
-  "Dentrix",
-  "Eaglesoft",
-  "Open Dental",
-  "Curve Dental",
-  "Denticon",
-  "athenahealth",
-  "Epic",
+  "Salesforce",
+  "Follow Up Boss",
+  "KvCORE",
+  "Buildium",
+  "AppFolio",
+  "HubSpot",
+  "Zoho CRM",
   "Other / Not sure",
 ]
 
@@ -50,8 +50,8 @@ export function ContactForm() {
     if (!email) next.email = "Please enter your email."
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address."
 
-    const practice_name = String(data.get("practice") || "").trim()
-    if (!practice_name) next.practice = "Please enter your practice name."
+    const practice_name = String(data.get("company") || "").trim()
+    if (!practice_name) next.company = "Please enter your company name."
 
     setErrors(next)
     if (Object.keys(next).length > 0) return
@@ -96,17 +96,17 @@ export function ContactForm() {
         <div className="md:sticky md:top-28 md:self-start">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">Book a call</p>
           <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            See how this would work for your practice.
+            See how this would work for your business.
           </h2>
           <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Quick discovery call. We&apos;ll review how your phones are handled today, show you exactly what the AI would take off your plate, and answer any questions.
+            Quick discovery call. We&apos;ll review how your leads are handled today, show you exactly what the AI would take off your plate, and answer any questions.
           </p>
           <ul className="mt-8 grid gap-3 text-sm text-muted-foreground">
             <li className="flex items-center gap-3">
               <Clock className="size-4 text-primary" /> 15 minutes, no commitment
             </li>
             <li className="flex items-center gap-3">
-              <Phone className="size-4 text-primary" /> See how calls would be handled
+              <Phone className="size-4 text-primary" /> See how inquiries would be handled
             </li>
             <li className="flex items-center gap-3">
               <MessageSquare className="size-4 text-primary" /> Get your questions answered
@@ -127,7 +127,7 @@ export function ContactForm() {
                 You&apos;re on the list, {submittedName}.
               </h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                David Zolt&apos;s team is now reviewing your practice details and building your personalized optimization blueprint. Expect a response at{" "}
+                David Zolt&apos;s team is now reviewing your business details and building your personalized automation blueprint. Expect a response at{" "}
                 <span className="font-medium text-foreground">{submittedEmail}</span>{" "}
                 within one business day.
               </p>
@@ -147,7 +147,7 @@ export function ContactForm() {
             <form onSubmit={handleSubmit} noValidate className="grid gap-5">
               <div className="grid gap-2">
                 <Label htmlFor="name">Your name</Label>
-                <Input id="name" name="name" placeholder="Dr. Jordan Rivera" aria-invalid={!!errors.name} />
+                <Input id="name" name="name" placeholder="Sarah Mitchell" aria-invalid={!!errors.name} />
                 {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
               </div>
 
@@ -157,20 +157,20 @@ export function ContactForm() {
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="jordan@example.com"
+                  placeholder="sarah@example.com"
                   aria-invalid={!!errors.email}
                 />
                 {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="practice">Practice name</Label>
-                <Input id="practice" name="practice" placeholder="Riverside Family Dental" aria-invalid={!!errors.practice} />
-                {errors.practice && <p className="text-xs text-destructive">{errors.practice}</p>}
+                <Label htmlFor="company">Company / Brokerage name</Label>
+                <Input id="company" name="company" placeholder="Mitchell Realty Group" aria-invalid={!!errors.company} />
+                {errors.company && <p className="text-xs text-destructive">{errors.company}</p>}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="software">Practice management software</Label>
+                <Label htmlFor="software">CRM / Property management software</Label>
                 <Select name="software">
                   <SelectTrigger id="software">
                     <SelectValue placeholder="Select your platform" />
@@ -191,7 +191,7 @@ export function ContactForm() {
                   id="context"
                   name="context"
                   rows={3}
-                  placeholder="e.g. We get about 20 calls a day after hours, currently missing a lot of them."
+                  placeholder="e.g. We get about 30 leads a day from Zillow and our website, currently missing a lot of after-hours inquiries."
                 />
               </div>
 

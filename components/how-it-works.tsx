@@ -3,33 +3,33 @@ import { Phone, Bot, Calendar, MessageSquare, Users, CircleCheck as CheckCircle 
 const steps = [
   {
     icon: Phone,
-    title: "Patient calls your office",
-    description: "Any time of day or night, weekday or weekend.",
+    title: "Lead inquires about a property",
+    description: "From Zillow, your website, a yard sign, or a direct call — any time of day.",
   },
   {
     icon: Bot,
-    title: "AI answers within 3 rings",
-    description: "A natural voice, not a frustrating menu tree.",
-  },
-  {
-    icon: Calendar,
-    title: "Appointment booked directly",
-    description: "Syncs to your practice software in real time.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Confirmation sent automatically",
-    description: "Patient receives SMS and email confirmation.",
+    title: "AI responds within seconds",
+    description: "A natural conversation, not a frustrating menu tree or generic autoresponder.",
   },
   {
     icon: Users,
-    title: "Your team stays informed",
-    description: "Get notified of new bookings and urgent matters.",
+    title: "Lead is qualified automatically",
+    description: "Budget, timeline, preferences captured — no manual data entry needed.",
+  },
+  {
+    icon: Calendar,
+    title: "Showing scheduled directly",
+    description: "Syncs to your calendar and CRM in real time. No double-booking.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Confirmations & reminders sent",
+    description: "Prospect gets SMS and email confirmation with property details.",
   },
   {
     icon: CheckCircle,
-    title: "Patient shows up",
-    description: "Or if they don't, we follow up automatically.",
+    title: "Your team closes the deal",
+    description: "Or if they don't show, we follow up and reschedule automatically.",
   },
 ]
 
@@ -40,10 +40,10 @@ export function HowItWorks() {
         <div className="mb-16 max-w-2xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">How it works</p>
           <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            From missed call to booked patient, without lifting a finger.
+            From missed inquiry to booked showing, without lifting a finger.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Here&apos;s what happens when a patient calls after hours or when your front desk is tied up.
+            Here&apos;s what happens when a prospect calls after hours or when your team is out showing properties.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export function HowItWorks() {
 
         <div className="mt-16 rounded-xl border border-primary/20 bg-primary/[0.04] p-6 text-center">
           <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Complex or urgent?</span> Those calls get forwarded to your team immediately with full context. You always stay in control.
+            <span className="font-medium text-foreground">Complex or high-value lead?</span> Those get forwarded to your top agent immediately with full context. You always stay in control.
           </p>
         </div>
       </div>

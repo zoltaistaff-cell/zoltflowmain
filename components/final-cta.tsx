@@ -23,10 +23,10 @@ export function FinalCta() {
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-5xl">
-              Every missed call is a patient who booked somewhere else.
+              Every missed inquiry is a deal that went to another agent.
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
-              See how many calls you&apos;re missing and what it&apos;s costing you. A 15-minute call shows you exactly what ZoltFlow would handle for your practice.
+              See how many leads you&apos;re missing and what it&apos;s costing you. A 15-minute call shows you exactly what ZoltFlow would handle for your business.
             </p>
             <Button onClick={scrollToContact} size="lg" className="group mt-9 rounded-full px-8 text-base">
               Book Your Discovery Call

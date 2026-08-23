@@ -15,9 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'ZoltFlow | AI Patient Handoff for Dental Practices',
+  title: 'ZoltFlow | AI Automation for Real Estate & Property',
   description:
-    'Stop losing patients to voicemail. We set up AI that answers calls after hours, books appointments automatically, and follows up with patients so your team doesn\'t have to.',
+    'Stop losing leads to missed calls. We deploy AI that answers inquiries 24/7, schedules showings automatically, and follows up with prospects so your team can focus on closing deals.',
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0a0a0f',
+  themeColor: '#0f1a14',
 }
 
 export default function RootLayout({

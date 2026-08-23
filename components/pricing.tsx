@@ -6,26 +6,28 @@ import { Check } from "lucide-react"
 
 const tiers = [
   {
-    name: "AI Patient Handoff",
-    summary: "After-hours and overflow call handling with appointment booking.",
+    name: "AI Lead Capture",
+    summary: "24/7 inquiry handling with lead qualification and showing scheduling.",
     features: [
-      "24/7 call answering",
-      "Appointments booked directly into your software",
-      "Voicemail transcription and forwarding",
-      "Staff training session",
+      "24/7 call & inquiry answering",
+      "Leads qualified automatically",
+      "Showings booked directly into your calendar",
+      "Voicemail transcription & forwarding",
+      "Team training session",
       "30 days of support included",
     ],
     cta: "Get Started",
     featured: true,
   },
   {
-    name: "Full Practice Automation",
-    summary: "Complete patient communication system with reminders, follow-ups, and reactivation.",
+    name: "Full Pipeline Automation",
+    summary: "Complete lead-to-close system with nurture campaigns, follow-ups, and market updates.",
     features: [
-      "Everything in AI Patient Handoff",
-      "Appointment reminder system (SMS & email)",
-      "No-show follow-up automation",
-      "Recare and reactivation campaigns",
+      "Everything in AI Lead Capture",
+      "Showing reminder system (SMS & email)",
+      "Cold lead follow-up automation",
+      "Drip nurture campaigns",
+      "Market update sequences",
       "Monthly performance review",
     ],
     cta: "Let's Talk",
@@ -47,7 +49,7 @@ export function Pricing() {
             Two options, depending on what you need.
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            We&apos;ll discuss pricing on your call once we understand your call volume and requirements. No commitment until you know exactly what you&apos;re getting.
+            We&apos;ll discuss pricing on your call once we understand your lead volume and requirements. No commitment until you know exactly what you&apos;re getting.
           </p>
         </div>
 
@@ -65,7 +67,7 @@ export function Pricing() {
                 <h3 className="font-heading text-2xl font-semibold tracking-tight">{tier.name}</h3>
                 {tier.featured && (
                   <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                    Most practices start here
+                    Most teams start here
                   </span>
                 )}
               </div>

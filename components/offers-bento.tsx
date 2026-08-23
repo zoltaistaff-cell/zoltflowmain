@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card"
-import { Phone, Calendar, MessageSquare, Bell, FileText, ShieldCheck } from "lucide-react"
+import { Phone, Calendar, MessageSquare, Home, Users, TrendingUp } from "lucide-react"
 
 export function OffersBento() {
   return (
@@ -8,7 +8,7 @@ export function OffersBento() {
         <div className="mb-14 max-w-2xl">
           <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">What we build</p>
           <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            Three systems to stop losing patients to voicemail.
+            Three systems to stop losing leads to voicemail.
           </h2>
         </div>
 
@@ -18,17 +18,17 @@ export function OffersBento() {
               <div className="mb-6 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
                 <Phone className="size-5" />
               </div>
-              <h3 className="font-heading text-2xl font-semibold tracking-tight">AI Patient Handoff</h3>
+              <h3 className="font-heading text-2xl font-semibold tracking-tight">AI Lead Capture</h3>
               <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
-                Every call gets answered, even when your front desk is busy or the office is closed. Our AI handles the conversation, books directly into your practice software, and notifies your team in real time.
+                Every inquiry gets answered, even when your agents are showing properties or the office is closed. Our AI handles the conversation, qualifies leads, schedules showings, and notifies your team in real time.
               </p>
             </div>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
                 { icon: Phone, text: "Missed calls answered automatically" },
-                { icon: Calendar, text: "Appointments booked 24/7" },
-                { icon: MessageSquare, text: "Voicemails transcribed & forwarded" },
-                { icon: ShieldCheck, text: "HIPAA-conscious design" },
+                { icon: Calendar, text: "Showings booked 24/7" },
+                { icon: MessageSquare, text: "Inquiries qualified instantly" },
+                { icon: Users, text: "Leads routed to the right agent" },
               ].map((item) => (
                 <li key={item.text} className="flex items-center gap-3 text-sm text-foreground">
                   <item.icon className="size-4 shrink-0 text-primary" />
@@ -40,21 +40,21 @@ export function OffersBento() {
 
           <Card className="border-border/60 bg-card/60 p-8">
             <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-              <Bell className="size-5" />
+              <Home className="size-5" />
             </div>
-            <h3 className="font-heading text-xl font-semibold tracking-tight">Appointment Reminders</h3>
+            <h3 className="font-heading text-xl font-semibold tracking-tight">Showing & Tour Automation</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Automatic SMS and email reminders reduce no-shows. If a patient needs to reschedule, they can do it without calling your office.
+              Automatic SMS and email confirmations reduce no-shows. If a prospect needs to reschedule, they can do it without calling your office.
             </p>
           </Card>
 
           <Card className="border-border/60 bg-card/60 p-8">
             <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-              <FileText className="size-5" />
+              <TrendingUp className="size-5" />
             </div>
-            <h3 className="font-heading text-xl font-semibold tracking-tight">Follow-Up Automation</h3>
+            <h3 className="font-heading text-xl font-semibold tracking-tight">Follow-Up & Nurture Campaigns</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              When patients miss appointments, we follow up automatically. Recare reminders, outstanding treatment outreach, and reactivation campaigns keep your schedule full.
+              When leads go cold, we follow up automatically. Drip campaigns, market updates, and reactivation sequences keep your pipeline warm and your closings on track.
             </p>
           </Card>
         </div>

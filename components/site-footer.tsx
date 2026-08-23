@@ -18,7 +18,7 @@ export function SiteFooter() {
               <span className="font-heading text-base font-semibold tracking-tight">ZoltFlow</span>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              AI patient handoff for dental practices. Stop losing patients to voicemail.
+              AI automation for real estate and property. Stop losing leads to missed calls and slow response times.
             </p>
           </div>
 

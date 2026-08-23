@@ -18,21 +18,21 @@ import { supabase } from "@/lib/supabase"
 type Fields = {
   name: string
   email: string
-  practice: string
+  company: string
   software: string
-  missedCalls: string
+  missedLeads: string
 }
 
 type Errors = Partial<Record<keyof Fields, string>>
 
 const SOFTWARE_OPTIONS = [
-  "Dentrix",
-  "Eaglesoft",
-  "Open Dental",
-  "Curve Dental",
-  "Denticon",
-  "athenahealth",
-  "Epic",
+  "Salesforce",
+  "Follow Up Boss",
+  "KvCORE",
+  "Buildium",
+  "AppFolio",
+  "HubSpot",
+  "Zoho CRM",
   "Other / Not sure",
 ]
 
@@ -40,9 +40,9 @@ export function IntakeForm() {
   const [fields, setFields] = useState<Fields>({
     name: "",
     email: "",
-    practice: "",
+    company: "",
     software: "",
-    missedCalls: "",
+    missedLeads: "",
   })
   const [errors, setErrors] = useState<Errors>({})
   const [submitted, setSubmitted] = useState(false)
@@ -67,16 +67,16 @@ export function IntakeForm() {
       next.email = "Enter a valid email address."
     }
 
-    if (!fields.practice.trim()) {
-      next.practice = "Tell us your practice name and locations."
+    if (!fields.company.trim()) {
+      next.company = "Tell us your company or brokerage name."
     }
     
     if (!fields.software) {
-      next.software = "Select your patient management software."
+      next.software = "Select your CRM or property management software."
     }
     
-    if (!fields.missedCalls.trim()) {
-      next.missedCalls = "An estimate helps us prepare."
+    if (!fields.missedLeads.trim()) {
+      next.missedLeads = "An estimate helps us prepare."
     }
 
     setErrors(next)
@@ -96,15 +96,15 @@ export function IntakeForm() {
         {
           name: fields.name,
           email: fields.email,
-          practice_name: fields.practice,
+          practice_name: fields.company,
           practice_management_software: fields.software || null,
-          additional_notes: `Estimated missed calls per week: ${fields.missedCalls}`,
+          additional_notes: `Estimated missed leads per week: ${fields.missedLeads}`,
         },
       ])
 
       if (error) {
         console.error("Supabase submission error:", error)
-        setSubmitError(`Error: ${error.message}. Please try again or email us at hello@zoltflow.com`)
+        setSubmitError(`Error: ${error.message}. Please try again or email us at zolt.ai.staff@gmail.com`)
         setIsSubmitting(false)
         return
       }
@@ -130,7 +130,7 @@ export function IntakeForm() {
         </div>
         <h3 className="font-heading text-xl font-semibold text-foreground">Application received</h3>
         <p className="max-w-sm text-pretty leading-relaxed text-muted-foreground text-sm">
-          {`Thanks, ${fields.name.split(" ")[0] || "there"}. David Zolt's team is reviewing your practice details to build your personalized optimization blueprint. We'll reach out to `}
+          {`Thanks, ${fields.name.split(" ")[0] || "there"}. David Zolt's team is reviewing your business details to build your personalized automation blueprint. We'll reach out to `}
           <span className="font-medium text-foreground">{submittedEmail}</span>
           {` within one business day to schedule your call.`}
         </p>
@@ -151,7 +151,7 @@ export function IntakeForm() {
             id="name"
             value={fields.name}
             onChange={(e) => update("name", e.target.value)}
-            placeholder="Dr. Jordan Rivera"
+            placeholder="Sarah Mitchell"
             aria-invalid={!!errors.name}
             disabled={isSubmitting}
           />
@@ -164,7 +164,7 @@ export function IntakeForm() {
             id="email"
             value={fields.email}
             onChange={(e) => update("email", e.target.value)}
-            placeholder="jordan@example.com"
+            placeholder="sarah@mitchellrealty.com"
             type="email"
             aria-invalid={!!errors.email}
             disabled={isSubmitting}
@@ -173,20 +173,20 @@ export function IntakeForm() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="practice">Practice name &amp; locations</Label>
+          <Label htmlFor="company">Company / Brokerage name</Label>
           <Input
-            id="practice"
-            value={fields.practice}
-            onChange={(e) => update("practice", e.target.value)}
-            placeholder="Rivera Family Dental, 3 locations, Austin TX"
-            aria-invalid={!!errors.practice}
+            id="company"
+            value={fields.company}
+            onChange={(e) => update("company", e.target.value)}
+            placeholder="Mitchell Realty Group, 3 offices, Miami FL"
+            aria-invalid={!!errors.company}
             disabled={isSubmitting}
           />
-          {errors.practice && <p className="text-sm text-destructive">{errors.practice}</p>}
+          {errors.company && <p className="text-sm text-destructive">{errors.company}</p>}
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="software">Patient management software</Label>
+          <Label htmlFor="software">CRM / Property management software</Label>
           <Select
             value={fields.software}
             onValueChange={(v) => update("software", v ?? "")}
@@ -207,17 +207,17 @@ export function IntakeForm() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="missedCalls">Estimated missed calls per week</Label>
+          <Label htmlFor="missedLeads">Estimated missed leads per week</Label>
           <Input
-            id="missedCalls"
-            value={fields.missedCalls}
-            onChange={(e) => update("missedCalls", e.target.value)}
+            id="missedLeads"
+            value={fields.missedLeads}
+            onChange={(e) => update("missedLeads", e.target.value)}
             placeholder="e.g. 25–40"
             inputMode="numeric"
-            aria-invalid={!!errors.missedCalls}
+            aria-invalid={!!errors.missedLeads}
             disabled={isSubmitting}
           />
-          {errors.missedCalls && <p className="text-sm text-destructive">{errors.missedCalls}</p>}
+          {errors.missedLeads && <p className="text-sm text-destructive">{errors.missedLeads}</p>}
         </div>
 
         {submitError && (
@@ -242,7 +242,7 @@ export function IntakeForm() {
         </Button>
         <p className="text-center text-xs leading-relaxed text-muted-foreground">
           {"We'll reach out from "}
-          <span className="text-foreground">hello@zoltflow.com</span>
+          <span className="text-foreground">zolt.ai.staff@gmail.com</span>
           {" within one business day."}
         </p>
       </div>
