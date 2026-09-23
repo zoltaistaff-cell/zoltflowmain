@@ -5,9 +5,12 @@ import { PhoneOff, ShieldCheck, Clock } from "lucide-react"
 import Image from "next/image"
 
 export const metadata: Metadata = {
-  title: "Apply | ZoltFlow",
+  title: "Apply",
   description:
     "Apply to deploy ZoltFlow's AI lead capture for your real estate business. Stop losing leads to missed calls, schedule showings 24/7.",
+  alternates: {
+    canonical: "https://www.zoltflow.com/apply",
+  },
 }
 
 const trustItems = [

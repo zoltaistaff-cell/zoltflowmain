@@ -14,18 +14,82 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
 })
 
+const SITE_URL = 'https://www.zoltflow.com'
+
 export const metadata: Metadata = {
-  title: 'ZoltFlow | AI Automation for Real Estate & Property',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'ZoltFlow | AI Automation for Real Estate',
+    template: '%s | ZoltFlow',
+  },
   description:
-    'Stop losing leads to missed calls. We deploy AI that answers inquiries 24/7, schedules showings automatically, and follows up with prospects so your team can focus on closing deals.',
+    'ZoltFlow deploys AI systems that answer every inquiry 24/7, qualify leads, schedule showings, and follow up automatically — so real estate teams close more deals without missing a single call.',
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/apple-icon.png',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: 'ZoltFlow',
+    title: 'ZoltFlow | AI Automation for Real Estate',
+    description:
+      'AI-powered lead capture, showing scheduling, and follow-up automation built for real estate professionals. Never miss another inquiry.',
+    images: [
+      {
+        url: '/logo.png',
+        width: 512,
+        height: 512,
+        alt: 'ZoltFlow — AI Automation for Real Estate',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'ZoltFlow | AI Automation for Real Estate',
+    description:
+      'AI-powered lead capture, showing scheduling, and follow-up automation built for real estate professionals. Never miss another inquiry.',
+    images: ['/logo.png'],
+  },
+  alternates: {
+    canonical: SITE_URL,
   },
 }
 
 export const viewport: Viewport = {
   themeColor: '#0f1a14',
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'ZoltFlow',
+      description:
+        'AI automation and lead-management systems for real estate and property businesses.',
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'ZoltFlow',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/logo.png`,
+      },
+      email: 'zolt.ai.staff@gmail.com',
+      description:
+        'ZoltFlow provides AI automation and lead-management systems for real estate and property businesses. Our AI answers inquiries 24/7, qualifies leads, schedules showings, and follows up automatically.',
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -39,6 +103,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="font-sans antialiased bg-background text-foreground">
         <ThemeProvider>
           {children}

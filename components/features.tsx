@@ -4,22 +4,22 @@ const features = [
   {
     icon: Gauge,
     title: "Set up in days, not months",
-    body: "Your AI patient handoff goes live quickly. We handle configuration, testing, and training with your team.",
+    body: "Your AI lead capture system goes live quickly. We handle configuration, testing, and training with your team.",
   },
   {
     icon: Puzzle,
-    title: "Works with your practice software",
-    body: "Integrates with Dentrix, Eaglesoft, Open Dental, Curve Dental, and most major platforms. Not seeing yours? Ask us.",
+    title: "Works with your real estate software",
+    body: "Integrates with Salesforce, Follow Up Boss, KvCORE, Buildium, AppFolio, and most major platforms. Not seeing yours? Ask us.",
   },
   {
     icon: Headphones,
     title: "Your staff trained in one session",
-    body: "We walk your team through how it works, what calls it handles, and when it escalates to a human. No technical knowledge needed.",
+    body: "We walk your team through how it works, what inquiries it handles, and when it escalates to a human. No technical knowledge needed.",
   },
   {
     icon: Lock,
-    title: "HIPAA-conscious design",
-    body: "Built with privacy-first handling of patient information. Data minimization, encrypted transmission, no unnecessary storage.",
+    title: "Enterprise-grade security",
+    body: "Built with privacy-first handling of client information. Data minimization, encrypted transmission, no unnecessary storage.",
   },
 ]
 

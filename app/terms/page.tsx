@@ -3,8 +3,11 @@ import Link from "next/link"
 import Image from "next/image"
 
 export const metadata: Metadata = {
-  title: "Terms of Service | David Zolt Agency",
-  description: "Terms of Service for ZoltFlow AI automation services for dental practices.",
+  title: "Terms of Service",
+  description: "Terms of Service for ZoltFlow AI automation and lead-management systems for real estate professionals.",
+  alternates: {
+    canonical: "https://www.zoltflow.com/terms",
+  },
 }
 
 export default function TermsPage() {
@@ -37,21 +40,21 @@ export default function TermsPage() {
           <section>
             <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">1. Services</h2>
             <p>
-              We provide AI automation, lead generation workflows, and systems integration specifically designed for dental practices. Our services include AI patient handoff systems, appointment booking automation, follow-up sequences, and practice management software integration.
+              We provide AI automation, lead capture workflows, and systems integration designed for real estate and property management businesses. Our services include AI-powered inquiry handling, lead qualification, showing scheduling automation, follow-up sequences, and CRM integration.
             </p>
           </section>
 
           <section>
             <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">2. Use Case</h2>
             <p>
-              Our tools are built to help beginner-friendly practices scale. Clients agree to provide accurate setup data and maintain compliance with local healthcare marketing regulations. You are responsible for ensuring that any automated communications comply with applicable laws in your jurisdiction.
+              Our tools are built to help real estate teams and property managers scale their lead management. Clients agree to provide accurate setup data and maintain compliance with local real estate marketing and communication regulations. You are responsible for ensuring that any automated communications comply with applicable laws in your jurisdiction.
             </p>
           </section>
 
           <section>
             <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">3. Liability</h2>
             <p>
-              All automation systems are delivered as optimized structures. Final operational oversight remains with the practice ownership. We are not liable for any decisions made based on automated outputs, nor for any interruptions in third-party services that our systems integrate with.
+              All automation systems are delivered as optimized structures. Final operational oversight remains with the business ownership. We are not liable for any decisions made based on automated outputs, nor for any interruptions in third-party services that our systems integrate with.
             </p>
           </section>
         </div>
@@ -68,3 +71,4 @@ export default function TermsPage() {
     </main>
   )
 }
+

@@ -3,8 +3,11 @@ import Link from "next/link"
 import Image from "next/image"
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | David Zolt Agency",
-  description: "Privacy Policy for ZoltFlow AI automation services for dental practices.",
+  title: "Privacy Policy",
+  description: "How ZoltFlow collects, uses, and protects your data. Our AI automation services for real estate are built with privacy-first principles.",
+  alternates: {
+    canonical: "https://www.zoltflow.com/privacy",
+  },
 }
 
 export default function PrivacyPage() {
@@ -37,14 +40,14 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">1. Data Collection</h2>
             <p>
-              We collect minimal operational data necessary to configure your automated workflows (e.g., practice contact info, standard lead capture metrics). We do not collect data beyond what is required to deliver and maintain your automation systems.
+              We collect minimal operational data necessary to configure your automated workflows (e.g., business contact info, standard lead capture metrics). We do not collect data beyond what is required to deliver and maintain your automation systems.
             </p>
           </section>
 
           <section>
-            <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">2. Patient Data Protection</h2>
+            <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">2. Client Data Protection</h2>
             <p>
-              Our AI systems do not store, distribute, or retain protected patient health records (PHI). All data pipelines are configured using secure, end-to-end encrypted API keys. We design our systems with HIPAA-conscious principles at every layer.
+              Our AI systems do not store, distribute, or retain sensitive client records beyond what is necessary for service delivery. All data pipelines are configured using secure, end-to-end encrypted API keys. We design our systems with industry-standard data protection principles at every layer.
             </p>
           </section>
 
@@ -68,3 +71,4 @@ export default function PrivacyPage() {
     </main>
   )
 }
+
