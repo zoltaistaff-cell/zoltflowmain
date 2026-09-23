@@ -26,11 +26,18 @@ export const metadata: Metadata = {
     'ZoltFlow deploys AI systems that answer every inquiry 24/7, qualify leads, schedule showings, and follow up automatically — so real estate teams close more deals without missing a single call.',
   icons: {
     icon: [
+      { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
+  manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -42,8 +49,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/logo.png',
-        width: 512,
-        height: 512,
+        width: 576,
+        height: 576,
         alt: 'ZoltFlow — AI Automation for Real Estate',
       },
     ],
@@ -72,8 +79,12 @@ const jsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'ZoltFlow',
+      alternateName: ['ZoltFlow AI', 'ZoltFlow Real Estate AI'],
       description:
         'AI automation and lead-management systems for real estate and property businesses.',
+      publisher: {
+        '@id': `${SITE_URL}/#organization`,
+      },
       inLanguage: 'en-US',
     },
     {
@@ -81,10 +92,8 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: 'ZoltFlow',
       url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/logo.png`,
-      },
+      logo: `${SITE_URL}/logo.png`,
+      image: `${SITE_URL}/logo.png`,
       email: 'zolt.ai.staff@gmail.com',
       description:
         'ZoltFlow provides AI automation and lead-management systems for real estate and property businesses. Our AI answers inquiries 24/7, qualifies leads, schedules showings, and follows up automatically.',

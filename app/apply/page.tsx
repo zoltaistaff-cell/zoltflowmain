@@ -3,6 +3,7 @@ import { CursorGlow } from "@/components/cursor-glow"
 import { IntakeForm } from "@/components/intake-form"
 import { PhoneOff, ShieldCheck, Clock } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Apply",
@@ -38,7 +39,7 @@ export default function ApplyPage() {
 
       {/* Header */}
       <header className="relative z-10 flex items-center justify-center px-6 py-8">
-        <a href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <Image
             src="/logo.png"
             alt="ZoltFlow logo"
@@ -49,7 +50,7 @@ export default function ApplyPage() {
           <span className="font-heading text-lg font-semibold tracking-tight text-foreground">
             ZoltFlow
           </span>
-        </a>
+        </Link>
       </header>
 
       {/* Body */}
