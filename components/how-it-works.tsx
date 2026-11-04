@@ -1,85 +1,112 @@
-import { Phone, Bot, Calendar, MessageSquare, Users, CircleCheck as CheckCircle } from "lucide-react"
+import { PhoneCall, Cpu, UserCheck, CalendarDays, BellRing, Trophy } from "lucide-react"
 
 const steps = [
   {
-    icon: Phone,
-    title: "Lead inquires about a property",
-    description: "From Zillow, your website, a yard sign, or a direct call — any time of day.",
+    icon: PhoneCall,
+    step: "01",
+    title: "Prospect reaches out via any channel",
+    description: "Whether from Zillow, a yard sign, Google Ads, or a direct office call, any time of day or night.",
   },
   {
-    icon: Bot,
-    title: "AI responds within seconds",
-    description: "A natural conversation, not a frustrating menu tree or generic autoresponder.",
+    icon: Cpu,
+    step: "02",
+    title: "AI answers within seconds",
+    description: "Engages in an intelligent, natural conversation tailored to your brand voice. No robotic IVRs or generic answering services.",
   },
   {
-    icon: Users,
-    title: "Lead is qualified automatically",
-    description: "Budget, timeline, preferences captured — no manual data entry needed.",
+    icon: UserCheck,
+    step: "03",
+    title: "Prospect is qualified automatically",
+    description: "Captures purchase timeframe, pre-approval status, budget brackets, and neighborhood criteria with zero manual data entry.",
   },
   {
-    icon: Calendar,
-    title: "Showing scheduled directly",
-    description: "Syncs to your calendar and CRM in real time. No double-booking.",
+    icon: CalendarDays,
+    step: "04",
+    title: "Showing booked directly into agent schedule",
+    description: "Checks team availability in real time, locks the appointment, and logs complete conversational context into your CRM.",
   },
   {
-    icon: MessageSquare,
-    title: "Confirmations & reminders sent",
-    description: "Prospect gets SMS and email confirmation with property details.",
+    icon: BellRing,
+    step: "05",
+    title: "Intelligent reminders & confirmation loop",
+    description: "Automated SMS with directions, property packets, and easy rescheduling minimizes wasted agent drive time.",
   },
   {
-    icon: CheckCircle,
-    title: "Your team closes the deal",
-    description: "Or if they don't show, we follow up and reschedule automatically.",
+    icon: Trophy,
+    step: "06",
+    title: "Agent attends showing & closes transaction",
+    description: "Your agents show up to high-intent, fully prepared buyers and sellers instead of chasing dead leads.",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section id="process" className="border-b border-border/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+    <section id="process" className="border-b border-border/70">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <div className="mb-16 max-w-2xl">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">How it works</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            From missed inquiry to booked showing, without lifting a finger.
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Execution Flow
+          </p>
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            From first inquiry to booked showing — zero manual friction.
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Here&apos;s what happens when a prospect calls after hours or when your team is out showing properties.
+          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            A seamless orchestration designed to capture speed-to-lead advantage without overburdening your producing agents.
           </p>
         </div>
 
-        {/* Vertical Timeline container */}
-        <div className="relative border-l border-border/80 ml-4 md:ml-6 space-y-8 py-2">
-          {steps.map((step, index) => (
+        {/* Steps Grid / Timeline */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((item) => (
             <div
-              key={step.title}
-              className="relative pl-8 md:pl-12 group transition-all"
+              key={item.step}
+              className="group relative flex flex-col justify-between rounded-xl border border-border/70 bg-card/50 p-6 sm:p-7 transition-all duration-300 hover:border-primary/40 hover:bg-card/80"
             >
-              {/* Step indicator node centered on the timeline border */}
-              <div className="absolute -left-[17px] md:-left-[21px] top-1.5 flex size-8 md:size-10 items-center justify-center rounded-full border border-border bg-background text-xs md:text-sm font-semibold text-muted-foreground group-hover:border-primary/60 group-hover:text-primary transition-all duration-300 ring-4 ring-background">
-                {index + 1}
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <div className="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-colors group-hover:border-primary/40">
+                    <item.icon className="size-5" />
+                  </div>
+                  <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground/60">
+                    {item.step}
+                  </span>
+                </div>
+
+                <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-border/40 bg-card/25 p-5 md:p-6 transition-all hover:border-primary/20 hover:bg-card/50">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <step.icon className="size-6" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-semibold tracking-tight text-foreground text-base md:text-lg">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-muted-foreground max-w-xl">
-                    {step.description}
-                  </p>
-                </div>
+              <div className="mt-6 pt-4 border-t border-border/40 flex items-center justify-between">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
+                  Automated Phase
+                </span>
+                <span className="size-1.5 rounded-full bg-primary/50 group-hover:bg-primary transition-colors" />
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-16 rounded-xl border border-primary/20 bg-primary/[0.04] p-6 text-center">
-          <p className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Complex or high-value lead?</span> Those get forwarded to your top agent immediately with full context. You always stay in control.
-          </p>
+        {/* Control & Escalation Banner */}
+        <div className="mt-12 rounded-xl border border-border/80 bg-card/40 p-6 sm:p-7 backdrop-blur-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold text-foreground">
+                Executive Human-in-the-Loop Protocol
+              </p>
+              <p className="mt-1 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
+                When a high-value listing lead or complex negotiation is identified, the system immediately initiates a warm voice transfer or alerts your senior broker with a full dossier. You maintain absolute command.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                Instant Escalation
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

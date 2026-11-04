@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms of Service for ZoltFlow AI automation and lead-management systems for real estate professionals.",
+  description: "Terms of Service governing ZoltFlow AI automation and lead infrastructure for real estate brokerages.",
   alternates: {
     canonical: "https://www.zoltflow.com/terms",
   },
@@ -13,62 +14,83 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="min-h-dvh bg-background text-foreground">
-      <header className="border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-4xl items-center px-6">
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="ZoltFlow logo"
-              width={24}
-              height={24}
-              className="rounded-md object-contain"
-            />
-            <span className="font-heading text-sm font-semibold tracking-tight">ZoltFlow</span>
+      <header className="border-b border-border/70 bg-background/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+            <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-card">
+              <Image
+                src="/logo.png"
+                alt="ZoltFlow logo"
+                width={26}
+                height={26}
+                className="object-contain"
+                priority
+              />
+            </div>
+            <span className="font-heading text-base font-semibold tracking-tight text-foreground">
+              ZoltFlow
+            </span>
+          </Link>
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-3.5" />
+            <span>Return</span>
           </Link>
         </div>
       </header>
 
       <article className="mx-auto max-w-4xl px-6 py-16 md:py-24">
-        <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">
+        <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          Operational Agreement
+        </span>
+        <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight md:text-4xl text-foreground">
           Terms of Service
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Last updated: {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+        <p className="mt-2 text-xs font-mono text-muted-foreground">
+          Effective as of {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
         </p>
 
         <div className="mt-12 space-y-10 text-sm leading-relaxed text-muted-foreground">
-          <section>
-            <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">1. Services</h2>
+          <section className="rounded-xl border border-border/70 bg-card/40 p-6 sm:p-8">
+            <h2 className="mb-3 font-heading text-lg font-semibold text-foreground">1. System Provisioning &amp; Scope</h2>
             <p>
-              We provide AI automation, lead capture workflows, and systems integration designed for real estate and property management businesses. Our services include AI-powered inquiry handling, lead qualification, showing scheduling automation, follow-up sequences, and CRM integration.
+              ZoltFlow designs, configures, deploys, and maintains autonomous conversational pipelines and scheduling workflows for real estate brokers and property managers. All systems are delivered as turnkey infrastructure with agreed operational boundaries and escalation triggers.
             </p>
           </section>
 
-          <section>
-            <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">2. Use Case</h2>
+          <section className="rounded-xl border border-border/70 bg-card/40 p-6 sm:p-8">
+            <h2 className="mb-3 font-heading text-lg font-semibold text-foreground">2. Regulatory &amp; Fair Housing Compliance</h2>
             <p>
-              Our tools are built to help real estate teams and property managers scale their lead management. Clients agree to provide accurate setup data and maintain compliance with local real estate marketing and communication regulations. You are responsible for ensuring that any automated communications comply with applicable laws in your jurisdiction.
+              Clients agree to provide accurate, up-to-date listing details, disclosure requirements, and operational rules. The client is responsible for ensuring that all automated customer-facing communications adhere to applicable federal, state, and local real estate marketing regulations and Fair Housing mandates.
             </p>
           </section>
 
-          <section>
-            <h2 className="mb-4 font-heading text-lg font-semibold text-foreground">3. Liability</h2>
+          <section className="rounded-xl border border-border/70 bg-card/40 p-6 sm:p-8">
+            <h2 className="mb-3 font-heading text-lg font-semibold text-foreground">3. System Autonomy &amp; Supervision</h2>
             <p>
-              All automation systems are delivered as optimized structures. Final operational oversight remains with the business ownership. We are not liable for any decisions made based on automated outputs, nor for any interruptions in third-party services that our systems integrate with.
+              While our systems execute autonomous lead qualification and calendar scheduling with enterprise precision, ultimate deal oversight, contractual execution, and brokerage licensing compliance remain with the client&apos;s managing broker.
             </p>
           </section>
         </div>
 
-        <div className="mt-16 border-t border-border/60 pt-8">
+        <div className="mt-16 border-t border-border/60 pt-8 flex items-center justify-between">
           <Link
             href="/"
-            className="text-sm text-primary transition-colors hover:text-primary/80"
+            className="inline-flex items-center gap-2 text-sm text-primary transition-colors hover:text-primary/80"
           >
-            &larr; Back to home
+            <ArrowLeft className="size-4" /> Back to home
           </Link>
+          <a
+            href="mailto:zolt.ai.staff@gmail.com"
+            className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            zolt.ai.staff@gmail.com
+          </a>
         </div>
       </article>
     </main>
   )
 }
-

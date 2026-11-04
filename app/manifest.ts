@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'AI Automation for Real Estate — 24/7 Lead Capture & Showing Booking',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0d0b',
-    theme_color: '#0f1a14',
+    background_color: '#111112',
+    theme_color: '#111112',
     icons: [
       {
         src: '/icon-192x192.png',

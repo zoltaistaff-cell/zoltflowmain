@@ -24,10 +24,16 @@ const SOFTWARE_OPTIONS = [
   "AppFolio",
   "HubSpot",
   "Zoho CRM",
-  "Other / Not sure",
+  "Other / Custom CRM",
 ]
 
 export function ContactForm() {
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [company, setCompany] = useState("")
+  const [software, setSoftware] = useState("")
+  const [context, setContext] = useState("")
+
   const [submitted, setSubmitted] = useState(false)
   const [submittedName, setSubmittedName] = useState("")
   const [submittedEmail, setSubmittedEmail] = useState("")
@@ -35,108 +41,121 @@ export function ContactForm() {
   const [submitError, setSubmitError] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
 
+  const validate = (): boolean => {
+    const errs: Record<string, string> = {}
+    if (!name.trim()) errs.name = "Please provide your full name."
+    if (!email.trim()) {
+      errs.email = "Please provide your email address."
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errs.email = "Please enter a valid business email."
+    }
+    if (!company.trim()) errs.company = "Please provide your company or brokerage name."
+
+    setErrors(errs)
+    return Object.keys(errs).length === 0
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setSubmitError("")
 
-    const form = e.currentTarget
-    const data = new FormData(form)
-    const next: Record<string, string> = {}
-
-    const name = String(data.get("name") || "").trim()
-    if (!name) next.name = "Please enter your name."
-
-    const email = String(data.get("email") || "").trim()
-    if (!email) next.email = "Please enter your email."
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Enter a valid email address."
-
-    const practice_name = String(data.get("company") || "").trim()
-    if (!practice_name) next.company = "Please enter your company name."
-
-    setErrors(next)
-    if (Object.keys(next).length > 0) return
-
-    const practice_management_software = String(data.get("software") || "").trim() || null
-    const additional_notes = String(data.get("context") || "").trim() || null
+    if (!validate()) return
 
     setIsSubmitting(true)
 
     try {
+      // Mapping clean form fields to the Supabase schema columns
       const { error } = await supabase.from("leads").insert([
         {
-          name,
-          email,
-          practice_name,
-          practice_management_software,
-          additional_notes,
+          name: name.trim(),
+          email: email.trim(),
+          practice_name: company.trim(),
+          practice_management_software: software || null,
+          additional_notes: context.trim() || null,
         },
       ])
 
       if (error) {
         console.error("Supabase insert error:", error)
-        setSubmitError(`Error: ${error.message}. Please try again or email us directly.`)
+        setSubmitError(
+          "We encountered a temporary connection issue. Please email us directly at zolt.ai.staff@gmail.com and we will prioritize your request."
+        )
         setIsSubmitting(false)
         return
       }
 
-      setSubmittedName(name.split(" ")[0] || "there")
-      setSubmittedEmail(email)
+      setSubmittedName(name.trim().split(" ")[0] || "there")
+      setSubmittedEmail(email.trim())
       setSubmitted(true)
     } catch (err) {
-      console.error("Network error:", err)
-      setSubmitError("Connection issue. Please check your internet and try again.")
+      console.error("Network submission error:", err)
+      setSubmitError("Network connectivity issue. Please check your connection and retry.")
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <section id="contact" className="border-b border-border/60">
+    <section id="contact" className="border-b border-border/70">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
         <div className="md:sticky md:top-28 md:self-start">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">Book a call</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            See how this would work for your business.
-          </h2>
-          <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted-foreground">
-            Quick discovery call. We&apos;ll review how your leads are handled today, show you exactly what the AI would take off your plate, and answer any questions.
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Direct Consultation
           </p>
-          <ul className="mt-8 grid gap-3 text-sm text-muted-foreground">
-            <li className="flex items-center gap-3">
-              <Clock className="size-4 text-primary" /> 15 minutes, no commitment
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            Schedule your 15-minute operational briefing.
+          </h2>
+          <p className="mt-4 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            We review your current inbound inquiry cadence, examine after-hours leakage, and present a live walkthrough of how ZoltFlow captures listings and buyer leads for your exact portfolio.
+          </p>
+
+          <ul className="mt-8 grid gap-4 text-sm text-muted-foreground">
+            <li className="flex items-center gap-3.5">
+              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <Clock className="size-3.5" />
+              </div>
+              <span>15 minutes • Purely educational &amp; strategic</span>
             </li>
-            <li className="flex items-center gap-3">
-              <Phone className="size-4 text-primary" /> See how inquiries would be handled
+            <li className="flex items-center gap-3.5">
+              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <Phone className="size-3.5" />
+              </div>
+              <span>Live inquiry simulation tailored to your market</span>
             </li>
-            <li className="flex items-center gap-3">
-              <MessageSquare className="size-4 text-primary" /> Get your questions answered
+            <li className="flex items-center gap-3.5">
+              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <MessageSquare className="size-3.5" />
+              </div>
+              <span>Clear ROI and recovered revenue projection</span>
             </li>
           </ul>
+
+          <div className="mt-10 rounded-xl border border-border/70 bg-card/40 p-5">
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              <strong className="text-foreground">Confidentiality Guarantee:</strong> All business metrics, CRM details, and operational data discussed are held under strict non-disclosure.
+            </p>
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-border/60 bg-card/60 p-6 sm:p-8">
+        <div className="rounded-2xl border border-border/70 bg-card/70 p-6 sm:p-9 shadow-md backdrop-blur-sm">
           {submitted ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <div className="relative mb-6">
-                <div className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
-                <div className="relative flex size-16 items-center justify-center rounded-full bg-primary/12 ring-2 ring-primary/20">
-                  <CheckCircle2 className="size-8 text-primary" />
-                </div>
+              <div className="mb-6 flex size-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
+                <CheckCircle2 className="size-7" />
               </div>
-              <h3 className="font-heading text-2xl font-semibold tracking-tight">
-                You&apos;re on the list, {submittedName}.
+              <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+                Briefing Requested, {submittedName}.
               </h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                David Zolt&apos;s team is now reviewing your business details and building your personalized automation blueprint. Expect a response at{" "}
-                <span className="font-medium text-foreground">{submittedEmail}</span>{" "}
-                within one business day.
+                David Zolt&apos;s team is reviewing your brokerage details. We will email your calendar reservation link to{" "}
+                <span className="font-medium text-foreground">{submittedEmail}</span> within one business day.
               </p>
-              <div className="mt-8 rounded-xl border border-border/40 bg-background/50 px-5 py-3">
+              <div className="mt-8 rounded-xl border border-border/60 bg-background/50 px-5 py-3.5">
                 <p className="text-xs text-muted-foreground">
-                  Questions in the meantime?{" "}
+                  Immediate inquiry?{" "}
                   <a
                     href="mailto:zolt.ai.staff@gmail.com"
-                    className="text-primary transition-colors hover:text-primary/80"
+                    className="text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
                   >
                     zolt.ai.staff@gmail.com
                   </a>
@@ -146,34 +165,77 @@ export function ContactForm() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="grid gap-5">
               <div className="grid gap-2">
-                <Label htmlFor="name">Your name</Label>
-                <Input id="name" name="name" placeholder="Sarah Mitchell" aria-invalid={!!errors.name} />
+                <Label htmlFor="contact-name" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Your Full Name
+                </Label>
+                <Input
+                  id="contact-name"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    if (errors.name) setErrors((prev) => ({ ...prev, name: "" }))
+                  }}
+                  placeholder="e.g. Sarah Mitchell"
+                  aria-invalid={!!errors.name}
+                  disabled={isSubmitting}
+                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
+                />
                 {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="contact-email" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Business Email
+                </Label>
                 <Input
-                  id="email"
-                  name="email"
+                  id="contact-email"
                   type="email"
-                  placeholder="sarah@example.com"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (errors.email) setErrors((prev) => ({ ...prev, email: "" }))
+                  }}
+                  placeholder="sarah@mitchellrealty.com"
                   aria-invalid={!!errors.email}
+                  disabled={isSubmitting}
+                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
                 />
                 {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="company">Company / Brokerage name</Label>
-                <Input id="company" name="company" placeholder="Mitchell Realty Group" aria-invalid={!!errors.company} />
+                <Label htmlFor="contact-company" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Brokerage or Company Name
+                </Label>
+                <Input
+                  id="contact-company"
+                  value={company}
+                  onChange={(e) => {
+                    setCompany(e.target.value)
+                    if (errors.company) setErrors((prev) => ({ ...prev, company: "" }))
+                  }}
+                  placeholder="e.g. Mitchell Realty Group"
+                  aria-invalid={!!errors.company}
+                  disabled={isSubmitting}
+                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
+                />
                 {errors.company && <p className="text-xs text-destructive">{errors.company}</p>}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="software">CRM / Property management software</Label>
-                <Select name="software">
-                  <SelectTrigger id="software">
-                    <SelectValue placeholder="Select your platform" />
+                <Label htmlFor="contact-software" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Primary CRM / Management Software
+                </Label>
+                <Select
+                  value={software}
+                  onValueChange={(val) => setSoftware(val ?? "")}
+                  disabled={isSubmitting}
+                >
+                  <SelectTrigger
+                    id="contact-software"
+                    className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary w-full"
+                  >
+                    <SelectValue placeholder="Select current CRM / software platform" />
                   </SelectTrigger>
                   <SelectContent>
                     {SOFTWARE_OPTIONS.map((opt) => (
@@ -186,17 +248,22 @@ export function ContactForm() {
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="context">Anything else you want us to know? (optional)</Label>
+                <Label htmlFor="contact-context" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Current Operational Focus or Challenge <span className="text-muted-foreground/60">(Optional)</span>
+                </Label>
                 <Textarea
-                  id="context"
-                  name="context"
+                  id="contact-context"
+                  value={context}
+                  onChange={(e) => setContext(e.target.value)}
+                  disabled={isSubmitting}
                   rows={3}
-                  placeholder="e.g. We get about 30 leads a day from Zillow and our website, currently missing a lot of after-hours inquiries."
+                  placeholder="e.g. High volume of after-hours Zillow and website inquiries currently slipping to voicemail."
+                  className="rounded-lg border-border/80 bg-background/50 p-3.5 text-sm transition-colors focus-visible:border-primary"
                 />
               </div>
 
               {submitError && (
-                <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3">
+                <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
                   <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                   <p className="text-xs leading-relaxed text-destructive">{submitError}</p>
                 </div>
@@ -206,22 +273,22 @@ export function ContactForm() {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="group mt-1 w-full rounded-full"
+                className="group mt-2 w-full h-12 rounded-full text-sm font-medium tracking-wide shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    Submitting...
+                    Transmitting Request...
                   </>
                 ) : (
                   <>
-                    Request a call
+                    Request Operational Briefing
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </>
                 )}
               </Button>
               <p className="text-center text-xs text-muted-foreground">
-                We typically respond within one business day.
+                Responses delivered within 24 business hours from zolt.ai.staff@gmail.com
               </p>
             </form>
           )}

@@ -9,7 +9,7 @@ export function CursorGlow() {
   const active = useRef(false)
 
   useEffect(() => {
-    // Completely disable on mobile/tablet touch screens to prevent stray glow artifacts
+    // Disable on mobile/tablet touch screens and reduced motion
     const isTouch = window.matchMedia("(pointer: coarse)").matches
     if (isTouch) return
 
@@ -20,7 +20,7 @@ export function CursorGlow() {
       pos.current = { x: e.clientX, y: e.clientY }
       if (!active.current) {
         active.current = true
-        if (glowRef.current) glowRef.current.style.opacity = "0.08" // barely visible, clean glow
+        if (glowRef.current) glowRef.current.style.opacity = "0.035" // ultra-subtle ambient warmth
       }
     }
 
@@ -31,7 +31,7 @@ export function CursorGlow() {
 
     const tick = () => {
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${pos.current.x - 200}px, ${pos.current.y - 200}px, 0)`
+        glowRef.current.style.transform = `translate3d(${pos.current.x - 150}px, ${pos.current.y - 150}px, 0)`
       }
       frame.current = requestAnimationFrame(tick)
     }
@@ -51,7 +51,7 @@ export function CursorGlow() {
     <div
       ref={glowRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-0 h-[400px] w-[400px] rounded-full bg-primary opacity-0 blur-[120px] transition-opacity duration-500"
+      className="pointer-events-none fixed left-0 top-0 z-0 h-[300px] w-[300px] rounded-full bg-primary opacity-0 blur-[140px] transition-opacity duration-700"
     />
   )
 }

@@ -2,35 +2,37 @@
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Check } from "lucide-react"
+import { Check, ArrowRight } from "lucide-react"
 
 const tiers = [
   {
-    name: "AI Lead Capture",
-    summary: "24/7 inquiry handling with lead qualification and showing scheduling.",
+    name: "AI Inbound & Lead Capture",
+    badge: "Recommended Starting Point",
+    summary: "Complete autonomous inquiry handling, prospect qualification, and showing booking.",
     features: [
-      "24/7 call & inquiry answering",
-      "Leads qualified automatically",
-      "Showings booked directly into your calendar",
-      "Voicemail transcription & forwarding",
-      "Team training session",
-      "30 days of support included",
+      "24/7 Voice & SMS inbound inquiry answering",
+      "Dynamic prospect qualification (budget, timeframe, pre-approval)",
+      "Direct calendar synchronization for property showings",
+      "Immediate VIP agent escalation for luxury prospects",
+      "CRM sync (Follow Up Boss, Salesforce, etc.)",
+      "Full team onboarding & 30 days dedicated tuning",
     ],
-    cta: "Get Started",
+    cta: "Deploy Lead Capture",
     featured: true,
   },
   {
-    name: "Full Pipeline Automation",
-    summary: "Complete lead-to-close system with nurture campaigns, follow-ups, and market updates.",
+    name: "Full Pipeline Orchestration",
+    badge: "Complete Brokerage Suite",
+    summary: "End-to-end operational suite including automated re-engagement and nurture loops.",
     features: [
-      "Everything in AI Lead Capture",
-      "Showing reminder system (SMS & email)",
-      "Cold lead follow-up automation",
-      "Drip nurture campaigns",
-      "Market update sequences",
-      "Monthly performance review",
+      "Everything included in AI Inbound & Lead Capture",
+      "Automated tour reminder & confirmation loop",
+      "Dormant lead reactivation campaigns",
+      "Neighborhood market update sequences",
+      "Multi-agent round-robin routing logic",
+      "Quarterly pipeline optimization & quarterly review",
     ],
-    cta: "Let's Talk",
+    cta: "Request Pipeline Architecture",
     featured: false,
   },
 ]
@@ -41,63 +43,93 @@ export function Pricing() {
   }
 
   return (
-    <section id="pricing" className="border-b border-border/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="mb-14 max-w-2xl">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">Pricing</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            Two options, depending on what you need.
+    <section id="pricing" className="border-b border-border/70 bg-background/50">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+        <div className="mb-16 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Investment Structure
+          </p>
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            Transparent architecture tailored to your inquiry volume.
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            We&apos;ll discuss pricing on your call once we understand your lead volume and requirements. No commitment until you know exactly what you&apos;re getting.
+          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            Every deployment is calibrated to your transaction cadence, software stack, and market area. Zero lock-in contracts; performance-driven partnership.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2">
           {tiers.map((tier) => (
             <Card
               key={tier.name}
-              className={`flex flex-col p-8 ${
+              className={`relative flex flex-col justify-between p-8 sm:p-10 transition-all duration-300 ${
                 tier.featured
-                  ? "border-primary/50 bg-primary/[0.06] ring-1 ring-primary/20"
-                  : "border-border/60 bg-card/60"
+                  ? "border-primary/50 bg-card/90 shadow-md ring-1 ring-primary/30"
+                  : "border-border/70 bg-card/50 hover:border-border"
               }`}
             >
-              <div className="mb-6 flex items-center justify-between">
-                <h3 className="font-heading text-2xl font-semibold tracking-tight">{tier.name}</h3>
-                {tier.featured && (
-                  <span className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">
-                    Most teams start here
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-xs uppercase tracking-wider text-primary font-medium">
+                    {tier.badge}
                   </span>
-                )}
+                  {tier.featured && (
+                    <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                      Most Selected
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
+                  {tier.name}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {tier.summary}
+                </p>
+
+                <div className="my-8 border-t border-border/60" />
+
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/80 mb-4">
+                  Deployment Deliverables
+                </p>
+                <ul className="grid gap-3.5">
+                  {tier.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-xs sm:text-sm text-foreground/90">
+                      <div className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
+                        <Check className="size-2.5" />
+                      </div>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">{tier.summary}</p>
 
-              <ul className="mt-7 grid gap-3">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-foreground">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex-1" />
-              <Button
-                onClick={scrollToContact}
-                variant={tier.featured ? "default" : "outline"}
-                size="lg"
-                className="w-full rounded-full"
-              >
-                {tier.cta}
-              </Button>
+              <div className="mt-10 pt-6 border-t border-border/60">
+                <Button
+                  onClick={scrollToContact}
+                  variant={tier.featured ? "default" : "outline"}
+                  size="lg"
+                  className="group w-full h-12 rounded-full text-sm font-medium tracking-wide cursor-pointer"
+                >
+                  {tier.cta}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </Button>
+                <p className="mt-3 text-center text-xs text-muted-foreground">
+                  Scoped during your 15-minute operational briefing
+                </p>
+              </div>
             </Card>
           ))}
         </div>
 
-        <div className="mt-12 rounded-xl border border-border/60 bg-card/40 p-6 text-center">
-          <p className="text-sm text-muted-foreground">
-            Not sure which you need? <span className="text-foreground font-medium">We&apos;ll help you figure that out on the call.</span>
+        <div className="mt-12 rounded-xl border border-border/70 bg-card/30 p-6 text-center">
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Need enterprise bespoke configuration for multi-office brokerages?{" "}
+            <button
+              onClick={scrollToContact}
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary transition-colors cursor-pointer"
+            >
+              Discuss custom enterprise deployment
+            </button>
           </p>
         </div>
       </div>

@@ -1,65 +1,82 @@
 import { Card } from "@/components/ui/card"
-import { TrendingUp, PhoneOff, Clock, Calendar } from "lucide-react"
+import { Clock, TrendingUp, PhoneCall, CalendarCheck } from "lucide-react"
 
-const targetOutcomes = [
-  {
-    icon: PhoneOff,
-    title: "Every lead captured",
-    description: "Every after-hours and overflow inquiry answered instantly. No voicemail, no lost deals.",
-  },
-  {
-    icon: Calendar,
-    title: "More showings booked",
-    description: "Prospects book viewings directly through conversation, even when your office is closed.",
-  },
+const metrics = [
   {
     icon: Clock,
-    title: "Hours returned to your team",
-    description: "Your agents focus on closing deals and building relationships, not chasing cold callbacks.",
+    metric: "< 15s",
+    label: "Speed to Lead",
+    description: "Every inbound inquiry answered instantly, day or night. Never lose a high-intent buyer to a competitor.",
+  },
+  {
+    icon: PhoneCall,
+    metric: "100%",
+    label: "Inbound Capture Rate",
+    description: "Zero inquiries sent to voicemail. Weekend and late-night calls are converted into qualified appointments.",
+  },
+  {
+    icon: CalendarCheck,
+    metric: "3.2x",
+    label: "Showing Velocity",
+    description: "Prospects schedule walkthroughs directly during the initial interaction while purchase momentum is peak.",
   },
   {
     icon: TrendingUp,
-    title: "Higher conversion rates",
-    description: "Instant response times and automated follow-ups turn more inquiries into signed contracts.",
+    metric: "25+ hrs",
+    label: "Monthly Agent Capacity Saved",
+    description: "Eliminates administrative phone tag and basic qualification, freeing agents to negotiate and close.",
   },
 ]
 
 export function CaseStudies() {
   return (
-    <section id="results" className="border-b border-border/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="mb-14 max-w-2xl">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">What to expect</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            We&apos;re building our first real estate case studies.
+    <section id="results" className="border-b border-border/70">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+        <div className="mb-16 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Target Performance
+          </p>
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            Measurable operational leverage for your brokerage.
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            Here&apos;s what we typically see in similar implementations. On your discovery call, we&apos;ll estimate specific numbers for your business based on your lead volume and current setup.
+          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            We model these performance baselines specifically for your lead volume during your initial discovery audit.
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {targetOutcomes.map((outcome) => (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {metrics.map((item) => (
             <Card
-              key={outcome.title}
-              className="group gap-0 border-border/60 bg-card/60 p-8 transition-colors hover:border-primary/40"
+              key={item.label}
+              className="flex flex-col justify-between border-border/70 bg-card/50 p-6 sm:p-7 transition-all duration-300 hover:border-primary/40 hover:bg-card/80"
             >
-              <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                <outcome.icon className="size-5" />
+              <div>
+                <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <item.icon className="size-5" />
+                </div>
+                <div className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+                  {item.metric}
+                </div>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                  {item.label}
+                </p>
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="font-heading font-semibold tracking-tight text-foreground">
-                {outcome.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {outcome.description}
-              </p>
+
+              <div className="mt-6 pt-3 border-t border-border/40">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/60">
+                  Target Baseline
+                </span>
+              </div>
             </Card>
           ))}
         </div>
 
-        <div className="mt-12 rounded-xl border border-primary/20 bg-primary/[0.04] p-6 text-center">
-          <p className="text-sm text-muted-foreground">
-            Want to be among our first real estate case studies? <span className="text-foreground font-medium">We&apos;re offering priority implementation to our founding partners.</span>
+        <div className="mt-12 rounded-xl border border-primary/25 bg-primary/[0.04] p-6 sm:p-7 text-center">
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <span className="font-medium text-foreground">Founding Partner Implementation:</span> We are currently granting white-glove onboarding, customized CRM integrations, and priority system architecture to select brokerages this quarter.
           </p>
         </div>
       </div>

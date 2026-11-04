@@ -3,47 +3,81 @@ import Link from "next/link"
 
 export function SiteFooter() {
   return (
-    <footer className="bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-14">
+    <footer className="border-t border-border/70 bg-background text-foreground">
+      <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
-          <div className="max-w-xs">
-            <div className="flex items-center gap-2">
-              <Image
-                src="/logo.png"
-                alt="ZoltFlow logo"
-                width={28}
-                height={28}
-                className="rounded-md object-contain"
-              />
-              <span className="font-heading text-base font-semibold tracking-tight">ZoltFlow</span>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              AI automation for real estate and property. Stop losing leads to missed calls and slow response times.
+          <div className="max-w-sm">
+            <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
+              <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-card">
+                <Image
+                  src="/logo.png"
+                  alt="ZoltFlow logo"
+                  width={26}
+                  height={26}
+                  className="object-contain"
+                />
+              </div>
+              <span className="font-heading text-base font-semibold tracking-tight text-foreground">
+                ZoltFlow
+              </span>
+            </Link>
+            <p className="mt-4 text-xs sm:text-sm leading-relaxed text-muted-foreground">
+              Autonomous AI lead infrastructure for high-performing real estate brokerages and property management firms. Zero missed calls. Instant tour scheduling. 24/7 lead qualification.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-12 sm:gap-20">
+          <div className="grid grid-cols-2 gap-12 sm:gap-16">
             <div>
-              <h3 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Contact</h3>
-              <ul className="mt-4 grid gap-3 text-sm">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">
+                Navigation
+              </h3>
+              <ul className="mt-4 grid gap-2.5 text-xs sm:text-sm">
+                <li>
+                  <a href="#services" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Services
+                  </a>
+                </li>
+                <li>
+                  <a href="#process" className="text-muted-foreground transition-colors hover:text-foreground">
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Investment
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="text-muted-foreground transition-colors hover:text-foreground">
+                    FAQ
+                  </a>
+                </li>
+                <li>
+                  <Link href="/apply" className="text-primary transition-colors hover:text-primary/80 font-medium">
+                    Apply Now &rarr;
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/80">
+                Direct &amp; Legal
+              </h3>
+              <ul className="mt-4 grid gap-2.5 text-xs sm:text-sm">
                 <li>
                   <a
                     href="mailto:zolt.ai.staff@gmail.com"
-                    className="text-foreground transition-colors hover:text-primary"
+                    className="text-muted-foreground transition-colors hover:text-foreground"
                   >
                     zolt.ai.staff@gmail.com
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-foreground transition-colors hover:text-primary">
-                    Book a call
+                  <a href="#contact" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Book Discovery Call
                   </a>
                 </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs font-medium uppercase tracking-widest text-muted-foreground">Legal</h3>
-              <ul className="mt-4 grid gap-3 text-sm">
                 <li>
                   <Link href="/privacy" className="text-muted-foreground transition-colors hover:text-foreground">
                     Privacy Policy
@@ -59,9 +93,10 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border/60 pt-6">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} ZoltFlow. All rights reserved.
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-8 text-xs text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} ZoltFlow. All rights reserved.</p>
+          <p className="font-mono text-[11px] text-muted-foreground/60">
+            Secure Infrastructure • Fair Housing Compliant
           </p>
         </div>
       </div>

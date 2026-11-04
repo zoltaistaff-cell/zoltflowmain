@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f1a14',
+  themeColor: '#111112',
 }
 
 const jsonLd = {

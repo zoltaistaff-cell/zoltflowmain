@@ -7,49 +7,54 @@ import {
 
 const faqs = [
   {
-    q: "Will this replace my agents or ISAs?",
-    a: "No. This handles the repetitive inquiry responses and initial qualification so your agents can focus on showings, negotiations, and closings. It's like having an ISA that works 24/7 without the salary. Your team still handles complex questions, negotiations, and everything that benefits from a human touch.",
+    q: "Will this replace our internal agents or licensed ISAs?",
+    a: "No. ZoltFlow acts as an autonomous multiplier. It absorbs the high-frequency, repetitive burden of 24/7 inbound inquiry triage and basic qualification so your licensed agents can focus exclusively on client relationships, property walkthroughs, negotiations, and closings. It is equivalent to having a tireless assistant working around the clock without payroll drag.",
   },
   {
-    q: "What CRM and tools do you integrate with?",
-    a: "Salesforce, Follow Up Boss, KvCORE, Buildium, AppFolio, Zillow, Realtor.com, and most major platforms. If you're on something else, we'll assess compatibility on our call.",
+    q: "Which CRMs, MLS tools, and software platforms are supported?",
+    a: "We provide native integrations with Follow Up Boss, Salesforce, KvCORE, Buildium, AppFolio, HubSpot, and Zoho, alongside webhook synchronizations for custom lead capture portals (Zillow, Realtor.com, personal brokerage sites). If your brokerage uses a proprietary internal CRM, we construct a tailored API connector during onboarding.",
   },
   {
-    q: "How does this handle different property types?",
-    a: "Whether you're in residential sales, commercial leasing, property management, or luxury real estate — the AI is configured specifically for your business. It learns your listings, your processes, and your qualifying criteria.",
+    q: "How does the AI handle diverse property types and complex listings?",
+    a: "Whether your portfolio encompasses high-density residential sales, luxury estates, commercial leases, or multi-family property management, the system is explicitly vectorized with your listings, pricing guidance, HOA guidelines, and local market nuances. It never gives inaccurate property specifications.",
   },
   {
-    q: "What happens when the AI can't handle something?",
-    a: "High-value leads and complex situations get forwarded to your team immediately with full context. The caller gets transferred, and your agent receives a summary of the conversation so far. You always stay in control of important deals.",
+    q: "What happens when an inquiry requires human judgment or luxury discretion?",
+    a: "Our Executive Human-in-the-Loop protocol immediately flags high-net-worth buyers, complex commercial terms, or dissatisfied callers. The system performs an instant warm transfer to your designated broker or delivers an instant SMS/email dossier containing the full conversation history.",
   },
   {
-    q: "How quickly can this be set up?",
-    a: "Typically 5-10 business days from our kickoff. We configure the system, connect your CRM and listing platforms, and train your team. Training takes one session, usually under an hour.",
+    q: "What is the expected deployment timeline?",
+    a: "Typically 5 to 7 business days from initial architecture kickoff. We configure your knowledge base, establish encrypted CRM connections, conduct end-to-end sandbox testing, and hold a 45-minute orientation with your team.",
   },
   {
-    q: "What does the discovery call involve?",
-    a: "About 15 minutes. We ask about your current lead volume, how you handle after-hours inquiries now, and what tools you use. We'll show you exactly what this would handle for your business and answer any questions. No commitment, no pressure.",
+    q: "What should we expect during the 15-minute discovery call?",
+    a: "We conduct an objective review of your current inbound inquiry cadence, audit after-hours leakage, and review your current CRM workflow. We will demonstrate how our system would interface with your actual listings and outline exact ROI projections. There is zero obligation.",
   },
 ]
 
 export function Faq() {
   return (
-    <section id="faq" className="border-b border-border/60">
-      <div className="mx-auto max-w-3xl px-6 py-20 md:py-28">
-        <div className="mb-12 text-center">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">Questions</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            What real estate professionals usually ask.
+    <section id="faq" className="border-b border-border/70">
+      <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
+        <div className="mb-14 text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Inquiry Clarifications
+          </p>
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            Frequently addressed questions by real estate leaders.
           </h2>
+          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground max-w-xl mx-auto">
+            Everything you need to know about integrating autonomous lead infrastructure into your brokerage operations.
+          </p>
         </div>
 
-        <Accordion collapsible className="w-full">
+        <Accordion collapsible className="w-full divide-y divide-border/60 rounded-xl border border-border/70 bg-card/40 px-6 sm:px-8">
           {faqs.map((faq, i) => (
-            <AccordionItem key={faq.q} value={`item-${i}`} className="border-border/60">
-              <AccordionTrigger className="text-left font-heading text-base font-medium hover:no-underline">
+            <AccordionItem key={faq.q} value={`item-${i}`} className="border-border/60 py-1">
+              <AccordionTrigger className="text-left font-heading text-base font-medium text-foreground py-5">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+              <AccordionContent className="text-sm leading-relaxed text-muted-foreground pb-5">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

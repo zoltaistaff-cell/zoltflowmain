@@ -1,61 +1,124 @@
 import { Card } from "@/components/ui/card"
-import { Phone, Calendar, MessageSquare, Home, Users, TrendingUp } from "lucide-react"
+import { PhoneCall, CalendarCheck, MessageSquareText, Shield, Sparkles, Workflow } from "lucide-react"
 
 export function OffersBento() {
   return (
-    <section id="services" className="border-b border-border/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="mb-14 max-w-2xl">
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">What we build</p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            Three systems to stop losing leads to voicemail.
+    <section id="services" className="border-b border-border/70 bg-background/50">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+        <div className="mb-16 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Architecture &amp; Solutions
+          </p>
+          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+            Three core systems that convert missed calls into closed transactions.
           </h2>
+          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+            Engineered specifically for real estate operators who cannot afford delayed response times or disjointed client experiences.
+          </p>
         </div>
 
-        <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
-          <Card className="flex flex-col justify-between border-border/60 bg-card/60 p-8 md:col-span-2 md:row-span-2">
+        <div className="grid gap-6 md:grid-cols-3">
+          {/* Main Feature - 2 cols on md */}
+          <Card className="flex flex-col justify-between border-border/70 bg-card/60 p-8 sm:p-10 md:col-span-2 transition-all duration-300 hover:border-primary/40 hover:bg-card/80">
             <div>
-              <div className="mb-6 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-                <Phone className="size-5" />
+              <div className="mb-6 inline-flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <PhoneCall className="size-5" />
               </div>
-              <h3 className="font-heading text-2xl font-semibold tracking-tight">AI Lead Capture</h3>
-              <p className="mt-3 max-w-md text-pretty leading-relaxed text-muted-foreground">
-                Every inquiry gets answered, even when your agents are showing properties or the office is closed. Our AI handles the conversation, qualifies leads, schedules showings, and notifies your team in real time.
+              <span className="ml-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Flagship Pipeline
+              </span>
+              <h3 className="mt-2 font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                Autonomous 24/7 Inbound Lead Capture
+              </h3>
+              <p className="mt-4 max-w-xl text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+                When prospects inquire after business hours or while your team is on property walkthroughs, our AI answers instantly via voice and SMS. It engages in natural conversation, parses buying or leasing criteria, captures pre-approval status, and books the tour immediately.
               </p>
             </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {[
-                { icon: Phone, text: "Missed calls answered automatically" },
-                { icon: Calendar, text: "Showings booked 24/7" },
-                { icon: MessageSquare, text: "Inquiries qualified instantly" },
-                { icon: Users, text: "Leads routed to the right agent" },
-              ].map((item) => (
-                <li key={item.text} className="flex items-center gap-3 text-sm text-foreground">
-                  <item.icon className="size-4 shrink-0 text-primary" />
-                  {item.text}
-                </li>
-              ))}
-            </ul>
+
+            <div className="mt-8 border-t border-border/60 pt-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {[
+                  { title: "Zero Lag Response", desc: "Answers within 3 rings or 10 seconds on SMS" },
+                  { title: "Deep Qualification", desc: "Budget, timeline, property type, and intent captured" },
+                  { title: "Direct Calendar Sync", desc: "Matches available agent showing windows" },
+                  { title: "VIP Escalation", desc: "Routes high-net-worth inquiries directly to your phone" },
+                ].map((item) => (
+                  <div key={item.title} className="flex items-start gap-3">
+                    <div className="mt-1 size-1.5 shrink-0 rounded-full bg-primary" />
+                    <div>
+                      <p className="text-xs font-semibold tracking-wide text-foreground">{item.title}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </Card>
 
-          <Card className="border-border/60 bg-card/60 p-8">
-            <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-              <Home className="size-5" />
+          {/* Secondary 1 */}
+          <Card className="flex flex-col justify-between border-border/70 bg-card/60 p-8 transition-all duration-300 hover:border-primary/40 hover:bg-card/80">
+            <div>
+              <div className="mb-6 inline-flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <CalendarCheck className="size-5" />
+              </div>
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                Showing &amp; Tour Management
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Automated multi-channel confirmations and intelligent calendar coordination eliminate no-shows. Prospects can modify appointments seamlessly without phone tag.
+              </p>
             </div>
-            <h3 className="font-heading text-xl font-semibold tracking-tight">Showing & Tour Automation</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Automatic SMS and email confirmations reduce no-shows. If a prospect needs to reschedule, they can do it without calling your office.
-            </p>
+
+            <div className="mt-8 border-t border-border/60 pt-6">
+              <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                <Shield className="size-3.5 text-primary" />
+                <span>Synchronized with Google, Outlook, &amp; CRM</span>
+              </div>
+            </div>
           </Card>
 
-          <Card className="border-border/60 bg-card/60 p-8">
-            <div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
-              <TrendingUp className="size-5" />
+          {/* Secondary 2 */}
+          <Card className="flex flex-col justify-between border-border/70 bg-card/60 p-8 transition-all duration-300 hover:border-primary/40 hover:bg-card/80">
+            <div>
+              <div className="mb-6 inline-flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <Workflow className="size-5" />
+              </div>
+              <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                Reactivation &amp; Nurture Sequences
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Leads that went quiet are systematically reactivated through contextual market updates, listing alerts, and personalized re-engagement workflows.
+              </p>
             </div>
-            <h3 className="font-heading text-xl font-semibold tracking-tight">Follow-Up & Nurture Campaigns</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              When leads go cold, we follow up automatically. Drip campaigns, market updates, and reactivation sequences keep your pipeline warm and your closings on track.
-            </p>
+
+            <div className="mt-8 border-t border-border/60 pt-6">
+              <div className="flex items-center gap-2 text-xs font-medium text-foreground">
+                <Sparkles className="size-3.5 text-primary" />
+                <span>Reclaim dormant CRM pipeline value</span>
+              </div>
+            </div>
+          </Card>
+
+          {/* Secondary 3 spanning 2 cols or 1 col */}
+          <Card className="flex flex-col justify-between border-border/70 bg-card/60 p-8 md:col-span-2 transition-all duration-300 hover:border-primary/40 hover:bg-card/80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <div className="mb-4 inline-flex size-11 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <MessageSquareText className="size-5" />
+                </div>
+                <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">
+                  Custom Knowledge &amp; Guardrails
+                </h3>
+                <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+                  Your AI is trained strictly on your brokerage’s listings, pricing guidelines, HOA rules, and disclosure standards. It never hallucinates property specifications.
+                </p>
+              </div>
+              <div className="shrink-0 rounded-lg border border-border/60 bg-background/50 p-4 text-xs font-mono text-muted-foreground">
+                <p className="text-foreground font-semibold">Strict Guardrails</p>
+                <p className="mt-1">Zero unauthorized quotes</p>
+                <p>Audited conversation logs</p>
+              </div>
+            </div>
           </Card>
         </div>
       </div>
