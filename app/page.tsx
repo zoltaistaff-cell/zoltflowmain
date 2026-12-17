@@ -9,12 +9,10 @@ import { Faq } from "@/components/faq"
 import { FinalCta } from "@/components/final-cta"
 import { ContactForm } from "@/components/contact-form"
 import { SiteFooter } from "@/components/site-footer"
-import { CursorGlow } from "@/components/cursor-glow"
 
 export default function Page() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
-      <CursorGlow />
       <SiteHeader />
       <main>
         <Hero />

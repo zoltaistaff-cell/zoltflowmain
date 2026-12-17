@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { ArrowLeft } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -32,13 +33,16 @@ export default function TermsPage() {
             </span>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" />
-            <span>Return</span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              <span>Return</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -50,7 +54,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="mt-2 text-xs font-mono text-muted-foreground">
-          Effective as of {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+          Last updated: December 2026
         </p>
 
         <div className="mt-12 space-y-10 text-sm leading-relaxed text-muted-foreground">

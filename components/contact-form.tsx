@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Magnetic } from "@/components/ui/magnetic"
 import { Textarea } from "@/components/ui/textarea"
 import {
   Select,
@@ -137,7 +138,8 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border/70 bg-card/70 p-6 sm:p-9 shadow-md backdrop-blur-sm">
+        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-6 shadow-md surface-specular backdrop-blur-sm sm:p-9">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px champagne-hairline" />
           {submitted ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
               <div className="mb-6 flex size-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
@@ -269,24 +271,28 @@ export function ContactForm() {
                 </div>
               )}
 
-              <Button
-                type="submit"
-                size="lg"
-                disabled={isSubmitting}
-                className="group mt-2 w-full h-12 rounded-full text-sm font-medium tracking-wide shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="size-4 animate-spin" />
-                    Transmitting Request...
-                  </>
-                ) : (
-                  <>
-                    Request Operational Briefing
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                  </>
-                )}
-              </Button>
+              <Magnetic strength={6} innerStrength={3} disabled={isSubmitting} className="mt-2 w-full">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isSubmitting}
+                  className="btn-sheen group h-12 w-full rounded-full text-sm font-medium tracking-wide shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer"
+                >
+                  <span data-magnetic-inner className="inline-flex items-center gap-2">
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Transmitting Request...
+                      </>
+                    ) : (
+                      <>
+                        Request Operational Briefing
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                      </>
+                    )}
+                  </span>
+                </Button>
+              </Magnetic>
               <p className="text-center text-xs text-muted-foreground">
                 Responses delivered within 24 business hours from zolt.ai.staff@gmail.com
               </p>

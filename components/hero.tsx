@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { Magnetic } from "@/components/ui/magnetic"
 import { ArrowRight, ChevronDown } from "lucide-react"
 
 const INTEGRATIONS = [
@@ -23,37 +24,41 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-border/70">
-      {/* Subtle warm champagne ambient mesh - restrained and luxury */}
+      {/* Subtle warm champagne architectural spotlight - restrained and editorial */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(ellipse 70% 50% at 50% -10%, oklch(0.76 0.065 72 / 0.06), transparent 80%)",
+            "radial-gradient(ellipse 75% 55% at 50% -12%, color-mix(in oklch, var(--primary) 11%, transparent), transparent 78%)",
         }}
       />
-      
-      {/* Minimal subtle architectural grid */}
+
+      {/* Radially masked architectural grid so lines dissolve cleanly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.02]"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.03]"
         style={{
           backgroundImage:
             "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+          backgroundSize: "72px 72px",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 35%, black 25%, transparent 82%)",
+          maskImage:
+            "radial-gradient(ellipse 80% 70% at 50% 35%, black 25%, transparent 82%)",
         }}
       />
 
       <div className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32 md:py-40">
         <div className="mx-auto max-w-3xl text-center">
           {/* Refined Status Pill */}
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/60 px-3.5 py-1 text-xs text-muted-foreground shadow-xs backdrop-blur-sm">
+          <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/80 px-4 py-1.5 text-xs text-muted-foreground shadow-xs surface-specular backdrop-blur-sm">
             <span className="size-1.5 rounded-full bg-primary" />
             <span className="font-medium tracking-wide">Enterprise Real Estate Infrastructure</span>
           </div>
 
           {/* Heading */}
-          <h1 className="font-heading text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl md:text-7xl text-foreground">
+          <h1 className="font-heading text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-6xl md:text-7xl text-foreground">
             Your AI assistant that captures every lead and fills your calendar.
           </h1>
 
@@ -62,47 +67,55 @@ export function Hero() {
             Stop losing qualified buyers and listings to unanswered calls. We deploy bespoke AI systems that handle inquiries 24/7, qualify prospect criteria, schedule showings directly into your CRM, and conduct automated follow-ups.
           </p>
 
-          {/* Dual CTAs */}
+          {/* Dual Magnetic CTAs */}
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button
-              onClick={scrollToContact}
-              size="lg"
-              className="group h-12 rounded-full px-8 text-sm font-medium tracking-wide shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer"
-            >
-              Book Discovery Call
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Button>
+            <Magnetic strength={7} innerStrength={3.5}>
+              <Button
+                onClick={scrollToContact}
+                size="lg"
+                className="btn-sheen group h-12 rounded-full px-8 text-sm font-medium tracking-wide shadow-sm transition-all duration-300 hover:shadow-md cursor-pointer"
+              >
+                <span data-magnetic-inner className="inline-flex items-center gap-2">
+                  Book Discovery Call
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </Button>
+            </Magnetic>
 
-            <Button
-              onClick={scrollToServices}
-              variant="outline"
-              size="lg"
-              className="h-12 rounded-full px-7 text-sm font-medium tracking-wide border-border/80 hover:bg-card/80 cursor-pointer"
-            >
-              Explore Systems
-              <ChevronDown className="size-4 opacity-70" />
-            </Button>
+            <Magnetic strength={4} innerStrength={2}>
+              <Button
+                onClick={scrollToServices}
+                variant="outline"
+                size="lg"
+                className="group h-12 rounded-full px-7 text-sm font-medium tracking-wide border-border/80 bg-card/50 surface-specular hover:bg-card cursor-pointer"
+              >
+                <span data-magnetic-inner className="inline-flex items-center gap-2">
+                  Explore Systems
+                  <ChevronDown className="size-4 opacity-70 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </span>
+              </Button>
+            </Magnetic>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground/80 tracking-wide">
+          <p className="mt-5 text-xs text-muted-foreground/80 tracking-wide">
             15-minute briefing • Custom operational blueprint prepared for your team
           </p>
 
           {/* Integration Bar */}
           <div className="mt-20 border-t border-border/60 pt-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/60 mb-5">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground/60">
               Native synchronization with your existing stack
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs">
               {INTEGRATIONS.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-md border border-border/60 bg-card/40 px-3 py-1.5 text-xs font-medium text-muted-foreground/90 transition-colors duration-200 hover:border-primary/40 hover:text-foreground cursor-default"
+                  className="rounded-md border border-border/70 bg-card/60 px-3.5 py-1.5 text-xs font-medium text-muted-foreground/90 surface-specular transition-all duration-200 hover:border-primary/40 hover:text-foreground cursor-default"
                 >
                   {tool}
                 </span>
               ))}
-              <span className="rounded-md border border-border/40 bg-card/20 px-3 py-1.5 text-xs font-normal text-muted-foreground/50">
+              <span className="rounded-md border border-border/40 bg-card/30 px-3.5 py-1.5 text-xs font-normal text-muted-foreground/55">
                 + Custom MLS &amp; CRMs
               </span>
             </div>

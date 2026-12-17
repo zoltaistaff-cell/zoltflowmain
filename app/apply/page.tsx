@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { CursorGlow } from "@/components/cursor-glow"
 import { IntakeForm } from "@/components/intake-form"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { PhoneCall, ShieldCheck, Clock, ArrowLeft } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -35,13 +35,21 @@ const trustItems = [
 export default function ApplyPage() {
   return (
     <main className="relative min-h-dvh overflow-x-hidden bg-background text-foreground">
-      <CursorGlow />
+      {/* Subtle top champagne ambient light */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 45% at 50% -10%, color-mix(in oklch, var(--primary) 8%, transparent), transparent 75%)",
+        }}
+      />
 
       {/* Header */}
-      <header className="relative z-10 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <header className="relative z-10 border-b border-border/70 bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
-            <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-card">
+            <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/70 bg-card surface-specular">
               <Image
                 src="/logo.png"
                 alt="ZoltFlow logo"
@@ -56,13 +64,16 @@ export default function ApplyPage() {
             </span>
           </Link>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="size-3.5" />
-            <span>Return Home</span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="size-3.5" />
+              <span>Return Home</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -73,7 +84,7 @@ export default function ApplyPage() {
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Private Deployment Application
           </span>
-          <h1 className="mt-4 text-balance font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-balance font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl">
             Autonomous lead infrastructure for producing real estate teams.
           </h1>
           <p className="mt-6 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
@@ -83,7 +94,7 @@ export default function ApplyPage() {
           <ul className="mt-10 flex flex-col gap-6">
             {trustItems.map((item) => (
               <li key={item.title} className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary surface-specular">
                   <item.icon className="size-5" aria-hidden="true" />
                 </div>
                 <div>

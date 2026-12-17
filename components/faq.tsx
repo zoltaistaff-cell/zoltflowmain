@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { Reveal } from "@/components/ui/reveal"
 
 const faqs = [
   {
@@ -36,30 +37,34 @@ export function Faq() {
   return (
     <section id="faq" className="border-b border-border/70">
       <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
-        <div className="mb-14 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Inquiry Clarifications
-          </p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-            Frequently addressed questions by real estate leaders.
-          </h2>
-          <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground max-w-xl mx-auto">
-            Everything you need to know about integrating autonomous lead infrastructure into your brokerage operations.
-          </p>
-        </div>
+        <Reveal>
+          <div className="mb-14 text-center">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              Inquiry Clarifications
+            </p>
+            <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
+              Frequently addressed questions by real estate leaders.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Everything you need to know about integrating autonomous lead infrastructure into your brokerage operations.
+            </p>
+          </div>
+        </Reveal>
 
-        <Accordion collapsible className="w-full divide-y divide-border/60 rounded-xl border border-border/70 bg-card/40 px-6 sm:px-8">
-          {faqs.map((faq, i) => (
-            <AccordionItem key={faq.q} value={`item-${i}`} className="border-border/60 py-1">
-              <AccordionTrigger className="text-left font-heading text-base font-medium text-foreground py-5">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground pb-5">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <Reveal delayMs={80}>
+          <Accordion collapsible className="w-full divide-y divide-border/60 rounded-xl border border-border/80 bg-card/75 px-6 sm:px-8 surface-specular">
+            {faqs.map((faq, i) => (
+              <AccordionItem key={faq.q} value={`item-${i}`} className="border-border/60 py-1">
+                <AccordionTrigger className="py-5 text-left font-heading text-base font-medium text-foreground">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Reveal>
       </div>
     </section>
   )

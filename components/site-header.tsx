@@ -1,11 +1,13 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
+import { Magnetic } from "@/components/ui/magnetic"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Menu, X, ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { cn } from "@/lib/utils"
 
 const navLinks = [
   { label: "Services", href: "#services" },
@@ -16,6 +18,70 @@ const navLinks = [
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeHref, setActiveHref] = useState<string | null>(null)
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null)
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  })
+
+  const navRef = useRef<HTMLElement>(null)
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+
+  const indicatorHref = hoveredHref ?? activeHref
+
+  const syncPill = useCallback((href: string | null) => {
+    const navEl = navRef.current
+    if (!navEl || !href) {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }))
+      return
+    }
+    const target = linkRefs.current[href]
+    if (!target) {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }))
+      return
+    }
+    setPillStyle({
+      left: target.offsetLeft,
+      width: target.offsetWidth,
+      opacity: 1,
+    })
+  }, [])
+
+  useEffect(() => {
+    syncPill(indicatorHref)
+  }, [indicatorHref, syncPill])
+
+  // Track scroll position & active section via scroll-spy
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16)
+
+      const offset = 140
+      let current: string | null = null
+      for (const link of navLinks) {
+        const el = document.querySelector(link.href)
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= offset && rect.bottom > offset) {
+          current = link.href
+          break
+        }
+      }
+      setActiveHref(current)
+    }
+
+    const handleResize = () => syncPill(indicatorHref)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", handleResize)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", handleResize)
+    }
+  }, [indicatorHref, syncPill])
 
   // Close mobile drawer on ESC key
   useEffect(() => {
@@ -60,7 +126,14 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl transition-colors duration-200">
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl",
+        scrolled
+          ? "border-border/80 bg-background/90 shadow-[0_8px_30px_-18px_oklch(0_0_0/0.65)]"
+          : "border-border/50 bg-background/75"
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         {/* Brand */}
         <Link
@@ -68,7 +141,7 @@ export function SiteHeader() {
           className="group flex items-center gap-2.5 transition-opacity hover:opacity-90"
           aria-label="ZoltFlow home"
         >
-          <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-card">
+          <div className="relative flex size-7 items-center justify-center overflow-hidden rounded-md border border-border/70 bg-card surface-specular">
             <Image
               src="/logo.png"
               alt="ZoltFlow logo"
@@ -83,22 +156,48 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main Navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleNav(e, link.href)}
-              className="text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Desktop Navigation with Sliding Architectural Pill */}
+        <nav
+          ref={navRef}
+          onMouseLeave={() => setHoveredHref(null)}
+          className="relative hidden items-center gap-1 rounded-full border border-border/60 bg-card/50 p-1 surface-specular md:flex"
+          aria-label="Main Navigation"
+        >
+          {/* Sliding pill indicator */}
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${pillStyle.left - 4}px)`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.opacity,
+            }}
+            className="pointer-events-none absolute left-1 top-1 bottom-1 rounded-full border border-primary/25 bg-primary/12 transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.34,1.35,0.64,1)]"
+          />
+
+          {navLinks.map((link) => {
+            const isCurrent = indicatorHref === link.href
+            return (
+              <a
+                key={link.href}
+                ref={(el) => {
+                  linkRefs.current[link.href] = el
+                }}
+                href={link.href}
+                onMouseEnter={() => setHoveredHref(link.href)}
+                onClick={(e) => handleNav(e, link.href)}
+                className={cn(
+                  "relative z-10 rounded-full px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider transition-colors duration-200",
+                  isCurrent ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {link.label}
+              </a>
+            )
+          })}
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3.5 md:flex">
           <Link
             href="/apply"
             className="text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground"
@@ -107,23 +206,27 @@ export function SiteHeader() {
           </Link>
           <div className="h-4 w-px bg-border/60" />
           <ThemeToggle />
-          <Button
-            onClick={scrollToContact}
-            size="sm"
-            className="rounded-full px-4 text-xs font-medium tracking-wide shadow-xs transition-all duration-300 hover:shadow-md cursor-pointer"
-          >
-            Book a Call
-          </Button>
+          <Magnetic strength={5} innerStrength={2.5}>
+            <Button
+              onClick={scrollToContact}
+              size="sm"
+              className="btn-sheen rounded-full px-4 text-xs font-medium tracking-wide shadow-xs transition-all duration-300 hover:shadow-md cursor-pointer"
+            >
+              <span data-magnetic-inner className="inline-flex items-center gap-1.5">
+                Book a Call
+              </span>
+            </Button>
+          </Magnetic>
         </div>
 
         {/* Mobile Header Controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2.5 md:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex size-9 items-center justify-center rounded-lg border border-border/70 bg-card/50 text-foreground transition-colors hover:bg-muted cursor-pointer"
+            className="flex size-9 items-center justify-center rounded-lg border border-border/70 bg-card/60 text-foreground surface-specular transition-colors hover:bg-muted cursor-pointer"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -143,7 +246,10 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNav(e, link.href)}
-                  className="flex items-center justify-between rounded-lg py-3 text-lg font-medium text-foreground transition-colors hover:text-primary border-b border-border/30"
+                  className={cn(
+                    "flex items-center justify-between rounded-lg py-3 text-lg font-medium transition-colors border-b border-border/30",
+                    activeHref === link.href ? "text-primary" : "text-foreground hover:text-primary"
+                  )}
                 >
                   <span>{link.label}</span>
                   <ArrowRight className="size-4 text-muted-foreground" />
@@ -163,7 +269,7 @@ export function SiteHeader() {
               <Button
                 onClick={scrollToContact}
                 size="lg"
-                className="w-full rounded-full text-sm font-medium cursor-pointer"
+                className="btn-sheen w-full rounded-full text-sm font-medium cursor-pointer"
               >
                 Book Discovery Call
               </Button>
