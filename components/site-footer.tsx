@@ -1,7 +1,22 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
+import { Copy } from "lucide-react"
+import { useToast } from "@/components/ui/toast-stack"
 
 export function SiteFooter() {
+  const { pushToast } = useToast()
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText("zolt.ai.staff@gmail.com")
+    pushToast({
+      title: "Email copied to clipboard",
+      description: "zolt.ai.staff@gmail.com",
+      tone: "success",
+    })
+  }
+
   return (
     <footer className="border-t border-border/70 bg-background text-foreground">
       <div className="mx-auto max-w-6xl px-6 py-14 sm:py-16">
@@ -70,13 +85,21 @@ export function SiteFooter() {
                 Direct &amp; Legal
               </h3>
               <ul className="mt-4 grid gap-2.5 text-xs sm:text-sm">
-                <li>
+                <li className="flex items-center gap-2">
                   <a
                     href="mailto:zolt.ai.staff@gmail.com"
                     className="text-muted-foreground transition-colors hover:text-foreground"
                   >
                     zolt.ai.staff@gmail.com
                   </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label="Copy email address"
+                    className="flex size-6 items-center justify-center rounded border border-border/60 text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground cursor-pointer"
+                  >
+                    <Copy className="size-3" />
+                  </button>
                 </li>
                 <li>
                   <a href="#contact" className="text-muted-foreground transition-colors hover:text-foreground">

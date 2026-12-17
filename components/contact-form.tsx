@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -44,6 +44,18 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail
+      if (typeof detail === "string" && detail.trim()) {
+        setContext(detail)
+        setSubmitted(false)
+      }
+    }
+    window.addEventListener("zoltflow:prefill-context", onPrefill)
+    return () => window.removeEventListener("zoltflow:prefill-context", onPrefill)
+  }, [])
 
   const validate = (): boolean => {
     const errs: Record<string, string> = {}

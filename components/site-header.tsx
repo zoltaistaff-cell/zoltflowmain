@@ -130,14 +130,17 @@ export function SiteHeader() {
   }
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur-xl",
-        scrolled
-          ? "border-border/80 bg-background/90 shadow-[0_8px_30px_-18px_oklch(0_0_0/0.65)]"
-          : "border-border/50 bg-background/75"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 border-b transition-all duration-300",
+          mobileOpen
+            ? "border-border/80 bg-background"
+            : scrolled
+              ? "border-border/80 bg-background/90 backdrop-blur-xl shadow-[0_8px_30px_-18px_oklch(0_0_0/0.65)]"
+              : "border-border/50 bg-background/75 backdrop-blur-xl"
+        )}
+      >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         {/* Brand */}
         <Link
@@ -246,67 +249,6 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Menu Overlay / Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 top-16 z-50 flex flex-col bg-background/95 backdrop-blur-2xl md:hidden animate-in fade-in duration-200">
-          <div className="flex flex-1 flex-col justify-between px-6 py-8">
-            <nav className="flex flex-col gap-2" aria-label="Mobile Navigation">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
-                Navigation
-              </p>
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNav(e, link.href)}
-                  className={cn(
-                    "flex items-center justify-between rounded-lg py-3 text-lg font-medium transition-colors border-b border-border/30",
-                    activeHref === link.href ? "text-primary" : "text-foreground hover:text-primary"
-                  )}
-                >
-                  <span>{link.label}</span>
-                  <ArrowRight className="size-4 text-muted-foreground" />
-                </a>
-              ))}
-              <Link
-                href="/apply"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between rounded-lg py-3 text-lg font-medium text-foreground transition-colors hover:text-primary border-b border-border/30"
-              >
-                <span>Apply (Private Intake)</span>
-                <ArrowRight className="size-4 text-muted-foreground" />
-              </Link>
-            </nav>
-
-            <div className="space-y-4 pt-6">
-              <Button
-                onClick={scrollToContact}
-                size="lg"
-                className="btn-sheen w-full rounded-full text-sm font-medium cursor-pointer"
-              >
-                Book Discovery Call
-              </Button>
-              <div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">
-                <Link
-                  href="/privacy"
-                  onClick={() => setMobileOpen(false)}
-                  className="hover:text-foreground transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <span>•</span>
-                <Link
-                  href="/terms"
-                  onClick={() => setMobileOpen(false)}
-                  className="hover:text-foreground transition-colors"
-                >
-                  Terms of Service
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
       {/* Razor-thin scroll progress bar */}
       <div
         aria-hidden="true"
@@ -314,5 +256,92 @@ export function SiteHeader() {
         className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-primary/70 transition-transform duration-75"
       />
     </header>
+
+    {/* Mobile Menu Drawer — rendered outside <header> so backdrop-filter never traps fixed positioning */}
+    {mobileOpen && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        className="fixed inset-0 top-16 z-[60] flex flex-col overflow-y-auto bg-background md:hidden animate-in fade-in duration-200"
+      >
+        <div aria-hidden="true" className="pointer-events-none h-px w-full champagne-hairline shrink-0" />
+        <div className="flex flex-1 flex-col justify-between px-6 py-7">
+          <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
+            <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              Navigation
+            </p>
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNav(e, link.href)}
+                className={cn(
+                  "flex items-center justify-between border-b border-border/40 py-3.5 text-lg font-medium transition-colors",
+                  activeHref === link.href ? "text-primary" : "text-foreground hover:text-primary"
+                )}
+              >
+                <span>{link.label}</span>
+                <ArrowRight className="size-4 text-muted-foreground" />
+              </a>
+            ))}
+            <Link
+              href="/apply"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between border-b border-border/40 py-3.5 text-lg font-medium text-foreground transition-colors hover:text-primary"
+            >
+              <span>Apply (Private Intake)</span>
+              <ArrowRight className="size-4 text-muted-foreground" />
+            </Link>
+          </nav>
+
+          <div className="mt-8 space-y-4 border-t border-border/50 pt-6">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                window.dispatchEvent(new Event("zoltflow:open-command-palette"))
+              }}
+              className="flex w-full items-center justify-between rounded-xl border border-border/80 bg-card/70 px-4 py-3 text-xs font-medium text-muted-foreground surface-specular transition-colors hover:border-primary/40 hover:text-foreground cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Command className="size-3.5 text-primary" />
+                Quick Search &amp; Actions
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
+                ⌘K
+              </span>
+            </button>
+
+            <Button
+              onClick={scrollToContact}
+              size="lg"
+              className="btn-sheen h-12 w-full rounded-full text-sm font-medium cursor-pointer"
+            >
+              Book Discovery Call
+            </Button>
+
+            <div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">
+              <Link
+                href="/privacy"
+                onClick={() => setMobileOpen(false)}
+                className="transition-colors hover:text-foreground"
+              >
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link
+                href="/terms"
+                onClick={() => setMobileOpen(false)}
+                className="transition-colors hover:text-foreground"
+              >
+                Terms of Service
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   )
 }

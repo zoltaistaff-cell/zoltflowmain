@@ -59,7 +59,7 @@ export function DepthCarousel({ items, className }: DepthCarouselProps) {
           else if (dx < -45) go(1)
           touchStartX.current = null
         }}
-        className="relative mx-auto h-[265px] w-full max-w-4xl overflow-hidden outline-none sm:h-[250px]"
+        className="relative mx-auto h-[305px] w-full max-w-4xl overflow-hidden outline-none sm:h-[260px]"
         style={{ perspective: "1100px" }}
       >
         <div className="relative flex h-full w-full items-center justify-center">
@@ -86,7 +86,7 @@ export function DepthCarousel({ items, className }: DepthCarouselProps) {
                   zIndex: 30 - abs * 10,
                 }}
                 className={cn(
-                  "absolute w-[84%] max-w-md cursor-pointer rounded-2xl border p-6 sm:p-7 surface-specular transition-[transform,opacity,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "absolute w-[86%] max-w-md cursor-pointer rounded-2xl border p-5 sm:p-7 surface-specular transition-[transform,opacity,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   abs === 0
                     ? "border-primary/45 bg-card shadow-[0_24px_54px_-22px_oklch(0_0_0/0.8)]"
                     : "border-border/70 bg-card/80 hover:border-primary/30"

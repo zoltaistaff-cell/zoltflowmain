@@ -1,6 +1,7 @@
 import { SpecularCard } from "@/components/ui/specular-card"
 import { Reveal } from "@/components/ui/reveal"
 import { Odometer } from "@/components/ui/odometer"
+import { RoiEstimator } from "@/components/roi-estimator"
 import { Clock, TrendingUp, PhoneCall, CalendarCheck } from "lucide-react"
 
 const metrics = [
@@ -97,8 +98,12 @@ export function CaseStudies() {
           ))}
         </div>
 
-        <Reveal delayMs={120}>
-          <div className="relative mt-12 overflow-hidden rounded-xl border border-primary/25 bg-card/70 p-6 sm:p-7 text-center surface-specular">
+        <Reveal delayMs={100}>
+          <RoiEstimator />
+        </Reveal>
+
+        <Reveal delayMs={140}>
+          <div className="relative mt-10 overflow-hidden rounded-xl border border-primary/25 bg-card/70 p-6 sm:p-7 text-center surface-specular">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px champagne-hairline" />
             <p className="mx-auto max-w-2xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
               <span className="font-medium text-foreground">Founding Partner Implementation:</span> We are currently granting white-glove onboarding, customized CRM integrations, and priority system architecture to select brokerages this quarter.

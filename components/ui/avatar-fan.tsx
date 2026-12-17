@@ -42,7 +42,7 @@ export function AvatarFan({
           const mid = (members.length - 1) / 2
           const offsetFromCenter = idx - mid
           const baseX = idx * 24
-          const fanX = idx * 38
+          const fanX = idx * 34
           const fanY = Math.abs(offsetFromCenter) * -2
           const fanRotate = offsetFromCenter * 5
           const isSelected = activeIndex === idx
@@ -51,7 +51,10 @@ export function AvatarFan({
             <button
               key={member.name}
               type="button"
-              onClick={() => onSelect?.(idx)}
+              onClick={() => {
+                setExpanded(true)
+                onSelect?.(idx)
+              }}
               aria-label={`${member.name} — ${member.role}`}
               title={`${member.name} (${member.role})`}
               style={{

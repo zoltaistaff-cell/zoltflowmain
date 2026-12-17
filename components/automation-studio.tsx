@@ -165,7 +165,10 @@ export function AutomationStudio() {
               </p>
             </div>
 
-            <Tooltip content="All figures, names, and conversations inside this console are interactive sample simulations demonstrating system behavior.">
+            <Tooltip
+              align="end"
+              content="All figures, names, and conversations inside this console are interactive sample simulations demonstrating system behavior."
+            >
               <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/75 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-muted-foreground surface-specular">
                 <Info className="size-3.5 text-primary" />
                 <span>Sample Simulation Data</span>
