@@ -14,7 +14,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ArrowRight, CheckCircle2, Clock, Phone, MessageSquare, Loader2, AlertCircle } from "lucide-react"
+import { ArrowRight, Clock, Phone, MessageSquare, Loader2, AlertCircle } from "lucide-react"
+import { AnimatedCheck } from "@/components/ui/animated-check"
+import { useToast } from "@/components/ui/toast-stack"
 import { supabase } from "@/lib/supabase"
 
 const SOFTWARE_OPTIONS = [
@@ -29,6 +31,7 @@ const SOFTWARE_OPTIONS = [
 ]
 
 export function ContactForm() {
+  const { pushToast } = useToast()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [company, setCompany] = useState("")
@@ -88,6 +91,11 @@ export function ContactForm() {
       setSubmittedName(name.trim().split(" ")[0] || "there")
       setSubmittedEmail(email.trim())
       setSubmitted(true)
+      pushToast({
+        title: "Briefing Request Confirmed",
+        description: `Calendar invitation will be sent to ${email.trim()} within 24 business hours.`,
+        tone: "success",
+      })
     } catch (err) {
       console.error("Network submission error:", err)
       setSubmitError("Network connectivity issue. Please check your connection and retry.")
@@ -143,7 +151,7 @@ export function ContactForm() {
           {submitted ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
               <div className="mb-6 flex size-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
-                <CheckCircle2 className="size-7" />
+                <AnimatedCheck active className="size-7" />
               </div>
               <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
                 Briefing Requested, {submittedName}.

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Magnetic } from "@/components/ui/magnetic"
+import { TextDecode } from "@/components/ui/text-decode"
 import { ArrowRight, ChevronDown } from "lucide-react"
 
 const INTEGRATIONS = [
@@ -54,7 +55,10 @@ export function Hero() {
           {/* Refined Status Pill */}
           <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/80 px-4 py-1.5 text-xs text-muted-foreground shadow-xs surface-specular backdrop-blur-sm">
             <span className="size-1.5 rounded-full bg-primary" />
-            <span className="font-medium tracking-wide">Enterprise Real Estate Infrastructure</span>
+            <TextDecode
+              text="Enterprise Real Estate Infrastructure"
+              className="font-medium tracking-wide"
+            />
           </div>
 
           {/* Heading */}

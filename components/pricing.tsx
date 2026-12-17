@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Magnetic } from "@/components/ui/magnetic"
 import { SpecularCard } from "@/components/ui/specular-card"
 import { Reveal } from "@/components/ui/reveal"
-import { Check, ArrowRight } from "lucide-react"
+import { AnimatedCheck } from "@/components/ui/animated-check"
+import { ArrowRight } from "lucide-react"
 
 const tiers = [
   {
@@ -91,10 +92,10 @@ export function Pricing() {
                       Deployment Deliverables
                     </p>
                     <ul className="grid gap-3.5">
-                      {tier.features.map((feature) => (
+                      {tier.features.map((feature, featureIdx) => (
                         <li key={feature} className="flex items-start gap-3 text-xs sm:text-sm text-foreground/90">
                           <div className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                            <Check className="size-2.5" />
+                            <AnimatedCheck delayMs={featureIdx * 65} className="size-2.5" />
                           </div>
                           <span>{feature}</span>
                         </li>

@@ -38,6 +38,11 @@ export function SiteFooter() {
                   </a>
                 </li>
                 <li>
+                  <a href="#automation-studio" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Automation Studio
+                  </a>
+                </li>
+                <li>
                   <a href="#process" className="text-muted-foreground transition-colors hover:text-foreground">
                     How It Works
                   </a>

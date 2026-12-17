@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header"
 import { Hero } from "@/components/hero"
 import { OffersBento } from "@/components/offers-bento"
+import { AutomationStudio } from "@/components/automation-studio"
 import { HowItWorks } from "@/components/how-it-works"
 import { FounderSection } from "@/components/founder-section"
 import { CaseStudies } from "@/components/case-studies"
@@ -17,6 +18,7 @@ export default function Page() {
       <main>
         <Hero />
         <OffersBento />
+        <AutomationStudio />
         <HowItWorks />
         <FounderSection />
         <CaseStudies />

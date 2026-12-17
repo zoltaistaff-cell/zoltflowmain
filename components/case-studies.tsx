@@ -1,5 +1,6 @@
 import { SpecularCard } from "@/components/ui/specular-card"
-import { AnimatedMetric, Reveal } from "@/components/ui/reveal"
+import { Reveal } from "@/components/ui/reveal"
+import { Odometer } from "@/components/ui/odometer"
 import { Clock, TrendingUp, PhoneCall, CalendarCheck } from "lucide-react"
 
 const metrics = [
@@ -69,7 +70,7 @@ export function CaseStudies() {
                       <item.icon className="size-5" />
                     </div>
                     <div className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-                      <AnimatedMetric
+                      <Odometer
                         prefix={item.prefix}
                         value={item.value}
                         decimals={item.decimals}

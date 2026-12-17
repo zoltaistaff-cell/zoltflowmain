@@ -2,17 +2,26 @@
 
 import { useTheme } from "next-themes"
 import { Sun, Moon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { cn } from "@/lib/utils"
 
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => {
+    ready: Promise<void>
+    finished: Promise<void>
+  }
+}
+
 /**
- * Tactile pill theme toggle featuring spring-physics squash-and-stretch
- * deformation during transitions between Dark (Obsidian) and Light (Alabaster).
+ * Tactile pill theme toggle featuring spring squash-and-stretch thumb physics
+ * paired with a radial Dark Mode Wipe via the View Transitions API.
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [animDir, setAnimDir] = useState<"right" | "left" | null>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => setMounted(true), [])
 
@@ -31,13 +40,57 @@ export function ThemeToggle({ className }: { className?: string }) {
   const isDark = resolvedTheme === "dark"
 
   const handleToggle = () => {
-    const nextDark = !isDark
-    setAnimDir(nextDark ? "right" : "left")
-    setTheme(nextDark ? "dark" : "light")
+    const nextTheme = isDark ? "light" : "dark"
+    const nextDir = nextTheme === "dark" ? "right" : "left"
+
+    const doc = document as ViewTransitionDocument
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    if (!doc.startViewTransition || prefersReduced || !buttonRef.current) {
+      setAnimDir(nextDir)
+      setTheme(nextTheme)
+      return
+    }
+
+    const rect = buttonRef.current.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+
+    const transition = doc.startViewTransition(() => {
+      flushSync(() => {
+        setAnimDir(nextDir)
+        setTheme(nextTheme)
+      })
+    })
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 540,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        )
+      })
+      .catch(() => {
+        // Safe fallback if transition is interrupted
+      })
   }
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       role="switch"
       aria-checked={isDark}
@@ -48,7 +101,6 @@ export function ThemeToggle({ className }: { className?: string }) {
         className
       )}
     >
-      {/* Subtle track background icons */}
       <span
         aria-hidden="true"
         className="pointer-events-none flex w-full items-center justify-between px-1.5"
@@ -56,18 +108,17 @@ export function ThemeToggle({ className }: { className?: string }) {
         <Sun
           className={cn(
             "size-3 transition-all duration-300",
-            !isDark ? "opacity-0 scale-75" : "text-muted-foreground/50 opacity-70 scale-100"
+            !isDark ? "scale-75 opacity-0" : "scale-100 text-muted-foreground/50 opacity-70"
           )}
         />
         <Moon
           className={cn(
             "size-3 transition-all duration-300",
-            isDark ? "opacity-0 scale-75" : "text-muted-foreground/50 opacity-70 scale-100"
+            isDark ? "scale-75 opacity-0" : "scale-100 text-muted-foreground/50 opacity-70"
           )}
         />
       </span>
 
-      {/* Squash & stretch sliding thumb */}
       <span
         aria-hidden="true"
         className={cn(

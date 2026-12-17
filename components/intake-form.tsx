@@ -13,7 +13,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { CheckCircle2, ArrowRight, Loader2, AlertCircle } from "lucide-react"
+import { ArrowRight, Loader2, AlertCircle } from "lucide-react"
+import { AnimatedCheck } from "@/components/ui/animated-check"
+import { useToast } from "@/components/ui/toast-stack"
 import { supabase } from "@/lib/supabase"
 
 type Fields = {
@@ -38,6 +40,7 @@ const SOFTWARE_OPTIONS = [
 ]
 
 export function IntakeForm() {
+  const { pushToast } = useToast()
   const [fields, setFields] = useState<Fields>({
     name: "",
     email: "",
@@ -114,6 +117,11 @@ export function IntakeForm() {
 
       setSubmittedEmail(fields.email.trim())
       setSubmitted(true)
+      pushToast({
+        title: "Priority Application Received",
+        description: `Architecture blueprint review queued for ${fields.company.trim()}.`,
+        tone: "success",
+      })
     } catch (err) {
       console.error("Network error during submission:", err)
       setSubmitError("Connection issue. Please verify your internet connection and try again.")
@@ -126,7 +134,7 @@ export function IntakeForm() {
     return (
       <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border/80 bg-card/70 p-10 text-center shadow-md backdrop-blur-sm">
         <div className="mb-2 flex size-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
-          <CheckCircle2 className="size-7" aria-hidden="true" />
+          <AnimatedCheck active className="size-7" />
         </div>
         <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
           Application Received

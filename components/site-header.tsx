@@ -4,14 +4,15 @@ import { useState, useEffect, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Magnetic } from "@/components/ui/magnetic"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Menu, X, ArrowRight } from "lucide-react"
+import { Menu, X, ArrowRight, Command } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
   { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#process" },
+  { label: "Studio", href: "#automation-studio" },
+  { label: "Process", href: "#process" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ]
@@ -19,6 +20,7 @@ const navLinks = [
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
   const [activeHref, setActiveHref] = useState<string | null>(null)
   const [hoveredHref, setHoveredHref] = useState<string | null>(null)
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
@@ -58,6 +60,8 @@ export function SiteHeader() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 16)
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0)
 
       const offset = 140
       let current: string | null = null
@@ -197,7 +201,16 @@ export function SiteHeader() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-3.5 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("zoltflow:open-command-palette"))}
+            aria-label="Open command palette"
+            className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-2.5 py-1 text-[11px] font-mono text-muted-foreground surface-specular transition-colors hover:border-primary/40 hover:text-foreground cursor-pointer"
+          >
+            <Command className="size-3 text-primary" />
+            <span>K</span>
+          </button>
           <Link
             href="/apply"
             className="text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground"
@@ -294,6 +307,12 @@ export function SiteHeader() {
           </div>
         </div>
       )}
+      {/* Razor-thin scroll progress bar */}
+      <div
+        aria-hidden="true"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-primary/70 transition-transform duration-75"
+      />
     </header>
   )
 }
