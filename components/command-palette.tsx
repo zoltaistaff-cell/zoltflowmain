@@ -97,7 +97,7 @@ export function CommandPalette() {
       },
       {
         id: "studio",
-        label: "Open Live AI Automation Studio",
+        label: "Open Simulated Automation Studio",
         group: "Navigate",
         keywords: "demo visualization simulation dashboard qualification",
         icon: Sparkles,
@@ -129,9 +129,9 @@ export function CommandPalette() {
       },
       {
         id: "contact",
-        label: "Book 15-Minute Discovery Call",
+        label: "Request a Briefing",
         group: "Actions",
-        keywords: "contact book call schedule briefing",
+        keywords: "contact request briefing consultation form",
         icon: Calendar,
         run: () => scrollTo("#contact"),
       },

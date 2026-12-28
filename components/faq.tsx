@@ -9,27 +9,27 @@ import { Reveal } from "@/components/ui/reveal"
 const faqs = [
   {
     q: "Will this replace our internal agents or licensed ISAs?",
-    a: "No. ZoltFlow acts as an autonomous multiplier. It absorbs the high-frequency, repetitive burden of 24/7 inbound inquiry triage and basic qualification so your licensed agents can focus exclusively on client relationships, property walkthroughs, negotiations, and closings. It is equivalent to having a tireless assistant working around the clock without payroll drag.",
+    a: "No. The intended workflow handles repetitive intake, initial qualification, and routine follow-up drafts so licensed agents can focus on client relationships, tours, disclosures, and negotiations. Human judgment remains required for binding terms and regulated advice.",
   },
   {
     q: "Which CRMs, MLS tools, and software platforms are supported?",
-    a: "We provide native integrations with Follow Up Boss, Salesforce, KvCORE, Buildium, AppFolio, HubSpot, and Zoho, alongside webhook synchronizations for custom lead capture portals (Zillow, Realtor.com, personal brokerage sites). If your brokerage uses a proprietary internal CRM, we construct a tailored API connector during onboarding.",
+    a: "Target platforms include Follow Up Boss, Salesforce, KvCORE, Buildium, AppFolio, HubSpot, and Zoho, along with webhook-based web forms. Live connector availability is not pre-verified by this site — exact API access, rate limits, and authentication requirements are checked during scoping before any build commitment.",
   },
   {
-    q: "How does the AI handle diverse property types and complex listings?",
-    a: "Whether your portfolio encompasses high-density residential sales, luxury estates, commercial leases, or multi-family property management, the system is explicitly vectorized with your listings, pricing guidance, HOA guidelines, and local market nuances. It never gives inaccurate property specifications.",
+    q: "Can the AI make mistakes or give inaccurate listing details?",
+    a: "Yes — like any AI system, it is not error-free. Workflows are designed to rely on brokerage-approved listing facts, pricing guidance, and HOA rules, and to escalate rather than guess when information is missing or ambiguous. Teams should review transcripts and keep source data current.",
   },
   {
-    q: "What happens when an inquiry requires human judgment or luxury discretion?",
-    a: "Our Executive Human-in-the-Loop protocol immediately flags high-net-worth buyers, complex commercial terms, or dissatisfied callers. The system performs an instant warm transfer to your designated broker or delivers an instant SMS/email dossier containing the full conversation history.",
+    q: "What happens when an inquiry requires human judgment?",
+    a: "Escalation rules are defined during scoping for high-priority buyers, complex leasing or commercial terms, legal or fair-housing-sensitive questions, and dissatisfied callers. Depending on your setup, the intended handoff alerts a designated team member with the conversation summary or routes the contact directly.",
   },
   {
-    q: "What is the expected deployment timeline?",
-    a: "Typically 5 to 7 business days from initial architecture kickoff. We configure your knowledge base, establish encrypted CRM connections, conduct end-to-end sandbox testing, and hold a 45-minute orientation with your team.",
+    q: "What is the expected implementation timeline?",
+    a: "Timelines depend on workflow complexity, CRM and calendar API access, messaging compliance checks, and sandbox testing with your team. We confirm a realistic schedule during scoping rather than promising a fixed turnaround upfront.",
   },
   {
-    q: "What should we expect during the 15-minute discovery call?",
-    a: "We conduct an objective review of your current inbound inquiry cadence, audit after-hours leakage, and review your current CRM workflow. We will demonstrate how our system would interface with your actual listings and outline exact ROI projections. There is zero obligation.",
+    q: "What happens after I submit the briefing request form?",
+    a: "Submitting the form saves your request — it does not automatically book a calendar slot or enable any live integration. Our team reviews your note and follows up by email from zolt.ai.staff@gmail.com within 24 business hours to coordinate a 15-minute briefing. We review your current inquiry flow, walk through illustrative assumptions, and flag what would need verification.",
   },
 ]
 

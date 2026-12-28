@@ -229,7 +229,7 @@ export function SiteHeader() {
               className="btn-sheen rounded-full px-4 text-xs font-medium tracking-wide shadow-xs transition-all duration-300 hover:shadow-md cursor-pointer"
             >
               <span data-magnetic-inner className="inline-flex items-center gap-1.5">
-                Book a Call
+                Request a Briefing
               </span>
             </Button>
           </Magnetic>
@@ -318,7 +318,7 @@ export function SiteHeader() {
               size="lg"
               className="btn-sheen h-12 w-full rounded-full text-sm font-medium cursor-pointer"
             >
-              Book Discovery Call
+              Request a Briefing
             </Button>
 
             <div className="flex items-center justify-center gap-6 pt-2 text-xs text-muted-foreground">

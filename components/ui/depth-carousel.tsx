@@ -43,7 +43,7 @@ export function DepthCarousel({ items, className }: DepthCarouselProps) {
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Supported CRM and channel integrations"
+        aria-label="Example integration concepts"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1)

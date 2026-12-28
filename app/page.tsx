@@ -5,6 +5,7 @@ import { AutomationStudio } from "@/components/automation-studio"
 import { HowItWorks } from "@/components/how-it-works"
 import { FounderSection } from "@/components/founder-section"
 import { CaseStudies } from "@/components/case-studies"
+import { ExploratorySectors } from "@/components/exploratory-sectors"
 import { Pricing } from "@/components/pricing"
 import { Faq } from "@/components/faq"
 import { FinalCta } from "@/components/final-cta"
@@ -22,6 +23,7 @@ export default function Page() {
         <HowItWorks />
         <FounderSection />
         <CaseStudies />
+        <ExploratorySectors />
         <Pricing />
         <Faq />
         <FinalCta />

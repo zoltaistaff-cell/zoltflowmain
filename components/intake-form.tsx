@@ -118,8 +118,8 @@ export function IntakeForm() {
       setSubmittedEmail(fields.email.trim())
       setSubmitted(true)
       pushToast({
-        title: "Priority Application Received",
-        description: `Architecture blueprint review queued for ${fields.company.trim()}.`,
+        title: "Briefing Request Received",
+        description: `Scoping review queued for ${fields.company.trim()}. Email follow-up within 24 business hours.`,
         tone: "success",
       })
     } catch (err) {
@@ -137,12 +137,12 @@ export function IntakeForm() {
           <AnimatedCheck active className="size-7" />
         </div>
         <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-          Application Received
+          Request Received
         </h3>
         <p className="max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground">
-          {`Thank you, ${fields.name.trim().split(" ")[0] || "there"}. David Zolt's team is reviewing your brokerage specifications to prepare your deployment blueprint. We will contact `}
+          {`Thank you, ${fields.name.trim().split(" ")[0] || "there"}. This does not immediately book a calendar slot or activate an integration. We will review your details and contact `}
           <span className="font-medium text-foreground">{submittedEmail}</span>
-          {` within 24 business hours to coordinate your briefing.`}
+          {` within 24 business hours to coordinate a briefing.`}
         </p>
       </div>
     )
@@ -249,7 +249,7 @@ export function IntakeForm() {
         </div>
 
         {submitError && (
-          <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
+          <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
             <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
             <p className="text-xs leading-relaxed text-destructive">{submitError}</p>
           </div>
@@ -270,7 +270,7 @@ export function IntakeForm() {
                 </>
               ) : (
                 <>
-                  Submit Priority Application
+                  Submit Briefing Request
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </>
               )}
@@ -278,7 +278,7 @@ export function IntakeForm() {
           </Button>
         </Magnetic>
         <p className="text-center text-xs text-muted-foreground">
-          Confidential review • Response within 24 business hours from zolt.ai.staff@gmail.com
+          Request review only • Email follow-up within 24 business hours from zolt.ai.staff@gmail.com
         </p>
       </div>
     </form>

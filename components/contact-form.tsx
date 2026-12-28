@@ -104,8 +104,8 @@ export function ContactForm() {
       setSubmittedEmail(email.trim())
       setSubmitted(true)
       pushToast({
-        title: "Briefing Request Confirmed",
-        description: `Calendar invitation will be sent to ${email.trim()} within 24 business hours.`,
+        title: "Briefing Request Received",
+        description: `We will email ${email.trim()} within 24 business hours to coordinate a time.`,
         tone: "success",
       })
     } catch (err) {
@@ -124,10 +124,10 @@ export function ContactForm() {
             Direct Consultation
           </p>
           <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-            Schedule your 15-minute operational briefing.
+            Request a 15-minute briefing.
           </h2>
           <p className="mt-4 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-            We review your current inbound inquiry cadence, examine after-hours leakage, and present a live walkthrough of how ZoltFlow captures listings and buyer leads for your exact portfolio.
+            This form submits a briefing request — it does not immediately book a calendar slot. We review your inquiry workflow and reply by email within 24 business hours to propose a time.
           </p>
 
           <ul className="mt-8 grid gap-4 text-sm text-muted-foreground">
@@ -135,25 +135,25 @@ export function ContactForm() {
               <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                 <Clock className="size-3.5" />
               </div>
-              <span>15 minutes • Purely educational &amp; strategic</span>
+              <span>1. Submit your inquiry volume and CRM context</span>
             </li>
             <li className="flex items-center gap-3.5">
               <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                 <Phone className="size-3.5" />
               </div>
-              <span>Live inquiry simulation tailored to your market</span>
+              <span>2. Email reply within 24 business hours to coordinate a slot</span>
             </li>
             <li className="flex items-center gap-3.5">
               <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                 <MessageSquare className="size-3.5" />
               </div>
-              <span>Clear ROI and recovered revenue projection</span>
+              <span>3. Discuss scope, integration feasibility, and assumptions</span>
             </li>
           </ul>
 
           <div className="mt-10 rounded-xl border border-border/70 bg-card/40 p-5">
             <p className="text-xs text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Confidentiality Guarantee:</strong> All business metrics, CRM details, and operational data discussed are held under strict non-disclosure.
+              <strong className="text-foreground">Data Note:</strong> Please share only high-level operational context in this form. Formal confidentiality/NDA terms can be arranged before sharing private brokerage or client records.
             </p>
           </div>
         </div>
@@ -166,11 +166,11 @@ export function ContactForm() {
                 <AnimatedCheck active className="size-7" />
               </div>
               <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-                Briefing Requested, {submittedName}.
+                Briefing Request Received, {submittedName}.
               </h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                David Zolt&apos;s team is reviewing your brokerage details. We will email your calendar reservation link to{" "}
-                <span className="font-medium text-foreground">{submittedEmail}</span> within one business day.
+                No calendar slot has been booked yet. We saved your request and will reply to{" "}
+                <span className="font-medium text-foreground">{submittedEmail}</span> within 24 business hours from zolt.ai.staff@gmail.com to coordinate a 15-minute briefing.
               </p>
               <div className="mt-8 rounded-xl border border-border/60 bg-background/50 px-5 py-3.5">
                 <p className="text-xs text-muted-foreground">
@@ -285,7 +285,7 @@ export function ContactForm() {
               </div>
 
               {submitError && (
-                <div className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
+                <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
                   <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                   <p className="text-xs leading-relaxed text-destructive">{submitError}</p>
                 </div>
@@ -302,11 +302,11 @@ export function ContactForm() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="size-4 animate-spin" />
-                        Transmitting Request...
+                        Submitting Request...
                       </>
                     ) : (
                       <>
-                        Request Operational Briefing
+                        Request a Briefing
                         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                       </>
                     )}
@@ -314,7 +314,7 @@ export function ContactForm() {
                 </Button>
               </Magnetic>
               <p className="text-center text-xs text-muted-foreground">
-                Responses delivered within 24 business hours from zolt.ai.staff@gmail.com
+                Email follow-up within 24 business hours from zolt.ai.staff@gmail.com • Not an instant calendar booking
               </p>
             </form>
           )}

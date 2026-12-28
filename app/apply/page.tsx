@@ -8,7 +8,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "Private Deployment Intake",
   description:
-    "Apply for private deployment of ZoltFlow's autonomous AI lead capture and showing infrastructure for real estate brokerages and property managers.",
+    "Request a scoping briefing for ZoltFlow's real estate inquiry-to-qualification-to-handoff workflow automation.",
   alternates: {
     canonical: "https://www.zoltflow.com/apply",
   },
@@ -17,18 +17,18 @@ export const metadata: Metadata = {
 const trustItems = [
   {
     icon: PhoneCall,
-    title: "100% Inbound Capture",
-    body: "Every buyer, tenant, and seller inquiry answered in seconds. Never let an after-hours lead defect to another agent.",
+    title: "Structured Inbound Intake",
+    body: "Designed to help capture buyer, tenant, and seller inquiries when staff are unavailable — exact channel coverage is scoped per team.",
   },
   {
     icon: Clock,
-    title: "Autonomous Showing Coordination",
-    body: "Prospects qualify themselves and reserve walkthroughs into your CRM calendar around the clock.",
+    title: "Qualification & Showing Handoff",
+    body: "Intended to collect core criteria and route summaries or showing options to your agents where CRM/calendar APIs allow.",
   },
   {
     icon: ShieldCheck,
-    title: "Enterprise Data Protection",
-    body: "Built with encrypted data pipelines, fair housing compliance guardrails, and discrete client confidentiality.",
+    title: "Security & Compliance Scoping",
+    body: "Data handling, escalation rules, Fair Housing considerations, and vendor security controls are reviewed before any production rollout.",
   },
 ]
 
@@ -82,13 +82,13 @@ export default function ApplyPage() {
         {/* Value anchoring */}
         <div className="flex flex-col justify-center">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Private Deployment Application
+            Scoping Intake Request
           </span>
           <h1 className="mt-4 text-balance font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-foreground sm:text-5xl">
-            Autonomous lead infrastructure for producing real estate teams.
+            Inquiry-to-handoff workflows for real estate teams.
           </h1>
           <p className="mt-6 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-            ZoltFlow answers every phone and web inquiry, qualifies buyer criteria, books calendar showings, and automates client follow-ups. Tell us about your brokerage and current lead volume; our architecture team will construct your customized blueprint.
+            Tell us about your brokerage, current CRM, and approximate inquiry volume. Submitting this form requests a manual review and email follow-up within 24 business hours — it does not instantly book a call or activate live integrations.
           </p>
 
           <ul className="mt-10 flex flex-col gap-6">

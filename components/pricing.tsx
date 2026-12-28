@@ -11,31 +11,31 @@ const tiers = [
   {
     name: "AI Inbound & Lead Capture",
     badge: "Recommended Starting Point",
-    summary: "Complete autonomous inquiry handling, prospect qualification, and showing booking.",
+    summary: "Scoped workflow for inbound inquiry handling, qualification, and showing handoff.",
     features: [
-      "24/7 Voice & SMS inbound inquiry answering",
-      "Dynamic prospect qualification (budget, timeframe, pre-approval)",
-      "Direct calendar synchronization for property showings",
-      "Immediate VIP agent escalation for luxury prospects",
-      "CRM sync (Follow Up Boss, Salesforce, etc.)",
-      "Full team onboarding & 30 days dedicated tuning",
+      "Configured voice, SMS, or web intake channels (as scoped)",
+      "Structured qualification (budget, timeframe, financing status)",
+      "Calendar handoff or showing links where platform APIs allow",
+      "Defined human escalation path for high-priority or complex inquiries",
+      "CRM logging (compatibility verified during discovery)",
+      "Team orientation and post-launch review period",
     ],
-    cta: "Deploy Lead Capture",
+    cta: "Request Lead Capture Scope",
     featured: true,
   },
   {
     name: "Full Pipeline Orchestration",
-    badge: "Complete Brokerage Suite",
-    summary: "End-to-end operational suite including automated re-engagement and nurture loops.",
+    badge: "Extended Scope",
+    summary: "Broader workflow scope adding follow-up cadences and multi-agent routing rules.",
     features: [
-      "Everything included in AI Inbound & Lead Capture",
-      "Automated tour reminder & confirmation loop",
-      "Dormant lead reactivation campaigns",
-      "Neighborhood market update sequences",
-      "Multi-agent round-robin routing logic",
-      "Quarterly pipeline optimization & executive performance review",
+      "Everything scoped in AI Inbound & Lead Capture",
+      "Appointment confirmation and rescheduling reminder flows",
+      "Follow-up sequences for open inquiries (subject to consent rules)",
+      "Structured routing across agents or leasing coordinators",
+      "Periodic review of transcripts, edge cases, and handoff rules",
+      "Documentation of escalation thresholds and limitations",
     ],
-    cta: "Request Pipeline Architecture",
+    cta: "Request Pipeline Scope",
     featured: false,
   },
 ]
@@ -54,10 +54,10 @@ export function Pricing() {
               Investment Structure
             </p>
             <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-              Transparent architecture tailored to your inquiry volume.
+              Engagement scope tailored to your inquiry volume.
             </h2>
             <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-              Every deployment is calibrated to your transaction cadence, software stack, and market area. Zero lock-in contracts; performance-driven partnership.
+              Pricing, deliverables, contract terms, and integration dependencies are confirmed in writing after scoping your team&apos;s workflow and existing software stack.
             </p>
           </div>
         </Reveal>
@@ -120,7 +120,7 @@ export function Pricing() {
                       </Button>
                     </Magnetic>
                     <p className="mt-3 text-center text-xs text-muted-foreground">
-                      Scoped during your 15-minute operational briefing
+                      Scoped after briefing • Request form replies within 24 business hours
                     </p>
                   </div>
                 </div>
@@ -132,12 +132,12 @@ export function Pricing() {
         <Reveal delayMs={120}>
           <div className="mt-12 rounded-xl border border-border/70 bg-card/50 p-6 text-center surface-specular">
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Need enterprise bespoke configuration for multi-office brokerages?{" "}
+              Need custom scoping for a multi-office brokerage or want to explore another sector?{" "}
               <button
                 onClick={scrollToContact}
                 className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary cursor-pointer"
               >
-                Discuss custom enterprise deployment
+                Request a briefing
               </button>
             </p>
           </div>

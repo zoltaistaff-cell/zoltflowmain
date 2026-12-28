@@ -17,10 +17,10 @@ export function FounderSection() {
 
             <div className="mt-8 space-y-6 border-l-2 border-primary/45 pl-6 sm:pl-8 text-sm sm:text-base leading-relaxed text-muted-foreground italic">
               <p>
-                &ldquo;Top-producing brokers and property managers don&apos;t miss inquiries because they lack dedication. They miss them because closing multi-million dollar deals demands full presence in the field. When an agent is hosting a walkthrough or negotiating an offer, answering incoming calls in 60 seconds is physically impossible.&rdquo;
+                &ldquo;Top-producing brokers and property managers don&apos;t miss inquiries because they lack dedication. They miss them because closing deals demands full presence in the field. When an agent is hosting a walkthrough or negotiating an offer, responding to incoming calls right away is hard.&rdquo;
               </p>
               <p className="not-italic">
-                &ldquo;Traditional call centers don&apos;t work — they don&apos;t know your listings, they can&apos;t qualify serious buyers, and they read scripted nonsense. We built ZoltFlow to give independent brokerages and elite teams an autonomous, listing-aware ISA that never sleeps, never forgets qualifying criteria, and ensures every inbound lead is captured immediately.&rdquo;
+                &ldquo;Generic answering services rarely know your listings or qualification criteria. We started ZoltFlow to design focused, listing-aware intake and follow-up workflows that help teams respond consistently and hand off qualified conversations to licensed agents.&rdquo;
               </p>
             </div>
 
@@ -34,7 +34,7 @@ export function FounderSection() {
                 </p>
               </div>
               <span className="font-mono text-xs uppercase tracking-widest text-primary/85">
-                Private Client Infrastructure
+                Real Estate Focused
               </span>
             </div>
           </div>
@@ -45,18 +45,18 @@ export function FounderSection() {
           {[
             {
               icon: Zap,
-              title: "Speed-to-Lead Asymmetry",
-              body: "Industry data proves contacting a real estate prospect within 5 minutes results in a 100x higher connection rate. Seconds matter.",
+              title: "Faster First Response",
+              body: "Responding promptly to new buyer and leasing inquiries generally improves the chance of connecting before a prospect moves on. We measure actual response times per deployment rather than promising a universal lift.",
             },
             {
               icon: Scale,
-              title: "Asset Protection & Compliance",
-              body: "Our systems are strictly bounded by Fair Housing rules and brokerage privacy standards. No unauthorized commitments.",
+              title: "Guardrails & Brokerage Oversight",
+              body: "Workflows are scoped around your brokerage rules, Fair Housing considerations, and disclosure boundaries. Final compliance review and contractual authority always remain with your managing broker.",
             },
             {
               icon: ShieldCheck,
-              title: "Zero Operational Friction",
-              body: "Your staff never needs to learn complex software. We configure the pipelines, sync your existing CRM, and verify end-to-end reliability.",
+              title: "Scoped Implementation",
+              body: "Setup effort depends on your CRM, calendar, and messaging tools. We test workflows in a sandbox with your team before live rollout and document known limitations and escalation paths.",
             },
           ].map((pillar, idx) => (
             <Reveal key={pillar.title} delayMs={idx * 80} className="flex">

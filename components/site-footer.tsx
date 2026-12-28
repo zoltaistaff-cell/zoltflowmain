@@ -37,7 +37,7 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-4 text-xs sm:text-sm leading-relaxed text-muted-foreground">
-              Autonomous AI lead infrastructure for high-performing real estate brokerages and property management firms. Zero missed calls. Instant tour scheduling. 24/7 lead qualification.
+              Inquiry-to-qualification-to-handoff workflow automation designed primarily for real estate buyer, leasing, and showing teams. Live integrations and service levels are scoped per engagement.
             </p>
           </div>
 
@@ -103,7 +103,7 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <a href="#contact" className="text-muted-foreground transition-colors hover:text-foreground">
-                    Book Discovery Call
+                    Request a Briefing
                   </a>
                 </li>
                 <li>
@@ -124,7 +124,7 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border/60 pt-8 text-xs text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} ZoltFlow. All rights reserved.</p>
           <p className="font-mono text-[11px] text-muted-foreground/60">
-            Secure Infrastructure • Fair Housing Compliant
+            Real estate primary • Scoped per deployment
           </p>
         </div>
       </div>

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | ZoltFlow',
   },
   description:
-    'ZoltFlow deploys AI systems that answer every inquiry 24/7, qualify leads, schedule showings, and follow up automatically — so real estate teams close more deals without missing a single call.',
+    'ZoltFlow designs real estate inquiry-to-qualification-to-handoff workflows for buyer, leasing, and showing teams. Request a briefing to scope your stack.',
   icons: {
     icon: [
       { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     siteName: 'ZoltFlow',
     title: 'ZoltFlow | AI Automation for Real Estate',
     description:
-      'AI-powered lead capture, showing scheduling, and follow-up automation built for real estate professionals. Never miss another inquiry.',
+      'Real estate lead qualification, showing coordination, and human-handoff workflows scoped to your team’s existing CRM and calendar.',
     images: [
       {
         url: '/logo.png',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'ZoltFlow | AI Automation for Real Estate',
     description:
-      'AI-powered lead capture, showing scheduling, and follow-up automation built for real estate professionals. Never miss another inquiry.',
+      'Real estate lead qualification, showing coordination, and human-handoff workflows scoped to your team’s existing CRM and calendar.',
     images: ['/logo.png'],
   },
   alternates: {
@@ -98,7 +98,7 @@ const jsonLd = {
       image: `${SITE_URL}/logo.png`,
       email: 'zolt.ai.staff@gmail.com',
       description:
-        'ZoltFlow provides AI automation and lead-management systems for real estate and property businesses. Our AI answers inquiries 24/7, qualifies leads, schedules showings, and follows up automatically.',
+        'ZoltFlow designs inquiry-to-qualification-to-handoff automation workflows for real estate buyer, leasing, and showing operations, scoped per team.',
     },
   ],
 }

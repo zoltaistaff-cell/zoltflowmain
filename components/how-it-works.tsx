@@ -6,38 +6,44 @@ const steps = [
   {
     icon: PhoneCall,
     step: "01",
-    title: "Prospect reaches out via any channel",
-    description: "Whether from Zillow, a yard sign, Google Ads, or a direct office call, any time of day or night.",
+    title: "Prospect submits an inquiry",
+    description: "Designed for portal leads, website forms, SMS, or overflow calls across buyer, leasing, and showing requests — depending on configured channels.",
+    phase: "Intake (Intended)",
   },
   {
     icon: Cpu,
     step: "02",
-    title: "AI answers within seconds",
-    description: "Engages in an intelligent, natural conversation tailored to your brand voice. No robotic IVRs or generic answering services.",
+    title: "Prompt acknowledgment & triage",
+    description: "Aims to acknowledge new inquiries quickly with concise, team-approved prompts instead of sending prospects straight to voicemail.",
+    phase: "Automated Response",
   },
   {
     icon: UserCheck,
     step: "03",
-    title: "Prospect is qualified automatically",
-    description: "Captures purchase timeframe, pre-approval status, budget brackets, and neighborhood criteria with zero manual data entry.",
+    title: "Structured qualification",
+    description: "Collects timeframe, budget bracket, financing or pre-approval status, and property criteria to reduce manual intake back-and-forth.",
+    phase: "Qualification",
   },
   {
     icon: CalendarDays,
     step: "04",
-    title: "Showing booked directly into agent schedule",
-    description: "Checks team availability in real time, locks the appointment, and logs complete conversational context into your CRM.",
+    title: "Showing handoff or CRM logging",
+    description: "Offers available showing windows or logs a structured summary into your CRM where your platform API and permissions allow.",
+    phase: "Handoff / Sync",
   },
   {
     icon: BellRing,
     step: "05",
-    title: "Intelligent reminders & confirmation loop",
-    description: "Automated SMS with directions, property packets, and easy rescheduling minimizes wasted agent drive time.",
+    title: "Reminders & follow-up cadence",
+    description: "Configured confirmations, rescheduling links, and follow-up nudges aim to reduce missed appointments and keep open inquiries active.",
+    phase: "Follow-Up",
   },
   {
     icon: Trophy,
     step: "06",
-    title: "Agent attends showing & closes transaction",
-    description: "Your agents show up to high-intent, fully prepared buyers and sellers instead of chasing dead leads.",
+    title: "Licensed agent takes over",
+    description: "Your team handles tours, pricing advice, disclosures, fair-housing-sensitive questions, and negotiations with the conversation context attached.",
+    phase: "Human Ownership",
   },
 ]
 
@@ -48,13 +54,13 @@ export function HowItWorks() {
         <Reveal>
           <div className="mb-16 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Execution Flow
+              Proposed Workflow
             </p>
             <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-              From first inquiry to booked showing — zero manual friction.
+              Inquiry → qualification → human handoff and follow-up.
             </h2>
             <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-              A seamless orchestration designed to capture speed-to-lead advantage without overburdening your producing agents.
+              Target architecture designed for real estate buyer, leasing, and showing teams. Each step is scoped to the channels, CRM access, and approval rules verified during onboarding.
             </p>
           </div>
         </Reveal>
@@ -85,7 +91,7 @@ export function HowItWorks() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-border/50 pt-4">
                     <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
-                      Automated Phase
+                      {item.phase}
                     </span>
                     <span className="size-1.5 rounded-full bg-primary/50 transition-colors group-hover/spec:bg-primary" />
                   </div>
@@ -102,15 +108,15 @@ export function HowItWorks() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <p className="text-sm font-semibold text-foreground">
-                  Executive Human-in-the-Loop Protocol
+                  Human Escalation &amp; Known Limitations
                 </p>
                 <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                  When a high-value listing lead or complex negotiation is identified, the system immediately initiates a warm voice transfer or alerts your senior broker with a full dossier. You maintain absolute command.
+                  Automation is meant to assist intake, not replace licensed judgment. When an inquiry involves complex negotiations, legal or disclosure questions, pricing exceptions, frustrated callers, or information outside approved listing data, the intended workflow hands off to a team member with the transcript summary. Exact escalation channels (SMS, email, or call routing) depend on your deployment setup.
                 </p>
               </div>
               <div className="shrink-0">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-medium text-primary">
-                  Instant Escalation
+                  Human-in-the-Loop
                 </span>
               </div>
             </div>

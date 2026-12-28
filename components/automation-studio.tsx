@@ -105,43 +105,43 @@ const INITIAL_QUEUE: UnifiedLeadItem[] = [
 const INTEGRATIONS_3D: DepthCarouselItem[] = [
   {
     id: "fub",
-    badge: "CRM Connector",
+    badge: "CRM Concept",
     title: "Follow Up Boss",
-    subtitle: "Bi-directional lead creation, full call transcripts, AI qualification tags, and instant agent assignment.",
-    details: ["2-Way Tag Sync", "Transcript Logging", "Smart Action Plans"],
-    syncLatency: "~120ms Webhook",
+    subtitle: "Example target scope: lead record creation, qualification summary notes, and agent assignment — subject to API verification.",
+    details: ["Tag Mapping (Scoped)", "Summary Logging", "Routing Rules"],
+    syncLatency: "To Verify",
   },
   {
     id: "sf",
-    badge: "Enterprise CRM",
-    title: "Salesforce Property Cloud",
-    subtitle: "Custom object mapping for residential brokerages, multi-office routing, and compliance audit trails.",
-    details: ["OAuth 2.0", "Custom Field Map", "Role Hierarchy"],
-    syncLatency: "Real-Time REST",
+    badge: "CRM Concept",
+    title: "Salesforce",
+    subtitle: "Example target scope: object mapping, multi-office routing, and reviewable handoff logs depending on org edition and permissions.",
+    details: ["Auth Scoped", "Custom Field Map", "Handoff Logs"],
+    syncLatency: "To Verify",
   },
   {
     id: "kvcore",
-    badge: "Brokerage Suite",
+    badge: "CRM Concept",
     title: "kvCORE",
-    subtitle: "Instant capture of portal inquiries with automated behavioral follow-ups and showing calendar hooks.",
-    details: ["Listing Context", "Drip Triggers", "Agent Round-Robin"],
-    syncLatency: "Instant Sync",
+    subtitle: "Example target scope: capturing portal inquiries with configured follow-up steps and showing handoff links.",
+    details: ["Listing Context", "Follow-Up Cadence", "Agent Routing"],
+    syncLatency: "To Verify",
   },
   {
     id: "buildium",
-    badge: "Property Ops",
+    badge: "Property Ops Concept",
     title: "Buildium & AppFolio",
-    subtitle: "24/7 leasing qualification, unit availability verification, pet/income pre-screening, and tour booking.",
-    details: ["Unit Availability", "Pre-Screening", "Tour Reminders"],
-    syncLatency: "API + Webhook",
+    subtitle: "Example target scope: leasing intake, pre-screening prompts, and tour coordination subject to vendor API access.",
+    details: ["Leasing Intake", "Pre-Screening", "Reminder Flows"],
+    syncLatency: "To Verify",
   },
   {
     id: "channels",
-    badge: "Omnichannel Intake",
-    title: "Zillow, Web, WhatsApp & IG",
-    subtitle: "Every inbound source funnels into one unified qualification brain with zero manual copy-pasting.",
-    details: ["Voice + SMS", "WhatsApp Business", "Instagram DM"],
-    syncLatency: "< 15s First Reply",
+    badge: "Channel Concept",
+    title: "Web, Voice, SMS & Messaging",
+    subtitle: "Example concept showing how inbound sources could feed one intake workflow — no live channels are connected on this page.",
+    details: ["Web Forms", "SMS / Voice (Scoped)", "Consent Rules"],
+    syncLatency: "Not Live Here",
   },
 ]
 
@@ -155,25 +155,41 @@ export function AutomationStudio() {
           <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                <TextDecode text="Interactive System Preview" />
+                <TextDecode text="Interactive Workflow Simulation" />
               </p>
               <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-                See how ZoltFlow operates inside a live brokerage pipeline.
+                Preview the intended workflow with mock data.
               </h2>
               <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-                Test each operational layer below — from instant buyer qualification to multi-channel routing and calendar confirmation.
+                Click through scripted browser-side examples showing how qualification, follow-up, scheduling handoff, and triage could behave once built and connected.
               </p>
             </div>
 
             <Tooltip
               align="end"
-              content="All figures, names, and conversations inside this console are interactive sample simulations demonstrating system behavior."
+              content="Scripted client-side UI only. No AI model, voice carrier, SMS gateway, calendar, or CRM API is connected to this preview."
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/75 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-muted-foreground surface-specular">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-primary surface-specular">
                 <Info className="size-3.5 text-primary" />
-                <span>Sample Simulation Data</span>
+                <span>Simulation Only • Mock Data</span>
               </div>
             </Tooltip>
+          </div>
+        </Reveal>
+
+        {/* Unmistakable Always-Visible Simulation Notice */}
+        <Reveal delayMs={40}>
+          <div
+            role="note"
+            className="mb-6 flex flex-col gap-2 rounded-xl border border-primary/35 bg-primary/[0.06] px-4 py-3 text-xs leading-relaxed text-foreground sm:flex-row sm:items-center sm:justify-between sm:px-5"
+          >
+            <p className="flex items-start gap-2.5 sm:items-center">
+              <Info className="mt-0.5 size-4 shrink-0 text-primary sm:mt-0" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold">Simulated interface — not proof of live integration.</strong>{" "}
+                All messages, names, routing states, calendar slots, and metrics below run locally in your browser from static sample data. No live voice, SMS, WhatsApp, Instagram, calendar, or CRM connections are active here.
+              </span>
+            </p>
           </div>
         </Reveal>
 
@@ -225,11 +241,14 @@ export function AutomationStudio() {
           <div className="mt-20">
             <div className="mb-10 text-center">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Infrastructure Ecosystem
+                Target Ecosystem Concepts
               </p>
               <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">
-                Plugged directly into your brokerage stack.
+                Example platforms to evaluate during scoping.
               </h3>
+              <p className="mx-auto mt-2 max-w-xl text-xs sm:text-sm text-muted-foreground">
+                These cards illustrate potential integration targets — not verified live connectors in this preview.
+              </p>
             </div>
             <DepthCarousel items={INTEGRATIONS_3D} />
           </div>
@@ -277,8 +296,8 @@ function QualificationDemo() {
     setTimeout(() => {
       setStep(4)
       pushToast({
-        title: "Qualified Lead Routed to Broker",
-        description: "Sample buyer ($1.3M Cash) assigned to M. Reyes with full transcript.",
+        title: "Simulation: Lead Routed to Broker",
+        description: "Mock buyer example assigned to M. Reyes locally. No CRM write occurred.",
         tone: "success",
       })
     }, 1950)
@@ -292,10 +311,10 @@ function QualificationDemo() {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                Live Qualification Transcript
+                Simulated Qualification Transcript
               </span>
               <p className="text-xs text-muted-foreground mt-0.5">
-                After-hours SMS &amp; Voice engine (Sample Simulation)
+                Static scripted example — no live AI, SMS, or voice call
               </p>
             </div>
             <Button
@@ -339,7 +358,7 @@ function QualificationDemo() {
         <div>
           <div className="flex items-center justify-between border-b border-border/60 pb-3">
             <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              Structured CRM Payload
+              Example CRM Payload (Mock)
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
               <AnimatedCheck active={step >= 3} className="size-3" />
@@ -377,8 +396,8 @@ function QualificationDemo() {
             onSelect={(idx) => {
               setAssignedIdx(idx)
               pushToast({
-                title: `Routing Updated -> ${BROKER_POOL[idx].name}`,
-                description: `Assigned specialty: ${BROKER_POOL[idx].specialty}`,
+                title: `Simulation: Routing -> ${BROKER_POOL[idx].name}`,
+                description: `Local preview only (${BROKER_POOL[idx].specialty}). No external system updated.`,
                 tone: "info",
               })
             }}
@@ -412,8 +431,8 @@ function FollowUpDemo() {
         setActiveStage(idx)
         if (idx === stages.length - 1) {
           pushToast({
-            title: "Follow-Up Loop Completed",
-            description: `Priority #1 (${rules[0].title}) notified broker in ${rules[0].sla}.`,
+            title: "Simulation: Sequence Completed",
+            description: `Illustrative top rule: ${rules[0].title}. No messages were sent.`,
             tone: "success",
           })
         }
@@ -427,7 +446,7 @@ function FollowUpDemo() {
         <div className="mb-5 flex items-center justify-between border-b border-border/60 pb-4">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
-              Automated Follow-Up State Machine
+              Simulated Follow-Up Sequence
             </span>
             <p className="mt-0.5 text-xs text-muted-foreground">
               Click any node or trigger simulation
@@ -542,8 +561,8 @@ function SchedulingDemo() {
       setConfirming(false)
       setConfirmedId(selectedSlot.id)
       pushToast({
-        title: "Property Showing Locked",
-        description: `${selectedSlot.day} at ${selectedSlot.time} synced to CRM & SMS confirmation dispatched.`,
+        title: "Simulation: Slot Selected Locally",
+        description: `${selectedSlot.day} at ${selectedSlot.time} marked locally. No calendar event or SMS was sent.`,
         tone: "success",
       })
     }, 500)
@@ -554,10 +573,10 @@ function SchedulingDemo() {
       <div className="lg:col-span-7">
         <div className="mb-5 border-b border-border/60 pb-4">
           <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
-            Autonomous Calendar Coordination
+            Simulated Calendar Handoff
           </span>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Select a showing window to test instant agent &amp; prospect synchronization
+            Sample slots only — no live calendar or SMS API connected
           </p>
         </div>
 
@@ -623,9 +642,9 @@ function SchedulingDemo() {
 
           <ul className="mt-5 space-y-2.5 border-t border-border/60 pt-4 text-xs text-muted-foreground">
             {[
-              "Checks live agent Google/Outlook conflicts",
-              "Sends prospect SMS directions + gate code protocol",
-              "Schedules 24h & 2h no-show prevention reminders",
+              "Illustrative check against configured calendar availability",
+              "Example SMS directions & rescheduling prompt (not sent here)",
+              "Example 24h & 2h reminder cadence (aims to reduce no-shows)",
             ].map((item, idx) => (
               <li key={item} className="flex items-center gap-2.5">
                 <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
@@ -647,14 +666,14 @@ function SchedulingDemo() {
             >
               <span data-magnetic-inner className="inline-flex items-center gap-2">
                 {confirming ? (
-                  "Syncing CRM Calendar..."
+                  "Simulating Handoff..."
                 ) : confirmedId === selectedSlot.id ? (
                   <>
-                    <Check className="size-4" /> Showing Confirmed
+                    <Check className="size-4" /> Simulated Confirmation
                   </>
                 ) : (
                   <>
-                    <Send className="size-3.5" /> Confirm &amp; Dispatch SMS
+                    <Send className="size-3.5" /> Simulate Confirmation (No SMS Sent)
                   </>
                 )}
               </span>
@@ -695,8 +714,8 @@ function MultiChannelDemo() {
     }, 280)
 
     pushToast({
-      title: reason === "routed" ? `Routed ${item.sender} to Broker` : `Archived ${item.sender}`,
-      description: `${item.channel} thread logged in CRM.`,
+      title: reason === "routed" ? `Simulation: Routed ${item.sender}` : `Simulation: Archived ${item.sender}`,
+      description: `Local preview state updated for mock ${item.channel} item.`,
       tone: reason === "routed" ? "success" : "info",
       actionLabel: "Undo",
       onAction: () => {
@@ -710,10 +729,10 @@ function MultiChannelDemo() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div>
           <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
-            Unified Omnichannel Intake
+            Simulated Omnichannel Queue
           </span>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            WhatsApp, Website, Instagram &amp; Voice converge here. Swipe cards or use quick actions.
+            Mock WhatsApp, Website, Instagram &amp; Voice items — swipe or click to preview triage.
           </p>
         </div>
         {queue.length < INITIAL_QUEUE.length && (
@@ -832,10 +851,10 @@ function DashboardDemo() {
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
             <span className="size-1.5 rounded-full bg-primary" />
-            Automation Online
+            Simulated Status: Active
           </span>
           <span className="text-xs text-muted-foreground">
-            Sample Brokerage Simulation View
+            Mock Data Only — Not Live Telemetry
           </span>
         </div>
 

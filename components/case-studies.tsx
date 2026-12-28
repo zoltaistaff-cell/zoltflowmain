@@ -1,45 +1,32 @@
 import { SpecularCard } from "@/components/ui/specular-card"
 import { Reveal } from "@/components/ui/reveal"
-import { Odometer } from "@/components/ui/odometer"
 import { RoiEstimator } from "@/components/roi-estimator"
 import { Clock, TrendingUp, PhoneCall, CalendarCheck } from "lucide-react"
 
-const metrics = [
+const focusAreas = [
   {
     icon: Clock,
-    prefix: "< ",
-    value: 15,
-    decimals: 0,
-    suffix: "s",
-    label: "Speed to Lead",
-    description: "Every inbound inquiry answered instantly, day or night. Never lose a high-intent buyer to a competitor.",
+    metricLabel: "Baseline First",
+    label: "Response Latency",
+    description: "Track how long after-hours and overflow inquiries currently wait before a team member replies, then measure post-pilot changes.",
   },
   {
     icon: PhoneCall,
-    prefix: "",
-    value: 100,
-    decimals: 0,
-    suffix: "%",
-    label: "Inbound Capture Rate",
-    description: "Zero inquiries sent to voicemail. Weekend and late-night calls are converted into qualified appointments.",
+    metricLabel: "Coverage Gap",
+    label: "After-Hours Intake",
+    description: "Identify inquiries arriving outside office hours where structured acknowledgment and intake could reduce dropped conversations.",
   },
   {
     icon: CalendarCheck,
-    prefix: "",
-    value: 3.2,
-    decimals: 1,
-    suffix: "x",
-    label: "Showing Velocity",
-    description: "Prospects schedule walkthroughs directly during the initial interaction while purchase momentum is peak.",
+    metricLabel: "Handoff Quality",
+    label: "Showing Readiness",
+    description: "Capture consistent buyer or leasing details upfront so agents spend less time repeating basic qualification questions.",
   },
   {
     icon: TrendingUp,
-    prefix: "",
-    value: 25,
-    decimals: 0,
-    suffix: "+ hrs",
-    label: "Monthly Agent Capacity Saved",
-    description: "Eliminates administrative phone tag and basic qualification, freeing agents to negotiate and close.",
+    metricLabel: "To Be Measured",
+    label: "Agent Time Saved",
+    description: "Pilot results and hours saved vary by team size and lead mix — no published case-study metrics are claimed yet.",
   },
 ]
 
@@ -50,19 +37,19 @@ export function CaseStudies() {
         <Reveal>
           <div className="mb-16 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Target Performance
+              Measurement Approach
             </p>
             <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-              Measurable operational leverage for your brokerage.
+              What we baseline before claiming results.
             </h2>
             <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-              We model these performance baselines specifically for your lead volume during your initial discovery audit.
+              We do not publish unverified outcome metrics or customer testimonials on this site. During a pilot, we agree on four operational baselines to measure against your real inquiry volume.
             </p>
           </div>
         </Reveal>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {metrics.map((item, idx) => (
+          {focusAreas.map((item, idx) => (
             <Reveal key={item.label} delayMs={idx * 70} className="flex">
               <SpecularCard className="w-full p-6 sm:p-7">
                 <div className="flex flex-1 flex-col justify-between">
@@ -70,14 +57,9 @@ export function CaseStudies() {
                     <div className="mb-4 inline-flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary surface-specular">
                       <item.icon className="size-5" />
                     </div>
-                    <div className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-                      <Odometer
-                        prefix={item.prefix}
-                        value={item.value}
-                        decimals={item.decimals}
-                        suffix={item.suffix}
-                      />
-                    </div>
+                    <p className="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                      {item.metricLabel}
+                    </p>
                     <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-primary">
                       {item.label}
                     </p>
@@ -88,7 +70,7 @@ export function CaseStudies() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-border/50 pt-3">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/65">
-                      Target Baseline
+                      Pilot Metric (TBD)
                     </span>
                     <span className="size-1.5 rounded-full bg-primary/45 transition-colors group-hover/spec:bg-primary" />
                   </div>
@@ -106,7 +88,7 @@ export function CaseStudies() {
           <div className="relative mt-10 overflow-hidden rounded-xl border border-primary/25 bg-card/70 p-6 sm:p-7 text-center surface-specular">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px champagne-hairline" />
             <p className="mx-auto max-w-2xl text-xs sm:text-sm leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">Founding Partner Implementation:</span> We are currently granting white-glove onboarding, customized CRM integrations, and priority system architecture to select brokerages this quarter.
+              <span className="font-medium text-foreground">Evidence Status:</span> Verified customer case studies, live integration benchmarks, and security documentation are follow-up deliverables prior to any production commitment — not implied by this marketing site.
             </p>
           </div>
         </Reveal>
