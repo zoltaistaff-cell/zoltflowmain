@@ -5,21 +5,8 @@
 
 @theme inline {
   --font-heading: var(--font-heading), var(--font-sans);
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
-  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -44,102 +31,100 @@
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light mode (default) - Refined Warm Alabaster & Antique Bronze */
+/* Light mode - Warm Ivory & Antique Bronze (WCAG AA verified) */
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.004 75);
-  --foreground: oklch(0.15 0.008 60);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.008 60);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.008 60);
-  --primary: oklch(0.42 0.060 65);
-  --primary-foreground: oklch(0.98 0.004 75);
-  --secondary: oklch(0.94 0.006 75);
-  --secondary-foreground: oklch(0.18 0.008 60);
-  --muted: oklch(0.94 0.006 75);
-  --muted-foreground: oklch(0.48 0.012 65);
-  --accent: oklch(0.92 0.010 75);
-  --accent-foreground: oklch(0.20 0.010 60);
-  --destructive: oklch(0.55 0.20 25);
-  --border: oklch(0 0 0 / 9%);
-  --input: oklch(0 0 0 / 11%);
-  --ring: oklch(0.42 0.060 65);
-  --surface-highlight: oklch(1 0 0 / 85%);
-  --specular-edge: oklch(0.42 0.060 65 / 38%);
-  --specular-glow: oklch(0.42 0.060 65 / 5%);
-  --chart-1: oklch(0.42 0.060 65);
-  --chart-2: oklch(0.55 0.050 68);
-  --chart-3: oklch(0.65 0.040 70);
-  --chart-4: oklch(0.75 0.025 72);
-  --chart-5: oklch(0.85 0.015 75);
+  --background: #F5F2EB;
+  --foreground: #141414;
+  --card: #FFFFFF;
+  --card-foreground: #141414;
+  --popover: #FFFFFF;
+  --popover-foreground: #141414;
+  --primary: #7A5B32;
+  --primary-foreground: #F5F2EB;
+  --secondary: #EAE5DA;
+  --secondary-foreground: #141414;
+  --muted: #EAE5DA;
+  --muted-foreground: #555049;
+  --accent: #E5DED1;
+  --accent-foreground: #141414;
+  --destructive: #B42318;
+  --border: rgb(20 20 20 / 11%);
+  --input: rgb(20 20 20 / 14%);
+  --ring: #7A5B32;
+  --surface-highlight: rgb(255 255 255 / 85%);
+  --specular-edge: rgb(122 91 50 / 38%);
+  --specular-glow: rgb(122 91 50 / 5%);
   --radius: 0.625rem;
-  --sidebar: oklch(0.97 0.004 75);
-  --sidebar-foreground: oklch(0.15 0.008 60);
-  --sidebar-primary: oklch(0.42 0.060 65);
-  --sidebar-primary-foreground: oklch(0.98 0.004 75);
-  --sidebar-accent: oklch(0.94 0.006 75);
-  --sidebar-accent-foreground: oklch(0.15 0.008 60);
-  --sidebar-border: oklch(0 0 0 / 9%);
-  --sidebar-ring: oklch(0.42 0.060 65);
 }
 
-/* Dark mode - Architectural Obsidian & Champagne Bronze */
+/* Dark mode - Obsidian, Charcoal, Warm Ivory & Champagne (WCAG AA verified) */
 .dark {
   color-scheme: dark;
-  --background: oklch(0.125 0.005 60);
-  --foreground: oklch(0.96 0.008 75);
-  --card: oklch(0.155 0.006 60);
-  --card-foreground: oklch(0.96 0.008 75);
-  --popover: oklch(0.155 0.006 60);
-  --popover-foreground: oklch(0.96 0.008 75);
-  --primary: oklch(0.76 0.065 72);
-  --primary-foreground: oklch(0.125 0.005 60);
-  --secondary: oklch(0.20 0.008 60);
-  --secondary-foreground: oklch(0.94 0.008 75);
-  --muted: oklch(0.18 0.006 60);
-  --muted-foreground: oklch(0.68 0.012 65);
-  --accent: oklch(0.21 0.009 65);
-  --accent-foreground: oklch(0.96 0.008 75);
-  --destructive: oklch(0.60 0.18 25);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.76 0.065 72);
-  --surface-highlight: oklch(1 0 0 / 6.5%);
-  --specular-edge: oklch(0.76 0.065 72 / 55%);
-  --specular-glow: oklch(0.76 0.065 72 / 6%);
-  --chart-1: oklch(0.76 0.065 72);
-  --chart-2: oklch(0.65 0.045 70);
-  --chart-3: oklch(0.55 0.035 65);
-  --chart-4: oklch(0.40 0.020 60);
-  --chart-5: oklch(0.30 0.010 60);
-  --sidebar: oklch(0.14 0.005 60);
-  --sidebar-foreground: oklch(0.96 0.008 75);
-  --sidebar-primary: oklch(0.76 0.065 72);
-  --sidebar-primary-foreground: oklch(0.125 0.005 60);
-  --sidebar-accent: oklch(0.20 0.008 60);
-  --sidebar-accent-foreground: oklch(0.96 0.008 75);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.76 0.065 72);
+  --background: #090909;
+  --foreground: #F5F2EB;
+  --card: #141414;
+  --card-foreground: #F5F2EB;
+  --popover: #141414;
+  --popover-foreground: #F5F2EB;
+  --primary: #C8A77D;
+  --primary-foreground: #090909;
+  --secondary: #1E1D1B;
+  --secondary-foreground: #F5F2EB;
+  --muted: #1A1918;
+  --muted-foreground: #A09C94;
+  --accent: #22201C;
+  --accent-foreground: #F5F2EB;
+  --destructive: #F06A6A;
+  --border: rgb(245 242 235 / 9%);
+  --input: rgb(245 242 235 / 12%);
+  --ring: #C8A77D;
+  --surface-highlight: rgb(245 242 235 / 6%);
+  --specular-edge: rgb(200 167 125 / 50%);
+  --specular-glow: rgb(200 167 125 / 6%);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
   html {
     @apply font-sans scroll-smooth;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   ::selection {
-    background-color: color-mix(in oklch, var(--primary) 26%, transparent);
+    background-color: color-mix(in srgb, var(--primary) 26%, transparent);
     color: var(--foreground);
   }
+}
+
+/* Fluid editorial heading scales */
+.text-fluid-hero {
+  font-size: clamp(2.35rem, 1.35rem + 4.4vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.text-fluid-h2 {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* Below-the-fold rendering optimization */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
 }
 
 /* Tactile Architectural Utilities */
@@ -151,9 +136,29 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    color-mix(in oklch, var(--primary) 42%, transparent) 50%,
+    color-mix(in srgb, var(--primary) 42%, transparent) 50%,
     transparent 100%
   );
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Squash & Stretch Spring Animations for Theme Toggle */
@@ -209,7 +214,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    oklch(1 0 0 / 22%),
+    rgb(255 255 255 / 20%),
     transparent
   );
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -272,19 +277,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-check-draw {
     animation: none;
     stroke-dashoffset: 0;
   }
-  .animate-toast-progress {
-    animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  .animate-toast-progress,
   .animate-squash-right,
   .animate-squash-left {
     animation: none;

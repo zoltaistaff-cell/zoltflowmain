@@ -1,3 +1,12 @@
 allowBuilds:
   msw: true
   sharp: true
+overrides:
+  sharp: '>=0.35.5'
+  postcss: '>=8.5.23'
+  nanoid: '>=3.3.18'
+  browserslist: '>=4.28.7'
+  baseline-browser-mapping: '>=2.11.0'
+  source-map-js: '>=1.2.2'
+  'semver@>=6 <7': '6.3.2'
+  'semver@>=7 <8': '7.8.6'

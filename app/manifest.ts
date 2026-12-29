@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'ZoltFlow',
     short_name: 'ZoltFlow',
-    description: 'AI Automation for Real Estate — 24/7 Lead Capture & Showing Booking',
+    description: 'Intelligent workflow automation for high-value businesses.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#111112',
-    theme_color: '#111112',
+    background_color: '#090909',
+    theme_color: '#090909',
     icons: [
       {
         src: '/icon-192x192.png',

@@ -55,7 +55,7 @@ export function AvatarFan({
                 setExpanded(true)
                 onSelect?.(idx)
               }}
-              aria-label={`${member.name} — ${member.role}`}
+              aria-label={`${member.name}, ${member.role}`}
               title={`${member.name} (${member.role})`}
               style={{
                 transform: expanded
@@ -81,9 +81,9 @@ export function AvatarFan({
           {expanded ? "Routing Pool Ready" : "Hover to fan broker pool"}
         </span>
         {activeIndex !== undefined && members[activeIndex] && (
-          <span>
-            • Assigned: <strong className="text-foreground font-medium">{members[activeIndex].name}</strong> ({members[activeIndex].role})
-          </span>
+            <span>
+              Assigned: <strong className="text-foreground font-medium">{members[activeIndex].name}</strong> ({members[activeIndex].role})
+            </span>
         )}
       </div>
     </div>

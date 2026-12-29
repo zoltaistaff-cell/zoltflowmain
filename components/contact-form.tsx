@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,29 +14,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ArrowRight, Clock, Phone, MessageSquare, Loader2, AlertCircle } from "lucide-react"
+import { TurnstileWidget } from "@/components/turnstile-widget"
+import { ArrowRight, Clock, Mail, MessageSquare, Loader2, AlertCircle } from "lucide-react"
 import { AnimatedCheck } from "@/components/ui/animated-check"
 import { useToast } from "@/components/ui/toast-stack"
-import { supabase } from "@/lib/supabase"
+import { CONTACT_EMAIL, INDUSTRIES, PRIMARY_CTA_LABEL, SOFTWARE_OPTIONS } from "@/lib/content"
 
-const SOFTWARE_OPTIONS = [
-  "Salesforce",
-  "Follow Up Boss",
-  "KvCORE",
-  "Buildium",
-  "AppFolio",
-  "HubSpot",
-  "Zoho CRM",
-  "Other / Custom CRM",
-]
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export function ContactForm() {
   const { pushToast } = useToast()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [company, setCompany] = useState("")
+  const [industry, setIndustry] = useState("")
   const [software, setSoftware] = useState("")
   const [context, setContext] = useState("")
+  const [honeypot, setHoneypot] = useState("")
+  const [turnstileToken, setTurnstileToken] = useState("")
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0)
+  const [showOptional, setShowOptional] = useState(false)
 
   const [submitted, setSubmitted] = useState(false)
   const [submittedName, setSubmittedName] = useState("")
@@ -45,11 +42,19 @@ export function ContactForm() {
   const [submitError, setSubmitError] = useState("")
   const [errors, setErrors] = useState<Record<string, string>>({})
 
+  const handleTurnstileToken = useCallback((token: string) => {
+    setTurnstileToken(token)
+    if (token) {
+      setErrors((prev) => ({ ...prev, turnstileToken: "" }))
+    }
+  }, [])
+
   useEffect(() => {
     const onPrefill = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail
       if (typeof detail === "string" && detail.trim()) {
-        setContext(detail)
+        setContext(detail.slice(0, 1200))
+        setShowOptional(true)
         setSubmitted(false)
       }
     }
@@ -59,13 +64,25 @@ export function ContactForm() {
 
   const validate = (): boolean => {
     const errs: Record<string, string> = {}
-    if (!name.trim()) errs.name = "Please provide your full name."
-    if (!email.trim()) {
-      errs.email = "Please provide your email address."
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errs.email = "Please enter a valid business email."
+    const cleanName = name.trim()
+    const cleanEmail = email.trim()
+    const cleanCompany = company.trim()
+
+    if (!cleanName) errs.name = "Please enter your full name."
+    else if (cleanName.length > 120) errs.name = "Name must be 120 characters or fewer."
+
+    if (!cleanEmail) {
+      errs.email = "Please enter your business email."
+    } else if (cleanEmail.length > 160 || !EMAIL_RE.test(cleanEmail)) {
+      errs.email = "Please enter a valid email address."
     }
-    if (!company.trim()) errs.company = "Please provide your company or brokerage name."
+
+    if (!cleanCompany) errs.company = "Please enter your company name."
+    else if (cleanCompany.length > 160) errs.company = "Company name must be 160 characters or fewer."
+
+    if (!turnstileToken) {
+      errs.turnstileToken = "Please complete the verification check before submitting."
+    }
 
     setErrors(errs)
     return Object.keys(errs).length === 0
@@ -73,6 +90,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (isSubmitting) return
     setSubmitError("")
 
     if (!validate()) return
@@ -80,218 +98,335 @@ export function ContactForm() {
     setIsSubmitting(true)
 
     try {
-      // Mapping clean form fields to the Supabase schema columns
-      const { error } = await supabase.from("leads").insert([
-        {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "contact",
           name: name.trim(),
           email: email.trim(),
-          practice_name: company.trim(),
-          practice_management_software: software || null,
-          additional_notes: context.trim() || null,
-        },
-      ])
+          company: company.trim(),
+          industry: industry || "",
+          software: software || "",
+          notes: context.trim(),
+          website: honeypot,
+          turnstileToken,
+        }),
+      })
 
-      if (error) {
-        console.error("Supabase insert error:", error)
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean
+        error?: string
+        fieldErrors?: Record<string, string>
+      } | null
+
+      if (!response.ok || !result?.ok) {
+        if (result?.fieldErrors) {
+          setErrors(result.fieldErrors)
+        }
         setSubmitError(
-          "We encountered a temporary connection issue. Please email us directly at zolt.ai.staff@gmail.com and we will prioritize your request."
+          result?.error ??
+            `Unable to submit your request right now. Please email ${CONTACT_EMAIL}.`
         )
-        setIsSubmitting(false)
+        setTurnstileResetSignal((prev) => prev + 1)
         return
       }
 
       setSubmittedName(name.trim().split(" ")[0] || "there")
       setSubmittedEmail(email.trim())
       setSubmitted(true)
+      setTurnstileResetSignal((prev) => prev + 1)
       pushToast({
-        title: "Briefing Request Received",
-        description: `We will email ${email.trim()} within 24 business hours to coordinate a time.`,
+        title: "Strategy call request received",
+        description: `We will follow up at ${email.trim()} within one business day.`,
         tone: "success",
       })
-    } catch (err) {
-      console.error("Network submission error:", err)
-      setSubmitError("Network connectivity issue. Please check your connection and retry.")
+    } catch {
+      setSubmitError(
+        `Network issue while sending your request. Please check your connection or email ${CONTACT_EMAIL}.`
+      )
+      setTurnstileResetSignal((prev) => prev + 1)
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <section id="contact" className="border-b border-border/70">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
-        <div className="md:sticky md:top-28 md:self-start">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Direct Consultation
-          </p>
-          <h2 className="font-heading text-balance text-3xl font-semibold tracking-tight sm:text-4xl text-foreground">
-            Request a 15-minute briefing.
+    <section id="contact" className="border-b border-border/70 bg-background">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
+        <div className="md:sticky md:top-24 md:self-start">
+          <h2 className="font-heading text-fluid-h2 font-semibold text-foreground">
+            {PRIMARY_CTA_LABEL}.
           </h2>
           <p className="mt-4 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-            This form submits a briefing request — it does not immediately book a calendar slot. We review your inquiry workflow and reply by email within 24 business hours to propose a time.
+            Share a few details about your business and inquiry workflow. Submitting this form sends a request for review; it does not immediately book a calendar slot.
           </p>
 
           <ul className="mt-8 grid gap-4 text-sm text-muted-foreground">
             <li className="flex items-center gap-3.5">
-              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <Clock className="size-3.5" />
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <MessageSquare className="size-4" aria-hidden="true" />
               </div>
-              <span>1. Submit your inquiry volume and CRM context</span>
+              <span>1. Share your name, email, and company</span>
             </li>
             <li className="flex items-center gap-3.5">
-              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <Phone className="size-3.5" />
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <Clock className="size-4" aria-hidden="true" />
               </div>
-              <span>2. Email reply within 24 business hours to coordinate a slot</span>
+              <span>2. Email reply within one business day to schedule</span>
             </li>
             <li className="flex items-center gap-3.5">
-              <div className="flex size-7 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <MessageSquare className="size-3.5" />
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                <Mail className="size-4" aria-hidden="true" />
               </div>
-              <span>3. Discuss scope, integration feasibility, and assumptions</span>
+              <span>
+                Direct email:{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </span>
             </li>
           </ul>
 
-          <div className="mt-10 rounded-xl border border-border/70 bg-card/40 p-5">
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              <strong className="text-foreground">Data Note:</strong> Please share only high-level operational context in this form. Formal confidentiality/NDA terms can be arranged before sharing private brokerage or client records.
-            </p>
-          </div>
+          <p className="mt-8 max-w-md text-xs leading-relaxed text-muted-foreground">
+            Please share only high-level operational context in this form. Do not include client financial data, account numbers, or sensitive personal records.
+          </p>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/85 p-6 shadow-md surface-specular backdrop-blur-sm sm:p-9">
+        <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/90 p-6 shadow-md surface-specular sm:p-9">
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px champagne-hairline" />
           {submitted ? (
-            <div className="flex h-full flex-col items-center justify-center py-12 text-center">
+            <div className="flex h-full flex-col items-center justify-center py-10 text-center" role="status">
               <div className="mb-6 flex size-14 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
                 <AnimatedCheck active className="size-7" />
               </div>
               <h3 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
-                Briefing Request Received, {submittedName}.
+                Request received, {submittedName}.
               </h3>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                No calendar slot has been booked yet. We saved your request and will reply to{" "}
-                <span className="font-medium text-foreground">{submittedEmail}</span> within 24 business hours from zolt.ai.staff@gmail.com to coordinate a 15-minute briefing.
+                We saved your details and will reply to{" "}
+                <span className="font-medium text-foreground">{submittedEmail}</span>{" "}
+                within one business day to propose a strategy call time.
               </p>
-              <div className="mt-8 rounded-xl border border-border/60 bg-background/50 px-5 py-3.5">
-                <p className="text-xs text-muted-foreground">
-                  Immediate inquiry?{" "}
-                  <a
-                    href="mailto:zolt.ai.staff@gmail.com"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
-                  >
-                    zolt.ai.staff@gmail.com
-                  </a>
-                </p>
-              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSubmitted(false)
+                  setContext("")
+                }}
+                className="mt-6 rounded-full cursor-pointer"
+              >
+                Send another inquiry
+              </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="grid gap-5">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="grid gap-2">
-                <Label htmlFor="contact-name" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Your Full Name
+                <Label htmlFor="contact-name" className="text-xs font-medium text-foreground">
+                  Full name
                 </Label>
                 <Input
                   id="contact-name"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={120}
+                  required
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value)
                     if (errors.name) setErrors((prev) => ({ ...prev, name: "" }))
                   }}
-                  placeholder="e.g. Sarah Mitchell"
+                  placeholder="Sarah Mitchell"
                   aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
                   disabled={isSubmitting}
-                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
+                  className="h-11 rounded-lg border-border/80 bg-background/60 px-3.5 text-sm"
                 />
-                {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+                {errors.name && (
+                  <p id="contact-name-error" role="alert" className="text-xs text-destructive">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="contact-email" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Business Email
+                <Label htmlFor="contact-email" className="text-xs font-medium text-foreground">
+                  Business email
                 </Label>
                 <Input
                   id="contact-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  maxLength={160}
+                  required
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value)
                     if (errors.email) setErrors((prev) => ({ ...prev, email: "" }))
                   }}
-                  placeholder="sarah@mitchellrealty.com"
+                  placeholder="sarah@company.com"
                   aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "contact-email-error" : undefined}
                   disabled={isSubmitting}
-                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
+                  className="h-11 rounded-lg border-border/80 bg-background/60 px-3.5 text-sm"
                 />
-                {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+                {errors.email && (
+                  <p id="contact-email-error" role="alert" className="text-xs text-destructive">
+                    {errors.email}
+                  </p>
+                )}
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="contact-company" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Brokerage or Company Name
+                <Label htmlFor="contact-company" className="text-xs font-medium text-foreground">
+                  Company name
                 </Label>
                 <Input
                   id="contact-company"
+                  name="organization"
+                  autoComplete="organization"
+                  maxLength={160}
+                  required
                   value={company}
                   onChange={(e) => {
                     setCompany(e.target.value)
                     if (errors.company) setErrors((prev) => ({ ...prev, company: "" }))
                   }}
-                  placeholder="e.g. Mitchell Realty Group"
+                  placeholder="Mitchell Advisory Group"
                   aria-invalid={!!errors.company}
+                  aria-describedby={errors.company ? "contact-company-error" : undefined}
                   disabled={isSubmitting}
-                  className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary"
+                  className="h-11 rounded-lg border-border/80 bg-background/60 px-3.5 text-sm"
                 />
-                {errors.company && <p className="text-xs text-destructive">{errors.company}</p>}
+                {errors.company && (
+                  <p id="contact-company-error" role="alert" className="text-xs text-destructive">
+                    {errors.company}
+                  </p>
+                )}
               </div>
 
-              <div className="grid gap-2">
-                <Label htmlFor="contact-software" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Primary CRM / Management Software
-                </Label>
-                <Select
-                  value={software}
-                  onValueChange={(val) => setSoftware(val ?? "")}
-                  disabled={isSubmitting}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  aria-expanded={showOptional}
+                  aria-controls="contact-optional-fields"
+                  onClick={() => setShowOptional((prev) => !prev)}
+                  className="cursor-pointer text-xs font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 >
-                  <SelectTrigger
-                    id="contact-software"
-                    className="h-11 rounded-lg border-border/80 bg-background/50 px-3.5 text-sm transition-colors focus-visible:border-primary w-full"
-                  >
-                    <SelectValue placeholder="Select current CRM / software platform" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SOFTWARE_OPTIONS.map((opt) => (
-                      <SelectItem key={opt} value={opt}>
-                        {opt}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  {showOptional ? "Hide optional details" : "Add industry, CRM, or workflow notes (optional)"}
+                </button>
               </div>
 
-              <div className="grid gap-2">
-                <Label htmlFor="contact-context" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  Current Operational Focus or Challenge <span className="text-muted-foreground/60">(Optional)</span>
-                </Label>
-                <Textarea
-                  id="contact-context"
-                  value={context}
-                  onChange={(e) => setContext(e.target.value)}
-                  disabled={isSubmitting}
-                  rows={3}
-                  placeholder="e.g. High volume of after-hours Zillow and website inquiries currently slipping to voicemail."
-                  className="rounded-lg border-border/80 bg-background/50 p-3.5 text-sm transition-colors focus-visible:border-primary"
+              {showOptional && (
+                <div id="contact-optional-fields" className="grid gap-4 border-t border-border/60 pt-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="contact-industry" className="text-xs font-medium text-foreground">
+                      Industry
+                    </Label>
+                    <Select
+                      value={industry}
+                      onValueChange={(val) => setIndustry(val ?? "")}
+                      disabled={isSubmitting}
+                    >
+                      <SelectTrigger
+                        id="contact-industry"
+                        className="h-11 w-full rounded-lg border-border/80 bg-background/60 px-3.5 text-sm"
+                      >
+                        <SelectValue placeholder="Select an industry" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {INDUSTRIES.map((item) => (
+                          <SelectItem key={item.slug} value={item.name}>
+                            {item.name}
+                          </SelectItem>
+                        ))}
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="contact-software" className="text-xs font-medium text-foreground">
+                      Current CRM or platform
+                    </Label>
+                    <Select
+                      value={software}
+                      onValueChange={(val) => setSoftware(val ?? "")}
+                      disabled={isSubmitting}
+                    >
+                      <SelectTrigger
+                        id="contact-software"
+                        className="h-11 w-full rounded-lg border-border/80 bg-background/60 px-3.5 text-sm"
+                      >
+                        <SelectValue placeholder="Select current platform" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SOFTWARE_OPTIONS.map((opt) => (
+                          <SelectItem key={opt} value={opt}>
+                            {opt}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="grid gap-2">
+                    <Label htmlFor="contact-context" className="text-xs font-medium text-foreground">
+                      Workflow notes
+                    </Label>
+                    <Textarea
+                      id="contact-context"
+                      maxLength={1200}
+                      value={context}
+                      onChange={(e) => setContext(e.target.value)}
+                      disabled={isSubmitting}
+                      rows={3}
+                      placeholder="Briefly describe where inquiries slow down or take too much manual work."
+                      className="rounded-lg border-border/80 bg-background/60 p-3.5 text-sm"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="grid gap-1.5">
+                <TurnstileWidget
+                  action="contact"
+                  onTokenChange={handleTurnstileToken}
+                  resetSignal={turnstileResetSignal}
                 />
+                {errors.turnstileToken && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.turnstileToken}
+                  </p>
+                )}
               </div>
 
               {submitError && (
                 <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 p-3.5">
-                  <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
+                  <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
                   <p className="text-xs leading-relaxed text-destructive">{submitError}</p>
                 </div>
               )}
 
-              <Magnetic strength={6} innerStrength={3} disabled={isSubmitting} className="mt-2 w-full">
+              <Magnetic strength={5} innerStrength={2.5} disabled={isSubmitting} className="mt-1 w-full">
                 <Button
                   type="submit"
                   size="lg"
@@ -301,20 +436,20 @@ export function ContactForm() {
                   <span data-magnetic-inner className="inline-flex items-center gap-2">
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="size-4 animate-spin" />
-                        Submitting Request...
+                        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                        Submitting...
                       </>
                     ) : (
                       <>
-                        Request a Briefing
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                        {PRIMARY_CTA_LABEL}
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </>
                     )}
                   </span>
                 </Button>
               </Magnetic>
               <p className="text-center text-xs text-muted-foreground">
-                Email follow-up within 24 business hours from zolt.ai.staff@gmail.com • Not an instant calendar booking
+                Email response within one business day. Request form only, no instant booking.
               </p>
             </form>
           )}

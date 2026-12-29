@@ -1,31 +1,32 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono, Space_Grotesk } from 'next/font/google'
+import { Geist, Space_Grotesk } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { ToastProvider } from '@/components/ui/toast-stack'
 import { CommandPalette } from '@/components/command-palette'
+import { CONTACT_EMAIL, CORE_SOLUTIONS, SITE_URL } from '@/lib/content'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const geistSans = Geist({
+  variable: '--font-geist-sans',
   subsets: ['latin'],
+  display: 'swap',
 })
+
 const spaceGrotesk = Space_Grotesk({
   variable: '--font-heading',
   subsets: ['latin'],
+  display: 'swap',
 })
-
-const SITE_URL = 'https://www.zoltflow.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'ZoltFlow | AI Automation for Real Estate',
+    default: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
     template: '%s | ZoltFlow',
   },
   description:
-    'ZoltFlow designs real estate inquiry-to-qualification-to-handoff workflows for buyer, leasing, and showing teams. Request a briefing to scope your stack.',
+    'ZoltFlow builds AI workflow automation that responds to inquiries, qualifies opportunities, automates follow-ups, and reduces administrative work for high-value businesses.',
   icons: {
     icon: [
       { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
@@ -45,23 +46,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'ZoltFlow',
-    title: 'ZoltFlow | AI Automation for Real Estate',
+    title: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
     description:
-      'Real estate lead qualification, showing coordination, and human-handoff workflows scoped to your team’s existing CRM and calendar.',
+      'AI systems for inquiry handling, lead qualification, follow-up, appointment coordination, and CRM workflows across real estate, advisory, lending, insurance, and luxury firms.',
     images: [
       {
         url: '/logo.png',
         width: 576,
         height: 576,
-        alt: 'ZoltFlow — AI Automation for Real Estate',
+        alt: 'ZoltFlow brand mark',
       },
     ],
   },
   twitter: {
     card: 'summary',
-    title: 'ZoltFlow | AI Automation for Real Estate',
+    title: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
     description:
-      'Real estate lead qualification, showing coordination, and human-handoff workflows scoped to your team’s existing CRM and calendar.',
+      'AI workflow automation that handles inquiries, qualifies opportunities, and reduces administrative work for high-value businesses.',
     images: ['/logo.png'],
   },
   alternates: {
@@ -70,7 +71,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#111112',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F5F2EB' },
+    { media: '(prefers-color-scheme: dark)', color: '#090909' },
+  ],
 }
 
 const jsonLd = {
@@ -81,12 +85,9 @@ const jsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'ZoltFlow',
-      alternateName: ['ZoltFlow AI', 'ZoltFlow Real Estate AI'],
       description:
-        'AI automation and lead-management systems for real estate and property businesses.',
-      publisher: {
-        '@id': `${SITE_URL}/#organization`,
-      },
+        'Business workflow automation for high-value service firms across real estate, wealth management, mortgage, insurance, investment, luxury, and professional services.',
+      publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-US',
     },
     {
@@ -95,10 +96,23 @@ const jsonLd = {
       name: 'ZoltFlow',
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`,
-      image: `${SITE_URL}/logo.png`,
-      email: 'zolt.ai.staff@gmail.com',
+      email: CONTACT_EMAIL,
       description:
-        'ZoltFlow designs inquiry-to-qualification-to-handoff automation workflows for real estate buyer, leasing, and showing operations, scoped per team.',
+        'ZoltFlow builds business workflow automation systems for inquiry handling, qualification, follow-up, appointment coordination, and CRM operations. It does not provide financial, investment, lending, or regulated professional advice.',
+    },
+    {
+      '@type': 'OfferCatalog',
+      '@id': `${SITE_URL}/#services`,
+      name: 'ZoltFlow Automation Solutions',
+      itemListElement: CORE_SOLUTIONS.map((solution) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: solution.title,
+          description: solution.summary,
+          provider: { '@id': `${SITE_URL}/#organization` },
+        },
+      })),
     },
   ],
 }
@@ -112,7 +126,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+      className={`${geistSans.variable} ${spaceGrotesk.variable}`}
     >
       <head>
         <script
@@ -121,6 +135,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-background text-foreground">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <ThemeProvider>
           <ToastProvider>
             {children}

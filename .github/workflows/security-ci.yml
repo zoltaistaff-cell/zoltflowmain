@@ -1,0 +1,55 @@
+name: Security & Build Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [upgrade/multi-industry-repositioning]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Production dependency audit
+        run: pnpm audit --prod --audit-level=high
+
+      - name: TypeScript strict typecheck
+        run: pnpm typecheck
+
+      - name: Security regression unit tests
+        run: pnpm test:security
+
+      - name: Production Next.js build
+        run: pnpm build
+
+      - name: Verify no server secrets leak into client bundle
+        run: |
+          if grep -rnE "SUPABASE_SERVICE_ROLE_KEY|TURNSTILE_SECRET_KEY|RATE_LIMIT_SALT" .next/static/ 2>/dev/null; then
+            echo "FAIL: Server secret identifier found in browser bundle!"
+            exit 1
+          fi
+          echo "PASS: No server secret identifiers found in .next/static/"
+
+      - name: Secret scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
