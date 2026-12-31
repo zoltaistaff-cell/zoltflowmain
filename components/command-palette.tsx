@@ -109,11 +109,11 @@ export function CommandPalette() {
       },
       {
         id: "studio",
-        label: "Interactive Workflow Previews",
+        label: "Try the Interactive Demo",
         group: "Navigate",
         keywords: "studio simulation demo preview",
         icon: Sparkles,
-        run: () => scrollTo("#automation-studio"),
+        run: () => scrollTo("#workflow-demo"),
       },
       {
         id: "process",

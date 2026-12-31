@@ -103,12 +103,14 @@ interface AutomationStudioProps {
   initialIndustry?: IndustrySlug
   hideIndustrySelector?: boolean
   showEcosystemCarousel?: boolean
+  embedded?: boolean
 }
 
 export function AutomationStudio({
   initialIndustry = "real-estate",
   hideIndustrySelector = false,
   showEcosystemCarousel = true,
+  embedded = false,
 }: AutomationStudioProps) {
   const [selectedSlug, setSelectedSlug] = React.useState<IndustrySlug>(initialIndustry)
   const [activeTab, setActiveTab] = React.useState<DemoTab>("qualification")
@@ -128,18 +130,20 @@ export function AutomationStudio({
   const industry = INDUSTRY_MAP[selectedSlug]
 
   return (
-    <section id="automation-studio" className="border-b border-border/70 bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section id="automation-studio" aria-label="Interactive workflow studio" className="bg-background">
+      <div className={cn("mx-auto max-w-6xl px-5 sm:px-8", embedded ? "py-6 sm:py-8" : "py-16 sm:py-20")}>
         <Reveal>
           <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-heading text-fluid-h2 font-semibold text-foreground">
-                Explore interactive workflow previews by industry.
-              </h2>
-              <p className="mt-3 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-                Switch sectors to inspect how incoming inquiries, structured qualification, follow-up rules, appointment requests, and human handoffs adapt to each business.
-              </p>
-            </div>
+            {!embedded && (
+              <div className="max-w-2xl">
+                <h2 className="font-heading text-fluid-h2 font-semibold text-foreground">
+                  {hideIndustrySelector ? "Explore the workflow" : "Explore workflows by industry"}
+                </h2>
+                <p className="mt-3 text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
+                  Try an inquiry, a follow-up, or a meeting request to see how it reaches the right person.
+                </p>
+              </div>
+            )}
 
             <div
               role="note"
@@ -147,7 +151,7 @@ export function AutomationStudio({
             >
               <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
               <span>
-                <strong className="font-semibold">Simulated preview.</strong> Conversations, names, routing states, calendars, and metrics run locally from mock data. No live voice, SMS, email, calendar, or CRM systems are connected here.
+                <strong className="font-semibold">Simulated preview.</strong> This demo uses sample conversations, calendars, and activity.
               </span>
             </div>
           </div>

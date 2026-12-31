@@ -38,6 +38,15 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    return [
+      {
+        source: '/industries/wealth-management',
+        destination: '/industries/wealth-market',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

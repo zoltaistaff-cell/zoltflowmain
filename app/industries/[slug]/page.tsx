@@ -52,7 +52,6 @@ export default async function IndustryDetailPage({
   if (!isValidIndustrySlug(slug)) notFound()
 
   const industry = INDUSTRY_MAP[slug]
-  const related = INDUSTRIES.filter((item) => item.slug !== industry.slug).slice(0, 3)
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -103,9 +102,9 @@ export default async function IndustryDetailPage({
                       <ArrowRight className="size-4" aria-hidden="true" />
                     </Button>
                   </a>
-                  <a href="#automation-studio">
+                  <a href="#workflow-tools">
                     <Button variant="outline" size="lg" className="rounded-full px-6 cursor-pointer">
-                      Try workflow preview
+                      Explore the tools
                     </Button>
                   </a>
                 </div>
@@ -113,7 +112,7 @@ export default async function IndustryDetailPage({
 
               <div className="rounded-xl border border-border/80 bg-card/75 p-5 surface-specular lg:col-span-4">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                  Common stack examples
+                  Tools we can review with you
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {industry.crmExamples.map((tool) => (
@@ -136,7 +135,7 @@ export default async function IndustryDetailPage({
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <h2 className="font-heading text-fluid-h2 font-semibold text-foreground">
-                  Operational bottlenecks we address.
+                  Where we can help
                 </h2>
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
                   {industry.overview}
@@ -154,7 +153,7 @@ export default async function IndustryDetailPage({
                   <p className="flex items-start gap-2.5">
                     <ShieldAlert className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     <span>
-                      <strong className="font-semibold">Human oversight boundary:</strong>{" "}
+                      <strong className="font-semibold">Your team stays in charge:</strong>{" "}
                       {industry.humanBoundary}
                     </span>
                   </p>
@@ -177,38 +176,36 @@ export default async function IndustryDetailPage({
           </div>
         </section>
 
-        {/* Pre-selected Interactive Automation Studio */}
-        <AutomationStudio
-          initialIndustry={industry.slug}
-          hideIndustrySelector
-          showEcosystemCarousel={false}
-        />
-
-        {/* Pre-selected Value Estimator */}
-        <RoiEstimator initialIndustry={industry.slug} />
-
-        {/* Related Industries */}
-        <section className="border-b border-border/70 bg-background">
-          <div className="mx-auto max-w-6xl px-6 py-16">
-            <h2 className="font-heading text-xl font-semibold text-foreground">
-              Explore other target industries
-            </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {related.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={`/industries/${item.slug}`}
-                  className="rounded-xl border border-border/80 bg-card/70 p-5 transition-colors hover:border-primary/45 surface-specular"
-                >
-                  <p className="font-heading text-base font-semibold text-foreground">
-                    {item.name}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {item.tagline}
-                  </p>
-                </Link>
-              ))}
+        {industry.slug === "wealth-market" && (
+          <section id="workflow-example" className="scroll-mt-24 border-b border-border/70">
+            <div className="mx-auto max-w-6xl px-6 py-12">
+              <h2 className="font-heading text-xl font-semibold text-foreground">
+                Example: a new client inquiry
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                A prospective client asks about financing a property. ZoltFlow collects their contact details,
+                offers available meeting times, and sends a short summary to the right person. A specialist
+                takes the meeting and answers questions about the client’s options.
+              </p>
             </div>
+          </section>
+        )}
+
+        <section id="workflow-tools" className="scroll-mt-24 border-b border-border/70">
+          <div className="mx-auto max-w-6xl space-y-4 px-6 py-12">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Try the tools</h2>
+            <details className="rounded-xl border border-border/70">
+              <summary className="cursor-pointer px-5 py-4 font-medium">Open the workflow demo</summary>
+              <AutomationStudio
+                initialIndustry={industry.slug}
+                hideIndustrySelector
+                showEcosystemCarousel={false}
+              />
+            </details>
+            <details className="rounded-xl border border-border/70">
+              <summary className="cursor-pointer px-5 py-4 font-medium">Open the savings estimator</summary>
+              <RoiEstimator initialIndustry={industry.slug} />
+            </details>
           </div>
         </section>
 

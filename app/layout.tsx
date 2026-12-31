@@ -22,11 +22,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
+    default: 'ZoltFlow | AI Automation for the Wealth Market',
     template: '%s | ZoltFlow',
   },
   description:
-    'ZoltFlow builds AI workflow automation that responds to inquiries, qualifies opportunities, automates follow-ups, and reduces administrative work for high-value businesses.',
+    'ZoltFlow automates intake, scheduling, and follow-up for businesses in the wealth market.',
   icons: {
     icon: [
       { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'ZoltFlow',
-    title: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
+    title: 'ZoltFlow | AI Automation for the Wealth Market',
     description:
-      'AI systems for inquiry handling, lead qualification, follow-up, appointment coordination, and CRM workflows across real estate, advisory, lending, insurance, and luxury firms.',
+      'ZoltFlow automates intake, scheduling, and follow-up for businesses in the wealth market.',
     images: [
       {
         url: '/logo.png',
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'ZoltFlow | Intelligent Automation for High-Value Businesses',
+    title: 'ZoltFlow | AI Automation for the Wealth Market',
     description:
-      'AI workflow automation that handles inquiries, qualifies opportunities, and reduces administrative work for high-value businesses.',
+      'ZoltFlow automates intake, scheduling, and follow-up for businesses in the wealth market.',
     images: ['/logo.png'],
   },
   alternates: {
@@ -86,7 +86,7 @@ const jsonLd = {
       url: SITE_URL,
       name: 'ZoltFlow',
       description:
-        'Business workflow automation for high-value service firms across real estate, wealth management, mortgage, insurance, investment, luxury, and professional services.',
+        'Administrative workflow automation for businesses in the wealth market.',
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-US',
     },
@@ -98,7 +98,7 @@ const jsonLd = {
       logo: `${SITE_URL}/logo.png`,
       email: CONTACT_EMAIL,
       description:
-        'ZoltFlow builds business workflow automation systems for inquiry handling, qualification, follow-up, appointment coordination, and CRM operations. It does not provide financial, investment, lending, or regulated professional advice.',
+        'ZoltFlow automates client intake, scheduling, and follow-up for businesses in the wealth market. Qualified professionals handle advice and regulated decisions.',
     },
     {
       '@type': 'OfferCatalog',

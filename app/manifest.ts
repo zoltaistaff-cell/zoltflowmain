@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'ZoltFlow',
     short_name: 'ZoltFlow',
-    description: 'Intelligent workflow automation for high-value businesses.',
+    description: 'Administrative workflow automation for the wealth market.',
     start_url: '/',
     display: 'standalone',
     background_color: '#090909',

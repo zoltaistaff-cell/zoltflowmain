@@ -10,14 +10,14 @@ import { INDUSTRIES, PRIMARY_CTA_LABEL, SITE_URL } from "@/lib/content"
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Explore workflow automation use cases for real estate, wealth management, mortgage, insurance, investment firms, luxury businesses, and high-ticket professional services.",
+    "Explore workflow automation for investing, lending, insurance, property, and related wealth-market businesses.",
   alternates: {
     canonical: `${SITE_URL}/industries`,
   },
   openGraph: {
     title: "Industries | ZoltFlow",
     description:
-      "Workflow automation tailored to high-value businesses across real estate, advisory, lending, insurance, investment, luxury, and consulting.",
+      "Explore workflow automation for investing, lending, insurance, property, and related wealth-market businesses.",
     url: `${SITE_URL}/industries`,
   },
 }
@@ -29,10 +29,10 @@ export default function IndustriesIndexPage() {
       <main id="main-content" className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
         <div className="max-w-3xl">
           <h1 className="font-heading text-fluid-hero font-semibold text-foreground">
-            Industries we build for.
+            Businesses we serve in the wealth market
           </h1>
           <p className="mt-5 text-pretty text-base sm:text-lg leading-relaxed text-muted-foreground">
-            Every target market below shares high customer lifetime value, costly missed inquiries, and substantial administrative workload. These represent industries ZoltFlow is built to serve, not past customer claims. Regulated decisions always remain with qualified staff.
+            Explore how ZoltFlow handles routine inquiries, follow-up, and scheduling across the wealth market.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function IndustriesIndexPage() {
                     href={`/industries/${industry.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
                   >
-                    Explore workflows and demo
+                    See examples
                     <ArrowRight className="size-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -74,10 +74,10 @@ export default function IndustriesIndexPage() {
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-primary/30 bg-card/85 p-8 sm:flex-row sm:items-center surface-specular">
           <div className="max-w-xl">
             <h2 className="font-heading text-2xl font-semibold text-foreground">
-              Do you operate in another high-value market?
+              Work in another industry?
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Share your inquiry volume and administrative bottlenecks and we will evaluate fit honestly.
+              Tell us which tasks slow your team down.
             </p>
           </div>
           <Link href="/#contact">

@@ -1,11 +1,8 @@
 import { SiteHeader } from "@/components/site-header"
+import { WealthWorkflowDemo } from "@/components/wealth-workflow-demo"
 import { Hero } from "@/components/hero"
-import { BusinessProblems } from "@/components/business-problems"
 import { OffersBento } from "@/components/offers-bento"
-import { IndustriesSection } from "@/components/industries-section"
-import { AutomationStudio } from "@/components/automation-studio"
 import { HowItWorks } from "@/components/how-it-works"
-import { RoiEstimator } from "@/components/roi-estimator"
 import { FounderSection } from "@/components/founder-section"
 import { Faq } from "@/components/faq"
 import { ContactForm } from "@/components/contact-form"
@@ -17,12 +14,9 @@ export default function Page() {
       <SiteHeader />
       <main id="main-content">
         <Hero />
-        <BusinessProblems />
+        <WealthWorkflowDemo />
         <OffersBento />
-        <IndustriesSection />
-        <AutomationStudio />
         <HowItWorks />
-        <RoiEstimator />
         <FounderSection />
         <Faq />
         <ContactForm />

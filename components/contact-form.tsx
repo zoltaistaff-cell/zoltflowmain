@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { TurnstileWidget } from "@/components/turnstile-widget"
-import { ArrowRight, Clock, Mail, MessageSquare, Loader2, AlertCircle } from "lucide-react"
+import { ArrowRight, Loader2, AlertCircle } from "lucide-react"
 import { AnimatedCheck } from "@/components/ui/animated-check"
 import { useToast } from "@/components/ui/toast-stack"
 import { CONTACT_EMAIL, INDUSTRIES, PRIMARY_CTA_LABEL, SOFTWARE_OPTIONS } from "@/lib/content"
@@ -152,47 +152,25 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact" className="border-b border-border/70 bg-background">
+    <section id="contact" className="scroll-mt-20 border-b border-border/70 bg-background">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
         <div className="md:sticky md:top-24 md:self-start">
           <h2 className="font-heading text-fluid-h2 font-semibold text-foreground">
-            {PRIMARY_CTA_LABEL}.
+            {PRIMARY_CTA_LABEL}
           </h2>
           <p className="mt-4 max-w-md text-pretty text-sm sm:text-base leading-relaxed text-muted-foreground">
-            Share a few details about your business and inquiry workflow. Submitting this form sends a request for review; it does not immediately book a calendar slot.
+            Tell us a little about your firm. We’ll email you within one business day to arrange a call.
           </p>
 
-          <ul className="mt-8 grid gap-4 text-sm text-muted-foreground">
-            <li className="flex items-center gap-3.5">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <MessageSquare className="size-4" aria-hidden="true" />
-              </div>
-              <span>1. Share your name, email, and company</span>
-            </li>
-            <li className="flex items-center gap-3.5">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <Clock className="size-4" aria-hidden="true" />
-              </div>
-              <span>2. Email reply within one business day to schedule</span>
-            </li>
-            <li className="flex items-center gap-3.5">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                <Mail className="size-4" aria-hidden="true" />
-              </div>
-              <span>
-                Direct email:{" "}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </span>
-            </li>
-          </ul>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="mt-4 inline-block text-sm font-medium text-primary underline underline-offset-4"
+          >
+            {CONTACT_EMAIL}
+          </a>
 
           <p className="mt-8 max-w-md text-xs leading-relaxed text-muted-foreground">
-            Please share only high-level operational context in this form. Do not include client financial data, account numbers, or sensitive personal records.
+            Please leave out client information, financial details, and account numbers.
           </p>
         </div>
 
@@ -209,7 +187,7 @@ export function ContactForm() {
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
                 We saved your details and will reply to{" "}
                 <span className="font-medium text-foreground">{submittedEmail}</span>{" "}
-                within one business day to propose a strategy call time.
+                within one business day to arrange your call.
               </p>
               <Button
                 type="button"
@@ -399,7 +377,7 @@ export function ContactForm() {
                       onChange={(e) => setContext(e.target.value)}
                       disabled={isSubmitting}
                       rows={3}
-                      placeholder="Briefly describe where inquiries slow down or take too much manual work."
+                      placeholder="Which tasks take up the most time?"
                       className="rounded-lg border-border/80 bg-background/60 p-3.5 text-sm"
                     />
                   </div>
@@ -448,9 +426,6 @@ export function ContactForm() {
                   </span>
                 </Button>
               </Magnetic>
-              <p className="text-center text-xs text-muted-foreground">
-                Email response within one business day. Request form only, no instant booking.
-              </p>
             </form>
           )}
         </div>

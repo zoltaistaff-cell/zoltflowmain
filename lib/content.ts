@@ -1,6 +1,6 @@
 export type IndustrySlug =
   | "real-estate"
-  | "wealth-management"
+  | "wealth-market"
   | "mortgage"
   | "insurance"
   | "investment-firms"
@@ -102,7 +102,7 @@ export interface IndustryProfile {
 
 export const SITE_URL = "https://www.zoltflow.com"
 export const CONTACT_EMAIL = "zolt.ai.staff@gmail.com"
-export const PRIMARY_CTA_LABEL = "Request a Strategy Call"
+export const PRIMARY_CTA_LABEL = "Request a call"
 
 export const BUSINESS_PROBLEMS = [
   {
@@ -135,111 +135,65 @@ export interface CoreSolution {
   id: string
   title: string
   summary: string
-  outcomes: string[]
-  availability: string
-  featured?: boolean
 }
 
 export const CORE_SOLUTIONS: CoreSolution[] = [
   {
     id: "ai-reception",
-    title: "AI Reception and Inquiry Handling",
-    summary:
-      "Respond to incoming inquiries across configured voice, web, or messaging channels and capture clean contact context instead of sending callers to voicemail.",
-    outcomes: [
-      "After-hours and overflow coverage",
-      "Consistent brand tone from approved scripts",
-      "Structured summaries sent to your team",
-    ],
-    availability: "Core Service",
-    featured: true,
+    title: "Answer inquiries",
+    summary: "Reply to routine questions using information your firm approves, even when your team is busy.",
   },
   {
     id: "lead-qualification",
-    title: "Lead Qualification",
-    summary:
-      "Gather key details up front, understand what the prospect needs, and route qualified conversations to the right specialist with full context.",
-    outcomes: [
-      "Custom intake questions per service line",
-      "Intent tagging and priority routing",
-      "Clear escalation for complex or sensitive cases",
-    ],
-    availability: "Core Service",
+    title: "Send requests to the right person",
+    summary: "Collect the reason for the inquiry and share it with the right advisor or operations team.",
   },
   {
     id: "intelligent-followup",
-    title: "Intelligent Follow-Up",
-    summary:
-      "Run configurable follow-up sequences, reminders, and check-ins that keep open inquiries moving while respecting messaging consent and opt-out rules.",
-    outcomes: [
-      "Timed reminders for incomplete requests",
-      "Re-engagement workflows for dormant leads",
-      "Automatic pause once a human replies",
-    ],
-    availability: "Core Service",
+    title: "Follow up on open requests",
+    summary: "Send reminders for incomplete requests and pause them when someone on your team replies.",
   },
   {
     id: "appointment-coordination",
-    title: "Appointment Coordination",
-    summary:
-      "Connect supported scheduling systems to streamline consultation requests, confirmations, calendar reminders, and rescheduling without phone tag.",
-    outcomes: [
-      "Matches configured team availability",
-      "Pre-meeting intake summary attached",
-      "Rescheduling links and reminder cadences",
-    ],
-    availability: "Core Service",
+    title: "Schedule meetings",
+    summary: "Offer available times and send confirmations and reminders through supported calendar tools.",
   },
   {
     id: "crm-integration",
-    title: "CRM and Workflow Integration",
-    summary:
-      "Link compatible business tools so inquiry details, notes, and task updates stay synchronized without repetitive copy-pasting.",
-    outcomes: [
-      "Bi-directional records where APIs allow",
-      "Automated task creation and ownership rules",
-      "Compatibility verified during discovery",
-    ],
-    availability: "Core Service",
+    title: "Update client records",
+    summary: "Save inquiry details and create tasks in your existing client management software where supported.",
   },
   {
     id: "custom-automation",
-    title: "Custom Business Automation",
-    summary:
-      "Build tailored internal workflows for document chasing, onboarding checklists, executive summaries, and recurring administrative reporting.",
-    outcomes: [
-      "Document-request reminders and tracking",
-      "Internal approval and status notifications",
-      "Scoped per operational requirement",
-    ],
-    availability: "Custom Scope",
+    title: "Keep onboarding moving",
+    summary: "Track outstanding forms and remind clients what they still need to send.",
   },
 ]
 
 export const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Discovery and workflow mapping",
+    title: "Review your workflow",
     description:
-      "We review how inquiries arrive today, where manual work slows the team down, which tools you already use, and what compliance rules govern client communication.",
+      "We look at how your team handles inquiries, which tasks take time, and what rules your firm follows.",
   },
   {
     step: "02",
-    title: "Architecture and guardrails",
+    title: "Agree on the rules",
     description:
-      "Before building anything, we define approved scripts, qualification fields, CRM mappings, consent rules, and clear human escalation triggers in writing.",
+      "Together we decide what the system can say and when it should pass a request to your team.",
   },
   {
     step: "03",
-    title: "Build, integrate, and test",
+    title: "Build and test",
     description:
-      "We configure the workflows, connect verified APIs, and run sandbox tests with your team covering normal inquiries, edge cases, and failure fallbacks.",
+      "We connect supported tools and test routine, unusual, and incomplete requests with your team.",
   },
   {
     step: "04",
-    title: "Rollout and ongoing refinement",
+    title: "Launch and review",
     description:
-      "We launch in a controlled rollout, review real transcripts and routing accuracy with your operators, and adjust prompts or rules based on actual feedback.",
+      "We start with a limited rollout and adjust it based on your team’s feedback.",
   },
 ]
 
@@ -256,6 +210,149 @@ export const SOFTWARE_OPTIONS = [
 ]
 
 export const INDUSTRIES: IndustryProfile[] = [
+  {
+    slug: "wealth-market",
+    name: "Wealth Market",
+    shortName: "Wealth Market",
+    tagline: "Help with new client inquiries, scheduling, and onboarding.",
+    heroDescription:
+      "Respond to new inquiries, arrange introductory meetings, and keep onboarding on track.",
+    overview:
+      "We help businesses across investing, lending, insurance, property, and related services handle routine work. Your business decides what the system can say and when it hands off to your team.",
+    commonProblems: [
+      "New inquiries waiting for a reply",
+      "Staff chasing missing forms and coordinating calendars",
+      "Routine requests piling up in team inboxes",
+    ],
+    workflows: [
+      {
+        title: "Prospective client intake",
+        description:
+          "Collects contact details, the reason for the inquiry, and preferred meeting times.",
+      },
+      {
+        title: "Consultation scheduling",
+        description:
+          "Offers available times with the right specialist based on your firm’s rules.",
+      },
+      {
+        title: "Onboarding checklist reminders",
+        description:
+          "Tracks missing forms and sends reminders until your team marks them complete.",
+      },
+      {
+        title: "Client service routing",
+        description:
+          "Sends routine requests to operations and flags sensitive questions for a qualified specialist.",
+      },
+    ],
+    humanBoundary:
+      "Qualified professionals handle advice, product recommendations, and regulated decisions.",
+    metaTitle: "AI Automation for the Wealth Market",
+    metaDescription:
+      "Intake, scheduling, and follow-up automation for businesses in the wealth market.",
+    estimatorDefaults: {
+      monthlyInquiries: 40,
+      unansweredPct: 20,
+      recoveryPct: 45,
+      conversionPct: 8,
+      avgCustomerValue: 7500,
+      adminHoursPerMonth: 55,
+      hourlyLaborCost: 65,
+    },
+    crmExamples: ["Salesforce", "HubSpot", "Zoho CRM"],
+    studio: {
+      transcriptTitle: "Introductory Consultation Request",
+      prospectLabel: "Prospective Client",
+      intentBadge: "Consultation Ready",
+      messages: [
+        {
+          role: "prospect",
+          time: "6:42 PM",
+          text: "I’m looking at financing a property purchase. Could I speak to someone about the process?",
+        },
+        {
+          role: "assistant",
+          time: "6:42 PM",
+          text: "I can help you arrange an introductory call with the financing team. Is there a day next week that works for you?",
+        },
+        {
+          role: "prospect",
+          time: "6:43 PM",
+          text: "Tuesday or Wednesday morning works. I’d like to know what documents I should have ready.",
+        },
+        {
+          role: "assistant",
+          time: "6:43 PM",
+          text: "I’ve shared your question and preferred times with our team. A specialist can walk you through the documents on the call.",
+        },
+      ],
+      payloadFields: [
+        { label: "Inquiry", value: "Property Financing" },
+        { label: "Window", value: "Tue / Wed Morning" },
+        { label: "Assigned Team", value: "Financing" },
+        { label: "Compliance Flag", value: "Admin Intake Only" },
+      ],
+      team: [
+        { initials: "HP", name: "H. Patel", role: "Financing Specialist", specialty: "New Inquiries" },
+        { initials: "LN", name: "L. Novak", role: "Client Service", specialty: "Onboarding" },
+        { initials: "RT", name: "R. Torres", role: "Associate", specialty: "Scheduling" },
+        { initials: "CC", name: "Compliance", role: "Review Desk", specialty: "Approved Scripts" },
+      ],
+      followUpStages: [
+        { label: "Inquiry Logged", detail: "Web or referral form captured" },
+        { label: "Admin Intake Sent", detail: "Non-advisory acknowledgment" },
+        { label: "Meeting Proposed", detail: "Available times shared" },
+        { label: "Prep Checklist", detail: "Optional background form" },
+        { label: "Specialist Handoff", detail: "Summary synced for call prep" },
+      ],
+      rules: [
+        { id: "wm-1", priority: "P1", title: "New Financing Inquiry", channel: "Web + Voice", sla: "Same Day" },
+        { id: "wm-2", priority: "P2", title: "Meeting Reschedule", channel: "Email + SMS", sla: "Next Business Day" },
+        { id: "wm-3", priority: "P3", title: "Routine Admin Request", channel: "Client Portal", sla: "Operations Queue" },
+      ],
+      appointmentTitle: "Introductory Financing Call",
+      appointmentSteps: [
+        "Offers times from the team’s approved calendar",
+        "Attach a short summary so the specialist can prepare",
+        "Sends confirmation and reschedule link",
+      ],
+      slots: [
+        { id: "w1", day: "Tue, Jan 19", time: "9:30 AM", owner: "H. Patel", status: "Suggested" },
+        { id: "w2", day: "Tue, Jan 19", time: "11:00 AM", owner: "H. Patel", status: "Available" },
+        { id: "w3", day: "Wed, Jan 20", time: "10:00 AM", owner: "R. Torres", status: "Available" },
+        { id: "w4", day: "Thu, Jan 21", time: "2:30 PM", owner: "H. Patel", status: "Available" },
+      ],
+      queue: [
+        {
+          id: "wm-q1",
+          channel: "Web Form",
+          sender: "Daniel Brooks",
+          summary: "Prospective client asks what documents to prepare for a financing call.",
+          intent: "High Priority",
+          time: "12m ago",
+        },
+        {
+          id: "wm-q2",
+          channel: "Email",
+          sender: "Priya Nair",
+          summary: "Returning client wants to reschedule a meeting.",
+          intent: "Scheduling",
+          time: "28m ago",
+        },
+        {
+          id: "wm-q3",
+          channel: "Inbound Voice",
+          sender: "Thomas Grant",
+          summary: "Referred client asks for an introductory call.",
+          intent: "Consultation",
+          time: "41m ago",
+        },
+      ],
+      stats7d: { incoming: 18, responseSec: 22, qualified: 11, appointments: 7, followUps: 29 },
+      stats30d: { incoming: 74, responseSec: 24, qualified: 46, appointments: 28, followUps: 112 },
+    },
+  },
   {
     slug: "real-estate",
     name: "Real Estate and Property Management",
@@ -405,149 +502,6 @@ export const INDUSTRIES: IndustryProfile[] = [
       ],
       stats7d: { incoming: 46, responseSec: 18, qualified: 24, appointments: 11, followUps: 68 },
       stats30d: { incoming: 188, responseSec: 21, qualified: 96, appointments: 42, followUps: 274 },
-    },
-  },
-  {
-    slug: "wealth-management",
-    name: "Wealth Management and Financial Advisory",
-    shortName: "Wealth Management",
-    tagline: "Consultation intake, appointment scheduling, onboarding prep, and client routing.",
-    heroDescription:
-      "Streamline prospective client intake, coordinate discovery meetings, automate administrative onboarding checklists, and route service requests to the right advisor or operations desk.",
-    overview:
-      "Advisory practices balance high client expectations with strict compliance obligations. ZoltFlow handles purely administrative workflows around inquiry capture, scheduling, and document reminders so advisors stay focused on client relationships and planning.",
-    commonProblems: [
-      "Prospective household inquiries waiting days for a callback during tax or review season",
-      "Associates manually chasing signed onboarding forms and scheduling links",
-      "General client service messages landing in senior advisors' personal inboxes",
-    ],
-    workflows: [
-      {
-        title: "Prospective client intake",
-        description:
-          "Gathers contact info, preferred office, planning topic (retirement, estate, business exit), and best meeting times.",
-      },
-      {
-        title: "Consultation scheduling",
-        description:
-          "Offers approved discovery slots with the appropriate advisor based on topic or service tier.",
-      },
-      {
-        title: "Onboarding checklist reminders",
-        description:
-          "Tracks missing administrative items and sends polite reminders until operations marks them complete.",
-      },
-      {
-        title: "Client service routing",
-        description:
-          "Separates routine address updates or meeting requests from urgent advisor inquiries with clear audit trails.",
-      },
-    ],
-    humanBoundary:
-      "ZoltFlow does not provide financial, tax, or investment advice, recommend products, or evaluate suitability. All regulated conversations remain with licensed advisors.",
-    metaTitle: "AI Automation for Wealth Management and Advisory Firms",
-    metaDescription:
-      "Administrative workflow automation for financial advisory firms covering consultation intake, scheduling, onboarding reminders, and client routing.",
-    estimatorDefaults: {
-      monthlyInquiries: 40,
-      unansweredPct: 20,
-      recoveryPct: 45,
-      conversionPct: 8,
-      avgCustomerValue: 7500,
-      adminHoursPerMonth: 55,
-      hourlyLaborCost: 65,
-    },
-    crmExamples: ["Salesforce", "Wealthbox", "Redtail", "HubSpot"],
-    studio: {
-      transcriptTitle: "Introductory Consultation Request",
-      prospectLabel: "Prospective Client",
-      intentBadge: "Consultation Ready",
-      messages: [
-        {
-          role: "prospect",
-          time: "6:42 PM",
-          text: "I am selling my business later this year and want to speak with an advisor about planning.",
-        },
-        {
-          role: "assistant",
-          time: "6:42 PM",
-          text: "Thank you for reaching out. I cannot provide financial advice, but I can gather a few details and help coordinate an introductory call with an advisor. Would next week work?",
-        },
-        {
-          role: "prospect",
-          time: "6:43 PM",
-          text: "Yes, Tuesday or Wednesday morning is best. Mostly focused on post-sale planning and tax coordination.",
-        },
-        {
-          role: "assistant",
-          time: "6:43 PM",
-          text: "Noted. I have logged your topic and timing preference for our client services desk and prepared Tuesday morning options for advisor H. Patel.",
-        },
-      ],
-      payloadFields: [
-        { label: "Planning Topic", value: "Business Exit Prep" },
-        { label: "Window", value: "Tue / Wed Morning" },
-        { label: "Advisor Tier", value: "Senior Planning" },
-        { label: "Compliance Flag", value: "Admin Intake Only" },
-      ],
-      team: [
-        { initials: "HP", name: "H. Patel", role: "Lead Advisor", specialty: "Business Owners" },
-        { initials: "LN", name: "L. Novak", role: "Client Service", specialty: "Onboarding Ops" },
-        { initials: "RT", name: "R. Torres", role: "Associate", specialty: "Retirement Intake" },
-        { initials: "CC", name: "Compliance", role: "Review Desk", specialty: "Approved Scripts" },
-      ],
-      followUpStages: [
-        { label: "Inquiry Logged", detail: "Web or referral form captured" },
-        { label: "Admin Intake Sent", detail: "Non-advisory acknowledgment" },
-        { label: "Meeting Proposed", detail: "Advisor slots shared" },
-        { label: "Prep Checklist", detail: "Optional background form" },
-        { label: "Advisor Handoff", detail: "Summary synced for call prep" },
-      ],
-      rules: [
-        { id: "wm-1", priority: "P1", title: "Referral / Business Exit Inquiry", channel: "Web + Voice", sla: "Same Day" },
-        { id: "wm-2", priority: "P2", title: "Annual Review Reschedule", channel: "Email + SMS", sla: "Next Business Day" },
-        { id: "wm-3", priority: "P3", title: "Routine Admin Request", channel: "Client Portal", sla: "Operations Queue" },
-      ],
-      appointmentTitle: "Introductory Planning Consultation",
-      appointmentSteps: [
-        "Offers advisor slots from approved calendar windows",
-        "Attaches non-advisory intake summary for prep",
-        "Sends confirmation and reschedule link",
-      ],
-      slots: [
-        { id: "w1", day: "Tue, Jan 19", time: "9:30 AM", owner: "H. Patel", status: "Suggested" },
-        { id: "w2", day: "Tue, Jan 19", time: "11:00 AM", owner: "H. Patel", status: "Available" },
-        { id: "w3", day: "Wed, Jan 20", time: "10:00 AM", owner: "R. Torres", status: "Available" },
-        { id: "w4", day: "Thu, Jan 21", time: "2:30 PM", owner: "H. Patel", status: "Available" },
-      ],
-      queue: [
-        {
-          id: "wm-q1",
-          channel: "Web Form",
-          sender: "Daniel Brooks",
-          summary: "Business owner seeking introductory call before Q3 exit timeline.",
-          intent: "High Priority",
-          time: "12m ago",
-        },
-        {
-          id: "wm-q2",
-          channel: "Email",
-          sender: "Priya Nair",
-          summary: "Existing client requesting to move quarterly review meeting.",
-          intent: "Scheduling",
-          time: "28m ago",
-        },
-        {
-          id: "wm-q3",
-          channel: "Inbound Voice",
-          sender: "Thomas Grant",
-          summary: "Referral inquiry asking about retirement planning availability.",
-          intent: "Consultation",
-          time: "41m ago",
-        },
-      ],
-      stats7d: { incoming: 18, responseSec: 22, qualified: 11, appointments: 7, followUps: 29 },
-      stats30d: { incoming: 74, responseSec: 24, qualified: 46, appointments: 28, followUps: 112 },
     },
   },
   {

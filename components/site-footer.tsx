@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Copy } from "lucide-react"
 import { useToast } from "@/components/ui/toast-stack"
-import { CONTACT_EMAIL, INDUSTRIES, PRIMARY_CTA_LABEL } from "@/lib/content"
+import { CONTACT_EMAIL, PRIMARY_CTA_LABEL } from "@/lib/content"
 
 export function SiteFooter() {
   const { pushToast } = useToast()
@@ -38,7 +38,7 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-xs sm:text-sm leading-relaxed text-muted-foreground">
-              AI workflow automation for high-value businesses. We build systems for inquiry handling, qualification, follow-up, scheduling, and CRM operations.
+              AI automation for the wealth market, from first inquiries to client onboarding.
             </p>
           </div>
 
@@ -51,11 +51,6 @@ export function SiteFooter() {
                 <li>
                   <Link href="/#solutions" className="text-muted-foreground transition-colors hover:text-foreground">
                     Solutions
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/industries" className="text-muted-foreground transition-colors hover:text-foreground">
-                    Industries
                   </Link>
                 </li>
                 <li>
@@ -81,19 +76,9 @@ export function SiteFooter() {
                 Industries
               </h2>
               <ul className="mt-4 grid gap-2.5 text-xs sm:text-sm">
-                {INDUSTRIES.slice(0, 5).map((industry) => (
-                  <li key={industry.slug}>
-                    <Link
-                      href={`/industries/${industry.slug}`}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {industry.shortName}
-                    </Link>
-                  </li>
-                ))}
                 <li>
-                  <Link href="/industries" className="font-medium text-primary hover:underline underline-offset-4">
-                    View all
+                  <Link href="/industries" className="text-muted-foreground transition-colors hover:text-foreground">
+                    Wealth market
                   </Link>
                 </li>
               </ul>

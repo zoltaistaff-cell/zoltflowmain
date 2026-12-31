@@ -9,7 +9,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "Scoping Intake",
   description:
-    "Submit a scoping intake request for ZoltFlow workflow automation across real estate, advisory, mortgage, insurance, investment, luxury, and professional services.",
+    "Tell ZoltFlow about the routine tasks you want to automate and the tools your team uses.",
   alternates: {
     canonical: `${SITE_URL}/apply`,
   },

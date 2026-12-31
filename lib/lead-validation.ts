@@ -1,6 +1,7 @@
 // Explicit allowlists duplicated cleanly to keep validation zero-alias and testable under Node.
 const ALLOWED_INDUSTRIES = new Set([
   "Real Estate and Property Management",
+  "Wealth Market",
   "Wealth Management and Financial Advisory",
   "Mortgage and Lending Brokerages",
   "Insurance Brokerages",

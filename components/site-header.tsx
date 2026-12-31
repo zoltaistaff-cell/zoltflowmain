@@ -12,8 +12,9 @@ import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
+  { label: "Demo", href: "/#workflow-demo", sectionId: "#workflow-demo" },
   { label: "Solutions", href: "/#solutions", sectionId: "#solutions" },
-  { label: "Industries", href: "/#industries", sectionId: "#industries" },
+  { label: "Wealth Market", href: "/industries", sectionId: "" },
   { label: "How It Works", href: "/#process", sectionId: "#process" },
   { label: "About", href: "/#about", sectionId: "#about" },
   { label: "Contact", href: "/#contact", sectionId: "#contact" },
@@ -67,13 +68,14 @@ export function SiteHeader() {
       setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0)
 
       if (pathname !== "/") {
-        setActiveHref(pathname.startsWith("/industries") ? "/#industries" : null)
+        setActiveHref(pathname.startsWith("/industries") ? "/industries" : null)
         return
       }
 
       const offset = 150
       let current: string | null = null
       for (const link of navLinks) {
+        if (!link.sectionId) continue
         const el = document.querySelector(link.sectionId)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -112,7 +114,7 @@ export function SiteHeader() {
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string, href: string) => {
     setMobileOpen(false)
-    if (pathname === "/") {
+    if (pathname === "/" && sectionId) {
       const el = document.querySelector(sectionId)
       if (el) {
         e.preventDefault()
@@ -276,14 +278,6 @@ export function SiteHeader() {
                   <ArrowRight className="size-4 text-muted-foreground" aria-hidden="true" />
                 </a>
               ))}
-              <Link
-                href="/industries"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between border-b border-border/40 py-3.5 text-lg font-medium text-foreground transition-colors hover:text-primary"
-              >
-                <span>All Industry Pages</span>
-                <ArrowRight className="size-4 text-muted-foreground" aria-hidden="true" />
-              </Link>
               <Link
                 href="/apply"
                 onClick={() => setMobileOpen(false)}
